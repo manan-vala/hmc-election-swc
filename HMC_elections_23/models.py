@@ -1,14 +1,122 @@
 from django.db import models
 
+HOSTEL_CHOICE = (
+        ('Lohit', 'Lohit'),
+        ('Bhrama', 'Bhramaputra'),
+        ('Siang','Siang'),
+        ('Disang','Disang'),
+        ('Dihing','Dihing'),
+        ('Kameng','Kameng'),
+        ('Kapili','Kapili'),
+        ('Manas','Manas'),
+        ('Barak','Barak'),
+        ('Umiam','Umiam'),
+        ('Subansiri','Subansiri'),
+        ('Dhansiri','Dhansiri'),
+    )
 class Voter(models.Model):
-    name=models.CharField(max_length=100,unique=True)
-    email=models.EmailField()
-    rollNo=models.CharField(max_length=10)
-    # hostel
+    name=models.CharField(max_length=100, null=True)
+    email=models.CharField(max_length=50,null=False)
+    rollNo=models.IntegerField(default=0)
+   
+     
+    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE)
     isvoted=models.BooleanField(default=False)
-    department=models.CharField()
-    voter_image=models.ImageField(default='')
-    def __str__(self):
-        return self.username
+    BRANCH = (
+    ('01', 'CSE'),
+    ('02', 'ECE'),
+    ('03', 'ME'),
+    ('04', 'Civil'),
+    ('05', 'Design'),
+    ('06', 'BSBE'),
+    ('07', 'CL'),
+    ('08', 'EEE'),
+    ('21', 'Physics'),
+    ('22', 'Chemistry'),
+    ('23', 'MNC'),
+    ('41', 'HSS'),
+    ('51', 'Energy'),
+    ('52', 'Environment'),
+    ('53', 'Nano-Tech'),
+    ('54', 'Rural-Tech'),
+    ('55', 'Linguistics'),
+	('61', 'Others'),
+    )
 
-# Create your models here.
+    DEGREE = (
+    ('B','B.Tech'),
+    ('M','M.Tech'),
+    ('P',"PhD"),
+    ("Msc","MSc"),
+    ("Mdes","Mdes"),
+    ("Bdes","Bdes"),
+    ("Dual","Dual Degree"),
+    ("MA","MA"),
+    ("MSR","MSR"),
+    ("MBA","MBA"),
+    ("Others","Others")
+    )
+    department=models.CharField(max_length=20, choices=BRANCH ,null=False)
+    degree=models.CharField(max_length=20, choices=DEGREE ,null=False)
+    voter_image=models.ImageField(upload_to='Voterimage/',null=True)
+  
+    
+
+    def __str__(self):
+        return self.rollNo
+
+class Contestant(models.Model):
+    name = models.CharField(max_length=50,null=False )
+    email = models.CharField(max_length=50,null=False,primary_key=True )
+    CATEGORY = (
+        ('GS', 'General Secretary'),
+        ('Mess', 'Mess Convener'),
+        ('Tech','Technical Secretary'),
+        ('Cult','Cultural Secretary'),
+        ('Welfy','Welfare Secretary'),
+        ('Sports','Sports Secretary'),
+        ('MaintSecy','Maintenance Secretary'),
+        ('LitSecy','Library Secretary'),
+    )
+
+    post = models.CharField(max_length=20, choices=CATEGORY ,null=False )
+    
+    rollNumber = models.IntegerField(default=0)
+  
+    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE, )
+    tagline = models.CharField(max_length=1000, blank=True, default="Technology is my Middle Name!")
+    Image = models.ImageField(upload_to='ContestantImage/',null=True)
+    agendaPDF = models.FileField(upload_to='agenda/',null=True)
+   
+
+    def __str__(self):
+        return self.name + " for " + self.post
+
+
+class Vote(models.Model):
+    no_of_vote= models.IntegerField(default=0)
+  
+     
+    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE )
+ 
+
+    def __str__(self):
+        return self.hostel
+
+class Setting(models.Model):
+    title= models.CharField(max_length=50,null=False)
+    value=models.CharField(max_length=1000,null=False)
+
+
+
+    def __str__(self):
+        return self.title
+    
+
+class Stat(models.Model):
+ 
+    key= models.ForeignKey(Contestant,on_delete=models.CASCADE)
+    no_of_vote= models.IntegerField(default=0)
+    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE)
+    def __str__(self):
+        return self.hostel
