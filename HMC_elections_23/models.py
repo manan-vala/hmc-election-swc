@@ -8,5 +8,7 @@ class Voter(models.Model):
     isvoted=models.BooleanField(default=False)
     department=models.CharField()
     voter_image=models.ImageField(default='')
+    def __str__(self):
+        return self.username
 
 # Create your models here.
