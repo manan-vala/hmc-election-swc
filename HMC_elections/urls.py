@@ -19,5 +19,5 @@ from django.urls import path,include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('HMC_elections_23.urls')),
-
+    path('login/oauth2/', include('django_auth_adfs.urls')),
 ]

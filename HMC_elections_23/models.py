@@ -6,7 +6,7 @@ class Voter(models.Model):
     rollNo=models.CharField(max_length=10)
     # hostel
     isvoted=models.BooleanField(default=False)
-    department=models.CharField()
+    department=models.CharField(max_length=50)
     voter_image=models.ImageField(default='')
     def __str__(self):
         return self.username
