@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'HMC_elections_23',
+    'django_auth_adfs',
 ]
 
 MIDDLEWARE = [
@@ -48,6 +49,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django_auth_adfs.middleware.LoginRequiredMiddleware',
+
 ]
 
 ROOT_URLCONF = 'HMC_elections.urls'
@@ -68,6 +71,10 @@ TEMPLATES = [
         },
     },
 ]
+AUTHENTICATION_BACKENDS = (
+    'django_auth_adfs.backend.AdfsAuthCodeBackend',
+    'django.contrib.auth.backends.ModelBackend',
+)
 
 WSGI_APPLICATION = 'HMC_elections.wsgi.application'
 
@@ -100,6 +107,17 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+AUTH_ADFS = {
+    "TENANT_ID": "850aa78d-94e1-4bc6-9cf3-8c11b530701c",
+    "CLIENT_ID": "28024e5d-ba48-4a7a-bf64-b026271cce73",
+    "RELYING_PARTY_ID": "api://85ad6626-12c9-4c0d-a730-c07f81cd09c9",
+    "AUDIENCE": "api://85ad6626-12c9-4c0d-a730-c07f81cd09c9",
+    "LOGIN_EXEMPT_URLS": [""],
+}
+
+# Configure django to redirect users to the right URL for login
+LOGIN_URL = "django_auth_adfs:login"
+LOGIN_REDIRECT_URL = "/"
 
 
 # Internationalization
@@ -120,6 +138,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL='/media/'
 
 STATIC_URL = 'static/'
+import os
+STATICFILES_DIRS=[os.path.join(BASE_DIR,"static"),]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
