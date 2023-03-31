@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'HMC_elections_23',
     'django_auth_adfs',
+  
+
 ]
 
 MIDDLEWARE = [
@@ -68,6 +70,10 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
+            'libraries': { 
+                'staticfiles' : 'django.templatetags.static',
+
+            },
         },
     },
 ]
