@@ -38,9 +38,6 @@ def get_client_ip(request):
         ip = request.META.get('REMOTE_ADDR')
     return ip
 
-def saveImage(request):
-    return HttpResponse("hello")
-
 def is_valid(function):
     @wraps(function)
     def wrap(request, *args, **kwargs):
