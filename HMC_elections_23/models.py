@@ -18,9 +18,16 @@ HOSTEL_CHOICE = (
 
 class Hostel(models.Model):
     name=models.CharField(max_length=100,unique=True)
+    slug = models.CharField(max_length=30, unique=True)
+    def __str__(self):
+        return self.name
 
 class Position(models.Model):
     name=models.CharField(max_length=100,unique=True)
+    slug = models.CharField(max_length=30, unique=True)
+    short= models.CharField(max_length=30, unique=False)
+    def __str__(self):
+        return self.name
 
 class Voter(models.Model):
     name=models.CharField(max_length=100,unique=True)
@@ -67,7 +74,7 @@ class Voter(models.Model):
     voter_image=models.ImageField(upload_to='voter_images/',null=True, blank=True)
 
     def __str__(self):
-        return self.roll_no
+        return self.email
     
 
 class Agenda(models.Model):
@@ -78,17 +85,7 @@ class Agenda(models.Model):
 
 class Contestant(models.Model):
     name = models.CharField(max_length=50,null=False )
-    email = models.CharField(max_length=50,null=False,primary_key=True )
-    CATEGORY = (
-        ('GS', 'General Secretary'),
-        ('Mess', 'Mess Convener'),
-        ('Tech','Technical Secretary'),
-        ('Cult','Cultural Secretary'),
-        ('Welfy','Welfare Secretary'),
-        ('Sports','Sports Secretary'),
-        ('MaintSecy','Maintenance Secretary'),
-        ('LitSecy','Library Secretary'),
-    )
+    email = models.CharField(max_length=50,null=False,primary_key=True)
     post =models.ForeignKey("Position",on_delete=models.CASCADE)
     agendas=models.ManyToManyField(Agenda)
     roll_no = models.IntegerField(default=0)
@@ -98,7 +95,7 @@ class Contestant(models.Model):
     agendas=models.ManyToManyField(Agenda)
     agenda_pdf = models.FileField(upload_to='agenda/',null=True,validators=[FileExtensionValidator(['pdf'])])
     def __str__(self):
-        return self.name + " for " + self.post
+        return f"{self.email}:{self.post}"
 
 class Vote(models.Model):
     vote = models.CharField(max_length=200)

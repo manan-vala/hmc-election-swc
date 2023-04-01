@@ -2,7 +2,7 @@
 {% load static %}
 {% load tags %}
 {% block designation %}
-    {{post}}
+    {{selected}}
 {% endblock designation %}
 
 {% block designation_info %}
@@ -77,25 +77,29 @@
   <ul class="nota-effect space-y-4 sm:space-y-0 sm:flex sm:space-x-4">
       {% for i in contestantList %}
       
-        <li id="{{i.pk}}"
-          class="custom-li hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black pl-4 rounded-md flex items-center space-x-4 h-100"
+        <li id="{{i.roll_no}}"
+          class="custom-li hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black pl-4 rounded-md flex items-center space-x-4 h-100 candidate"
         >
           <span  class="py-4 flex flex-wrap content-center ">
-            <span id = "action_box_container_{{i.pk}}"
+            <span id = "action_box_container_{{i.roll_no}}"
               class=" transition-opacity duration-500 ease-in-out absolute border border-black rounded-md bg-gray-100 text-base font-bold px-4 py-2 ">
-              <span id="text_{{i.pk}}"  >Vote for </span><span id="index_{{i.pk}}">{{forloop.counter|to_char}}
+              <span id="text_{{i.roll_no}}"   class="hidden
+              "  >Vote for </span><span id="index_{{i.roll_no}}">{{forloop.counter|to_char}}
               </span>
             </span>
           </span>
           <div class="flex flex-col md:flex-row items-center">
-
+            <span class="py-6">
+              <span><img
+                  class="rounded-sm lozad"
+                  width="130"
+                  src="{{ media_url }}{{ i.image }}"
+                  data-src="{{ media_url }}{{ i.image }}" />
+              </span>
+            </span>
       
           <span class="py-6 px-28">
-            <p class="text-xl name_{{i.pk}} font-bold text-gray-800">{{i.name}}</p>
-            
-            
-            
-            
+            <p class="text-xl name_{{i.roll_no}} font-bold text-gray-800">{{i.name}}</p>
             <!-- <ul
               class="font-medium max-w-md space-y-1 text-1xl pt-2 text-gray-600 pr-2"
             >
@@ -124,14 +128,7 @@
               
             </div>
           </span>
-          <span class="py-6">
-            <span><img
-                class="rounded-sm lozad"
-                width="130"
-                src="{{ media_url }}{{ i.image }}"
-                data-src="{{ media_url }}{{ i.image }}" />
-            </span>
-          </span>
+
         </div>
         </li>
         {% if forloop.counter|divisibleby:2 %}
@@ -142,27 +139,27 @@
   </ul>
   <script>
     function voteClick(the_chosen_one) {
-      
       document.getElementById("res").value = the_chosen_one;
     }
   </script>
 {% endblock content %}
 
 {% block vote_js %}  
-  <script>
-    $(document).ready(function () {
-      var ids = JSON.parse(document.getElementById('pks-data').textContent);
-      getIds(ids);
-      setProgress('{{post}}', {{request.session.total_no}});
-      
-      // console.log("reset");
-      // $("#next-btn").html = "Save";
-      $("#next-btn").click(async function (e) {
-        // console.log("set");
-        document.getElementById('next-btn').innerHTML = '<div class="mt-1 lds-dual-ring"></div>';
-      });
+<script>
+  $(document).ready(function () {
+    var ids = JSON.parse(document.getElementById('pks-data').textContent);
+    getIds(ids);
+    setProgress('{{post}}', {{request.session.total_no}});
+    
+    // console.log("reset");
+    // $("#next-btn").html = "Save";
+    $("#next-btn").click(async function (e) {
+      // console.log("set");
+      document.getElementById('next-btn').innerHTML = '<div class="mt-1 lds-dual-ring"></div>';
     });
-  </script>
+  });
+</script>
+
   
   <script src="{% static 'js/vote.js' %}"></script>
 {% endblock vote_js %}

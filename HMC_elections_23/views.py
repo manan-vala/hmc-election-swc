@@ -16,10 +16,7 @@ from pathlib import Path
 from .models import Contestant
 from HMC_elections.settings import MEDIA_ROOT, MEDIA_URL
 
-
-
-
-from .models import Contestant
+from .models import Contestant, Position
 
 
 def index(request):
@@ -107,8 +104,8 @@ def verification(request):
 @login_required
 @is_valid    
 def save_image(request):
-    email1 = request.user.username
-    voter = Voter.objects.get(email = email1)
+    email = request.user.username
+    voter = Voter.objects.get(email = email)
     image_name = str(voter.roll_no) + ".png"
     if request.method == 'POST':
         imagebase64= request.POST['imagebase64data']
@@ -126,19 +123,52 @@ def save_image(request):
     else:
         return redirect('verification')
 
-def vote(request):
-    positions = [{
-        'GS': 'GeneralSecretary',
-        'Mess': 'MessConvener',
-        'Tech':'TechnicalSecretary',
-        'Cult':'CulturalSecretary',
-        'Welfy':'WelfareSecretary',
-        'Sports':'SportsSecretary',
-        'MaintSecy':'MaintenanceSecretary',
-        'LitSecy':'LibrarySecretary',
-    }]
-    contestantList=Contestant.objects.all()
-    return render(request,"vote.html",{'positions': positions,'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
+@login_required
+@is_verified
+@is_valid
+def vote(request, post="default"):
+    if 'option' not in request.session.keys():
+        request.session['option'] = {}
+    try:
+        voter = Voter.objects.get(email=request.user.username)
+    except:
+        voter = Voter.objects.get(email=request.user.last_name)
+    contestantList = Contestant.objects.filter(hostel=voter.hostel)
+    positions = Position.objects.all()
+    selected = positions[0]
+    for position in positions:
+        if position.slug == post:
+            selected = position
+
+    options = request.session['option']
+    data = {}
+    if request.method == "POST":
+        try:
+            choice = request.POST['choice']
+        except:
+            return redirect('vote')
+        if choice == selected.slug:
+            options[selected.slug] = "NOTA"
+        else:
+            try:
+                cont = Contestant.objects.get(roll_no=choice)
+            except:
+                return redirect('vote')
+            options[selected.slug] = cont.email
+    
+    data[selected.slug] = 'selected'
+    for position in positions:
+        if position != selected:
+            vote = options.get(position.slug, None)
+            if vote == None:
+                data[position.slug] = 'inactive'
+            elif vote == 'NOTA':
+                data[position.slug] = 'nota'
+            else:
+                data[position.slug] = 'voted'
+
+    # print(positions)
+    return render(request,"vote.html",{'positions': positions,'selected':selected.name, 'data':data, 'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
 def error(request):
     return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})
