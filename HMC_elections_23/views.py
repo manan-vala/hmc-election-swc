@@ -1,4 +1,3 @@
-
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 import json
@@ -12,11 +11,8 @@ import uuid
 import datetime
 from functools import wraps
 from HMC_elections_23.models import Voter
-
-
-
-
 from .models import Contestant
+
 
 def index(request):
     return HttpResponse("Welcome to gymkhana election")
@@ -34,31 +30,11 @@ def get_client_ip(request):
         ip = request.META.get('REMOTE_ADDR')
     return ip
 
-HOSTELS = (
-        ('0','HOSTEL NOT ALLOTED'),
-        ('1','BRAHMAPUTRA'),
-        ('2','DHANSIRI'),
-        ('3','DIBANG'),
-        ('4','DIHING'),
-        ('5','DISANG'),
-        ('6','KAMENG'),
-        ('7','KAPILI'),
-        ('8','LOHIT'),
-        ('9','MANAS'),
-        ('10','MARRIED SCHOLARS HOSTEL'),
-        ('11','SIANG'),
-        ('12','SUBHANSIRI'),
-        ('13','UMIAM'),
-        ('14','BARAK'),
-)
-
 def vote(request):
     return HttpResponse('your captcha worked!! And you have been identified as a human')
 
 def saveImage(request):
     return HttpResponse("hello")
-def geo(request):
-    return HttpResponse('geo')
 
 def is_valid(function):
     @wraps(function)
@@ -92,46 +68,29 @@ def is_valid(function):
 
 # verification
 @login_required
-# @is_valid
+@is_valid
 def verification(request):
     request.session['ip']=get_client_ip(request)
-    y = "student at"
     uid = str(uuid.uuid1()).split('-')
-        
-    voter='siddhant'
-    rollNumber=210107081
-    dept="CL"
-    # try:
-    #         voter = Voter.objects.get(username = request.user.username)
-    #         rollNumber = voter.rollNumber
-    #         dept = voter.dept
-               
-    # except:
-    #     return redirect('captcha')
-    
+    try:
+        voter = Voter.objects.get(email = request.user.username)
+        rollNumber = voter.roll_no
+        dept = voter.department 
+    except:
+        return redirect('verification') 
  
     if  request.method=='POST':
-       
-        
-            
         form = FormWithCaptcha(request.POST)
-        # voter.hostel = request.POST.get('hostel_data','0')
-        # voter.save()
-        #print(voter.get_hostel_display())
         if form.is_valid():
-            #print('u are not a robot')
             request.session['human']= True
             return redirect('vote')
         else:
-            return redirect('captcha')
+            return redirect('verification')
     else:
        form = FormWithCaptcha()
- 
-       return render(request, 'verification.html', {'form': form,'rollNumber':rollNumber,'dept':dept,'year':y,'hostel':HOSTELS,'reCaptchaKey':reCaptchaKey,'voter_id':uid[0].upper()})
+       return render(request, 'verification.html', {'form': form,'rollNumber':rollNumber,'dept':dept,'reCaptchaKey':reCaptchaKey,'voter_id':uid[0].upper()})
 
 
-
- 
 def temp(request):
     return HttpResponse("you are at correct page")
 
