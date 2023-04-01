@@ -5,7 +5,7 @@
 
 #voter Images
 voter_images
-
+media
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
