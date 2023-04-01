@@ -6,8 +6,7 @@ urlpatterns = [
     path('', views.index, name='index'),
 
     path('verification/', views.verification,name="verification"),
-	path('geo/', views.geo,name="geo"),
-	path('image/', views.saveImage,name="image"),
+	path('save_image/', views.saveImage,name="save_image"),
     path("login",views.login,name="login"),
     path("accounts/profile",views.temp,name="temp"),
     path("vote",views.vote,name="vote"),
