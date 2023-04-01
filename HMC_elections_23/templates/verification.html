@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="{% static 'css/verification.css' %}">
     
 </head>
-<body onload="geoFindMe();button_callback();">
+<body onload="button_callback();">
     <style>
         .lds-dual-ring {
         display: inline-block;
@@ -77,8 +77,8 @@
         
         <button
           class="vote__button bg-black-50 float-right  transition text-lg font-ah inline-flex  text-white border-0 py-4 px-8  bg_black focus:outline-none hover:bg-blue-600 rounded md:mt-0"
-        >
-            
+ >
+        <a href="{% url 'django_auth_adfs:logout' %}">Logout</a> 
         </button>
       </div>
 
@@ -87,7 +87,7 @@
                 <div class="relative" id="canvas_container">
                     <span class="text-black absolute inset-0 py-0 sm:py-32 font-bold align-middle grid  text-white text-center justify-center justify-items-center text-3xl z-10 place-self-center opacity- ">
                         <span id="canvas-status" class="m-auto flex">
-                            Please Allow Camera and Location
+                            Please Allow Camera
                             
                         </span>
                     </span>
@@ -98,7 +98,7 @@
             <!-- <div class="flex text-align-center"> -->
                 
                 <div class="details font-ah -mt-36 sm:-mt-8 md:-mt-2 xl:mt-8 ml-0 pt-0 2xl:-pt-5 space-y-2 text-gray-600 justify-center">
-                    <button id="btnCapture_mobile" type="button" class="xl:hidden -mt-4 mb-4 bg-black-50 transition login_button  text-white rounded-full py-4 px-12 focus:outline-none hover:bg-blue-600 hover:text-white space-x-2 rounded text-lg z-60 py-2 px-4 rounded inline-flex items-center">
+                    <button id="btnCapture_mobile" type="button" class="xl:hidden -mt-4 mb-4 bg-black-50 transition login_button  text-white rounded-full py-4 px-12 focus:outline-none hover:bg-blue-600 hover:text-white space-x-2 rounded text-lg z-60 py-2 px-4 rounded inline-flex items-center" >
                         <svg width="24" height="18" class="" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M22.5 1.47166H10.5C10.5 0.662249 9.825 0 9 0H3C2.175 0 1.5 0.662249 1.5 1.47166C0.675 1.47166 0 2.13391 0 2.94333V16.1883C0 16.9977 0.675 17.66 1.5 17.66H22.5C23.325 17.66 24 16.9977 24 16.1883V2.94333C24 2.13391 23.325 1.47166 22.5 1.47166ZM9 4.41499H3V2.94333H9V4.41499ZM15.75 14.7166C12.84 14.7166 10.5 12.4208 10.5 9.56582C10.5 6.71079 12.84 4.41499 15.75 4.41499C18.66 4.41499 21 6.71079 21 9.56582C21 12.4208 18.66 14.7166 15.75 14.7166ZM19.5 9.56582C19.5 11.5967 17.805 13.245 15.75 13.245C13.695 13.245 12 11.582 12 9.56582C12 7.54964 13.695 5.88666 15.75 5.88666C17.805 5.88666 19.5 7.54964 19.5 9.56582Z" fill="white"/>
                         </svg>
@@ -129,7 +129,7 @@
                             <script src="https://www.google.com/recaptcha/api.js" async defer></script>
                             <div class="g-recaptcha" data-sitekey={{ reCaptchaKey }}></div>
                             <br/>
-                            <input type="submit" value="Submit">
+                            
                                
                             </div>
                             <div class="sm:flex sm:flex-wrap xl:space-x-5 mt-6 sm:pt-10 md:pt-3 ml-0">
@@ -424,41 +424,41 @@
             data: JSON.stringify(data),
             'csrfmiddlewaretoken': csrf
         };
-        var url = "{% url 'geo' %}";
-        $.post(url, postdata)
-        .done(function(){
-            if (image){
-                document.getElementById("continueBtn").disabled = false;
-            }
-        });
-    }   
-    function geoFindMe() {
-        const status = document.querySelector('#status');
+    //     var url = "{% url 'geo' %}";
+    //     $.post(url, postdata)
+    //     .done(function(){
+    //         if (image){
+    //             document.getElementById("continueBtn").disabled = false;
+    //         }
+    //     });
+    // }   
+    // function geoFindMe() {
+    //     const status = document.querySelector('#status');
         
-        function success(position) {
-        const latitude  = position.coords.latitude;
-        const longitude = position.coords.longitude;
-        data = {
-                        lat: latitude,
-                        long: longitude,
-                        }
+    //     function success(position) {
+    //     const latitude  = position.coords.latitude;
+    //     const longitude = position.coords.longitude;
+    //     data = {
+    //                     lat: latitude,
+    //                     long: longitude,
+    //                     }
         
-        post_req(data);              
-        status.textContent = 'GeoLocation : (lat : ' +latitude.toFixed(3)+', long : ' + longitude.toFixed(3) + ')';
+    //     post_req(data);              
+    //     status.textContent = 'GeoLocation : (lat : ' +latitude.toFixed(3)+', long : ' + longitude.toFixed(3) + ')';
         
-        }
+    //     }
 
-        function error() {
-            status.textContent = 'Unable to retrieve your location';
+    //     function error() {
+    //         status.textContent = 'Unable to retrieve your location';
             
-        }
+    //     }
 
-        if(!navigator.geolocation) {
-        status.textContent = 'Geolocation is not supported by your browser';
-        } else {
-            status.textContent = 'GeoLocation : Locating ... ';
-        navigator.geolocation.getCurrentPosition(success, error);
-        }
+    //     if(!navigator.geolocation) {
+    //     status.textContent = 'Geolocation is not supported by your browser';
+    //     } else {
+    //         status.textContent = 'GeoLocation : Locating ... ';
+    //     navigator.geolocation.getCurrentPosition(success, error);
+    //     }
 
         // $("#btnCapture").click(function (e) {
             

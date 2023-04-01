@@ -1,0 +1,257 @@
+{% load static %}
+{% load tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+        <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+
+        <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
+
+        <link rel="stylesheet" href="{% static 'css/base_copy.css' %}">
+        <link rel="stylesheet" href="{% static 'css/nav.css' %}">
+
+        {% block vote_js %} {% endblock vote_js %}
+
+        {% block svote_head %} {% endblock svote_head %}
+        <title>HMC Elections 2023</title>
+</head>
+<body>
+  <style>
+    .active::after{
+    content : "";
+    display: inline-block;
+    height: 18px;
+    width:18px;
+    background: white;
+    position: absolute;
+    top: 50%;
+    justify-self: center;
+    left: 0%;
+    border-radius: 100%;
+    transform: translate(-50%,-50%);
+  }
+  .line::before{
+    content : "";
+    display: inline-block;
+    width:5px;
+    bottom:0;
+    background:#585959;
+    position: absolute;
+    top: 0;
+    justify-self: center;
+    left: 0%;
+    transform: translate(-50%,0);
+  }
+  .voted::after{
+    content : "";
+    display: inline-block;
+    height: 15px;
+    width:15px;
+    background: #6FA4F3;
+    position: absolute;
+    top: 50%;
+    justify-self: center;
+    left: 0%;
+    border-radius: 100%;
+    transform: translate(-50%,-50%);
+  }
+  .nota::after{
+    content : "";
+    display: inline-block;
+    height: 15px;
+    width:15px;
+    background: #F3AC81;
+    position: absolute;
+    top: 50%;
+    justify-self: center;
+    left: 0%;
+    border-radius: 100%;
+    transform: translate(-50%,-50%);
+  }
+  .null::after{
+    content : "";
+    display: inline-block;
+    height: 15px;
+    width:15px;
+    background: #585959;
+    position: absolute;
+    top: 50%;
+    justify-self: center;
+    left: 0%;
+    border-radius: 100%;
+    transform: translate(-50%,-50%);
+  }
+  .legend-active::after{
+    content : "";
+    display: inline-block;
+    height: 10px;
+    width:10px;
+    background: white;
+    position: absolute;
+    top: 50%;
+    justify-self: center;
+    left: 0%;
+    border-radius: 100%;
+    transform: translate(-50%,-50%);
+  }
+  .legend-nota::after{
+    content : "";
+    display: inline-block;
+    height: 10px;
+    width:10px;
+    background: #F3AC81;
+    position: absolute;
+    top: 50%;
+    justify-self: center;
+    left: 0%;
+    border-radius: 100%;
+    transform: translate(-50%,-50%);
+  }
+  .legend-voted::after{
+    content : "";
+    display: inline-block;
+    height: 10px;
+    width:10px;
+    background: #6FA4F3;
+    position: absolute;
+    top: 50%;
+    justify-self: center;
+    left: 0%;
+    border-radius: 100%;
+    transform: translate(-50%,-50%);
+  }
+
+
+  .green_ki_ma_ki_black:focus{
+  background-color: #2E2F2F !important;
+}
+.green_ki_ma_ki_blue:focus{
+  background-color: #2E2F2F !important;
+}
+.green_ki_ma_ki_orange:focus{
+  background-color: #2E2F2F !important;
+}
+  
+  
+  </style>
+  
+  <img class = "fixed right-0 top-0 sm:h-32 h-16 z-50 hidden sm:block mr-6" src = "{% static '../static/icons/iitg.png' %}"></img>
+  <div id="primary_nav" class="fixed  block w-36 left-0 h-full z-10 bg-black">
+      <ul class="block mt-8 list-none text-left transition no-underline text-white font-bold text-xl ml-4">
+    {% for position in positions %}
+     
+       
+        {% for i, value in position.items %}
+
+        
+        {% if i.1|startswith %}
+        <!-- Selected -->
+          <li><button onclick="hamClick(this.id, '{{i.2}}')" id= "ham-{{forloop.counter}}" Class="relative line active h-12 w-full pl-7 text-left  green_ki_ma_ki_black  waves-effect waves-light cursor-pointer bg-white bg-opacity-20">{{i}}</button></li>
+        {% elif i.1 == "-1"%}
+         <!-- Inactive -->
+          <li><button onclick="hamClick(this.id, '{{i.2}}')" id= "ham-{{forloop.counter}}" Class="relative line null opacity-50 pl-7 text-left h-12 w-full  green_ki_ma_ki_black waves-effect waves-light cursor-pointer hover:bg-white hover:bg-opacity-20">{{i}}</button></li>
+        {% elif i.1 == "NOTA" %}
+         <!-- NOTA -->
+          <li><button onclick="hamClick(this.id, '{{i.2}}')" id="ham-{{forloop.counter}}" Class="relative line nota pl-7 text-left h-12 w-full  green_ki_ma_ki_orange cursor-pointer waves-effect waves-light hover:bg-white hover:bg-opacity-20">{{i}}</button></li>
+        {% elif i.1 != "-2" %}
+         <!-- Voted --> 
+          <li><button onclick="hamClick(this.id, '{{i.2}}')" id="ham-{{forloop.counter}}" Class="relative line voted waves-effect waves-light pl-7 text-left h-12 w-full  green_ki_ma_ki_blue cursor-pointer hover:bg-white hover:bg-opacity-20">{{i}}</button></li>
+        {% endif %}
+        {% endfor %}
+    
+      <br>
+      {% endfor %}
+      <li class="relative legend-active h-10 w-full pl-7 text-left cursor-default py-2.5 text-align-center text-base">Selected</li>
+      <li class="relative legend-voted h-10 w-full pl-7 text-left cursor-default py-2.5 text-align-center text-base">Voted</li>
+      <li class="relative legend-nota h-10  w-full pl-7 text-left cursor-default py-2.5 text-align-center text-base">NOTA</li>
+    </ul>
+  </div>
+
+  <!-- {{ham}}
+  .0 -> post-name
+  .1 -> Current => current location
+  .1 -> -1 => upcomming
+  .1 -> NOTA => nota
+  .1 -> -2 => don't display
+  .1 -> other number => pk -->
+
+  <div class="fixed top-0 z-30 flex flex-row w-full h-32 bg-black  pl-6 items-center">
+    <a href="#" id="mobile_nav" class="relative z-50 no-underline pr-6 sm:pr-16 pb-1"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 6.1875C2.25 5.73995 2.42779 5.31072 2.74426 4.99426C3.06072 4.67779 3.48995 4.5 3.9375 4.5H32.0625C32.2841 4.5 32.5035 4.54365 32.7083 4.62845C32.913 4.71326 33.099 4.83756 33.2557 4.99426C33.4124 5.15096 33.5367 5.33698 33.6215 5.54172C33.7064 5.74646 33.75 5.96589 33.75 6.1875C33.75 6.40911 33.7064 6.62854 33.6215 6.83328C33.5367 7.03802 33.4124 7.22404 33.2557 7.38074C33.099 7.53744 32.913 7.66174 32.7083 7.74655C32.5035 7.83135 32.2841 7.875 32.0625 7.875H3.9375C3.48995 7.875 3.06072 7.69721 2.74426 7.38074C2.42779 7.06428 2.25 6.63505 2.25 6.1875V6.1875ZM2.25 17.4375C2.25 16.9899 2.42779 16.5607 2.74426 16.2443C3.06072 15.9278 3.48995 15.75 3.9375 15.75H32.0625C32.5101 15.75 32.9393 15.9278 33.2557 16.2443C33.5722 16.5607 33.75 16.9899 33.75 17.4375C33.75 17.8851 33.5722 18.3143 33.2557 18.6307C32.9393 18.9472 32.5101 19.125 32.0625 19.125H3.9375C3.48995 19.125 3.06072 18.9472 2.74426 18.6307C2.42779 18.3143 2.25 17.8851 2.25 17.4375V17.4375ZM3.9375 27C3.48995 27 3.06072 27.1778 2.74426 27.4943C2.42779 27.8107 2.25 28.2399 2.25 28.6875C2.25 29.1351 2.42779 29.5643 2.74426 29.8807C3.06072 30.1972 3.48995 30.375 3.9375 30.375H32.0625C32.5101 30.375 32.9393 30.1972 33.2557 29.8807C33.5722 29.5643 33.75 29.1351 33.75 28.6875C33.75 28.2399 33.5722 27.8107 33.2557 27.4943C32.9393 27.1778 32.5101 27 32.0625 27H3.9375Z" fill="white"/>
+    </svg>
+    </a>
+    <p class="text-white z-40 text-3xl md:text-4xl" style="font-family: Atkinson Hyperlegible Bold" id="title">{% block designation %} {% endblock designation %}</p>
+ 
+</div>
+
+  
+  <div class="container lg:pl-40 xl:pl-18 mt-32 pt-8 mb-20 pr-7 2xl:pr-80 sm:pr-auto pl-7 sm:pl-7 space-y-4">
+    {% block content %}
+    {% endblock content %}
+    
+    {% block save_and_next %}
+    {% endblock save_and_next %}
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+       var elems = document.querySelectorAll('.tooltipped');
+       var instances = M.Tooltip.init(elems, {});
+     });
+
+     function openNav() {
+       document.getElementById("mySidenav").style.width = "250px";
+     }
+
+     function closeNav() {
+       document.getElementById("mySidenav").style.width = "0";
+     }
+ </script>
+
+ <script src="{% static 'js/nav.js' %}"></script>
+ <script>
+   $(document).ready(function(){
+   let selected_new = '{{selected}}';
+   var res = selected_new.split(" ");
+   for(var i=1;i<res.length;i++){
+       if(res[i]=="NOTA"){
+         res[i]="nota";
+       }
+       $("#" + res[i]).trigger("click"); 
+     }
+     
+   });
+   function hamClick(idstr,poststr){
+       // console.log(idstr);
+       var id = parseInt(idstr.substr(4,idstr.length-1));
+       if (id<9){
+         var post_value = poststr.toLowerCase();
+         // console.log(post_value);
+         
+         var temp = "#";
+         // console.log(temp);
+         var post = temp+post_value;
+       } 
+       else if(id==11){
+         var post = "#";
+         
+       }
+       else{
+         var post = "#";
+       }
+       window.location.href = post;
+     };
+   
+   // console.log(selected_new);
+ </script>
+
+</body>
+</html>
