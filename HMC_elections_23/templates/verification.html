@@ -415,53 +415,7 @@
             data: JSON.stringify(data),
             'csrfmiddlewaretoken': csrf
         };
-    //     var url = "{% url 'geo' %}";
-    //     $.post(url, postdata)
-    //     .done(function(){
-    //         if (image){
-    //             document.getElementById("continueBtn").disabled = false;
-    //         }
-    //     });
-    // }   
-    // function geoFindMe() {
-    //     const status = document.querySelector('#status');
-        
-    //     function success(position) {
-    //     const latitude  = position.coords.latitude;
-    //     const longitude = position.coords.longitude;
-    //     data = {
-    //                     lat: latitude,
-    //                     long: longitude,
-    //                     }
-        
-    //     post_req(data);              
-    //     status.textContent = 'GeoLocation : (lat : ' +latitude.toFixed(3)+', long : ' + longitude.toFixed(3) + ')';
-        
-    //     }
-
-    //     function error() {
-    //         status.textContent = 'Unable to retrieve your location';
-            
-    //     }
-
-    //     if(!navigator.geolocation) {
-    //     status.textContent = 'Geolocation is not supported by your browser';
-    //     } else {
-    //         status.textContent = 'GeoLocation : Locating ... ';
-    //     navigator.geolocation.getCurrentPosition(success, error);
-    //     }
-
-        // $("#btnCapture").click(function (e) {
-            
-        // });
-    }
-
-    // $(document).ready(function () {
-    //     
-    // }
-
-    // document.querySelector('#find-me').addEventListener('click', geoFindMe);
-    
+    }    
 </script>
 
 </body>
