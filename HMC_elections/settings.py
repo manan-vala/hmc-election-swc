@@ -125,7 +125,7 @@ AUTH_ADFS = {
 
 # Configure django to redirect users to the right URL for login
 LOGIN_URL = "django_auth_adfs:login"
-LOGIN_REDIRECT_URL = "captcha" 
+LOGIN_REDIRECT_URL = "verification" 
 
 #recaptcha secrets
 RECAPTCHA_PUBLIC_KEY = '6Ld6GA4aAAAAAOqs7W7tVW4DayvPyCzHzbBZNGiB'
