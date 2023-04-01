@@ -12,6 +12,8 @@ import uuid
 import datetime
 from functools import wraps
 from HMC_elections_23.models import Voter
+from .models import Contestant
+from HMC_elections.settings import MEDIA_ROOT, MEDIA_URL
 
 
 
@@ -52,8 +54,8 @@ HOSTELS = (
         ('14','BARAK'),
 )
 
-def vote(request):
-    return HttpResponse('your captcha worked!! And you have been identified as a human')
+# def vote(request):
+#     return HttpResponse('your captcha worked!! And you have been identified as a human')
 
 def saveImage(request):
     return HttpResponse("hello")
@@ -146,7 +148,8 @@ def vote(request):
         'MaintSecy':'MaintenanceSecretary',
         'LitSecy':'LibrarySecretary',
     }]
-    return render(request,"vote.html",{'positions': positions})
+    contestantList=Contestant.objects.all()
+    return render(request,"vote.html",{'positions': positions,'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
 def error(request):
     return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})
