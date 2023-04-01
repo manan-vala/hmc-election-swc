@@ -116,15 +116,6 @@
                 
                     <form action="" method="post" class=""> 
                         {% csrf_token %}
-                        <!-- <div class="input-field col s12">
-                            <select name = "hostel_data">
-                            <option value="" disabled selected>Select your hostel</option>
-                            {% for q in hostel %}
-                                <option value="{{q.0}}">{{q.1}}</option>
-                            {% endfor %}
-                            </select>
-                             <label>Hostel</label>
-                        </div> -->
                         <div class="pt-3">
                             <script src="https://www.google.com/recaptcha/api.js" async defer></script>
                             <div class="g-recaptcha" data-sitekey={{ reCaptchaKey }}></div>
@@ -180,7 +171,7 @@
 			*/
 			var update_memory = pico.instantiate_detection_memory(5); // we will use the detecions of the last 5 frames
 			var facefinder_classify_region = function(r, c, s, pixels, ldim) {return -1.0;};
-			var cascadeurl = "{% static 'js/facefinder' %}";
+			var cascadeurl = "{% static 'js/facefinder.js' %}";
 			fetch(cascadeurl).then(function(response) {
 				response.arrayBuffer().then(function(buffer) {
 					var bytes = new Int8Array(buffer);
@@ -192,7 +183,7 @@
 				(2) initialize the lploc.js library with a pupil localizer
 			*/
 			var do_puploc = function(r, c, s, nperturbs, pixels, nrows, ncols, ldim) {return [-1.0, -1.0];};
-			var puplocurl = "{% static 'js/puploc.bin' %}"
+			var puplocurl = "{% static 'js/puploc.js' %}"
 			fetch(puplocurl).then(function(response) {
 				response.arrayBuffer().then(function(buffer) {
 					var bytes = new Int8Array(buffer);
@@ -395,7 +386,7 @@
             imagebase64data: imagebase64data,
             'csrfmiddlewaretoken': csrf
           };
-          var url = "{% url 'image' %}";
+          var url = "{% url 'save_image' %}";
           $.post(url, postdata)
           .done(function(){
             image = true;
@@ -424,53 +415,7 @@
             data: JSON.stringify(data),
             'csrfmiddlewaretoken': csrf
         };
-    //     var url = "{% url 'geo' %}";
-    //     $.post(url, postdata)
-    //     .done(function(){
-    //         if (image){
-    //             document.getElementById("continueBtn").disabled = false;
-    //         }
-    //     });
-    // }   
-    // function geoFindMe() {
-    //     const status = document.querySelector('#status');
-        
-    //     function success(position) {
-    //     const latitude  = position.coords.latitude;
-    //     const longitude = position.coords.longitude;
-    //     data = {
-    //                     lat: latitude,
-    //                     long: longitude,
-    //                     }
-        
-    //     post_req(data);              
-    //     status.textContent = 'GeoLocation : (lat : ' +latitude.toFixed(3)+', long : ' + longitude.toFixed(3) + ')';
-        
-    //     }
-
-    //     function error() {
-    //         status.textContent = 'Unable to retrieve your location';
-            
-    //     }
-
-    //     if(!navigator.geolocation) {
-    //     status.textContent = 'Geolocation is not supported by your browser';
-    //     } else {
-    //         status.textContent = 'GeoLocation : Locating ... ';
-    //     navigator.geolocation.getCurrentPosition(success, error);
-    //     }
-
-        // $("#btnCapture").click(function (e) {
-            
-        // });
-    }
-
-    // $(document).ready(function () {
-    //     
-    // }
-
-    // document.querySelector('#find-me').addEventListener('click', geoFindMe);
-    
+    }    
 </script>
 
 </body>
