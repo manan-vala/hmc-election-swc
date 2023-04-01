@@ -17,11 +17,10 @@ HOSTEL_CHOICE = (
     )
 class Voter(models.Model):
     name=models.CharField(max_length=100,unique=True)
-    username=models.CharField(max_length=100,default="user")
-    rollNumber=models.CharField(max_length=10)
+    email=models.CharField(max_length=100,default="email@iitg.ac.in")
+    roll_no=models.CharField(max_length=10)
     hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE)
-    # hostel
-    isvoted=models.BooleanField(default=False)
+    is_voted=models.BooleanField(default=False)
     BRANCH = (
     ('01', 'CSE'),
     ('02', 'ECE'),
@@ -58,20 +57,17 @@ class Voter(models.Model):
     )
     department=models.CharField(max_length=20, choices=BRANCH ,null=False)
     degree=models.CharField(max_length=20, choices=DEGREE ,null=False)
-    voter_image=models.ImageField(upload_to='Voterimage/',null=True)
+    voter_image=models.ImageField(upload_to='voter_images/',null=True, blank=True)
 
     def __str__(self):
-        return self.rollNo
+        return self.roll_no
+
 class Agenda(models.Model):
-    
     title= models.CharField(max_length=50,null=False)
     desc= models.CharField(max_length=200,null=False)
- 
-
     def __str__(self):
         return "Title:" + self.title + "             ,Desc:" + self.desc[0:70]
     
-
 
 class Contestant(models.Model):
     name = models.CharField(max_length=50,null=False )
@@ -86,49 +82,33 @@ class Contestant(models.Model):
         ('MaintSecy','Maintenance Secretary'),
         ('LitSecy','Library Secretary'),
     )
-
     post = models.CharField(max_length=20, choices=CATEGORY ,null=False )
     agendas=models.ManyToManyField(Agenda)
-    
-
-    rollNumber = models.IntegerField(default=0)
-  
+    roll_no = models.IntegerField(default=0)
     hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE, )
     tagline = models.CharField(max_length=1000, blank=True, default="Technology is my Middle Name!")
-    Image = models.ImageField(upload_to='ContestantImage/',null=True)
-    agendaPDF = models.FileField(upload_to='agenda/',null=True,validators=[FileExtensionValidator(['pdf'])])
-
-
+    image = models.ImageField(upload_to='ContestantImage/',null=True)
+    agenda_pdf = models.FileField(upload_to='agenda/',null=True,validators=[FileExtensionValidator(['pdf'])])
     def __str__(self):
         return self.name + " for " + self.post
 
-
 class Vote(models.Model):
-    no_of_vote= models.IntegerField(default=0)
-  
-     
+    vote = models.CharField(max_length=200)
     hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE )
- 
-
     def __str__(self):
-        return self.hostel
+        return self.vote
 
 class Setting(models.Model):
-    title= models.CharField(max_length=50,null=False)
+    key= models.CharField(max_length=50,null=False)
     value=models.CharField(max_length=1000,null=False)
-
-
-
     def __str__(self):
-        return self.title
+        return f"{self.key}:{self.value}"
     
 
 class Stat(models.Model):
- 
-    contestant_name= models.ForeignKey(Contestant,on_delete=models.CASCADE)
+    contestant= models.ForeignKey(Contestant,on_delete=models.CASCADE)
     no_of_vote= models.IntegerField(default=0)
     hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE)
     def __str__(self):
-        return self.hostel
+        return f"{self.contestant.email}:{self.no_of_vote}"
     
-

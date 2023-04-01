@@ -13,7 +13,7 @@ def index(request):
     return HttpResponse("Welcome to gymkhana election")
 
 def login(request):
-    return render(request,"index.html")
+    return render(request,"login.html")
 
 def get_client_ip(request):
     x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
@@ -26,33 +26,27 @@ def get_client_ip(request):
 def is_valid(function):
     @wraps(function)
     def wrap(request, *args, **kwargs):
-        # q=datetime(2023,5,1,19,30,0,0)
-        # if q<datetime.now():
-        #     return render(request,'error.html',{'message': 'Voting Time is over.See you next year'})
-        username = request.user.username
+        if request.user.is_anonymous:
+            return redirect('login')
+        email = request.user.username
         try:
             rollNumber = int(request.user.last_name) #this contains the roll_number coming from the request
-        except:
+        except Exception as e:
             rollNumber = 1
             return render(request,'error.html',{'message': 'You are not a recognized voter! Please login with your student id.'})
-        keys_bool = request.session.get('ready',True)
-        # keys_bool = True
-        if (Voter.objects.all().filter(username=username).exists() or Voter.objects.all().filter(rollNumber=int(rollNumber)).exists()) and keys_bool:
+        if (Voter.objects.all().filter(email=email).exists() or Voter.objects.all().filter(roll_no=rollNumber).exists()):
             try:
-                voter = Voter.objects.get(username=username)
+                voter = Voter.objects.get(email=email)
             except:
-                voter = Voter.objects.get(rollNumber=rollNumber)
-                voter.username = username
+                voter = Voter.objects.get(roll_no=rollNumber)
+                voter.email = email
                 voter.save()
-            if voter.final_submit:
-                return render(request,'error.html',{'message':'You Have already voted, hope we meet next year.'})
+            if voter.is_voted:
+                return render(request,'error.html',{'message':'You have already voted, hope we meet next year.'})
             else:
                 return function(request, *args, **kwargs)  
         else:
-            if not keys_bool:
-                message = 'You are a bit early. Kindly volunteer in setting up the polling booth.'
-            else:
-                message = "Sorry, we searched a lot! Couldn't find any matching entry with your name."
+            message = "Sorry, we searched a lot! Couldn't find any matching entry with your name."
             return render(request,'error.html',{'message': message})
 
     return wrap
@@ -78,7 +72,8 @@ def verification(request):
         elif year == 4:
             y="4th year"
     except:
-        return HttpResponse("Not found")  
+        return HttpResponse("Not found") 
+ 
 def temp(request):
     return HttpResponse("you are at correct page")
 

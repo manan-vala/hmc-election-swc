@@ -5,7 +5,7 @@ from . import views
 urlpatterns = [
     path('', views.index, name='index'),
     path("login",views.login,name="login"),
-    path('verification/', views.verification,name="captcha"),
+    path('verification/', views.verification,name="verification"),
     path("accounts/profile",views.temp,name="temp"),
     path("vote",views.vote,name="vote"),
     path("error",views.error,name="error"),
