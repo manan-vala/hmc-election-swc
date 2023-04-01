@@ -15,11 +15,18 @@ HOSTEL_CHOICE = (
         ('Subansiri','Subansiri'),
         ('Dhansiri','Dhansiri'),
     )
+
+class Hostel(models.Model):
+    name=models.CharField(max_length=100,unique=True)
+
+class Position(models.Model):
+    name=models.CharField(max_length=100,unique=True)
+
 class Voter(models.Model):
     name=models.CharField(max_length=100,unique=True)
     email=models.CharField(max_length=100,default="email@iitg.ac.in")
     roll_no=models.CharField(max_length=10)
-    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE)
+    hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     is_voted=models.BooleanField(default=False)
     BRANCH = (
     ('01', 'CSE'),
@@ -82,10 +89,10 @@ class Contestant(models.Model):
         ('MaintSecy','Maintenance Secretary'),
         ('LitSecy','Library Secretary'),
     )
-    post = models.CharField(max_length=20, choices=CATEGORY ,null=False )
+    post =models.ForeignKey("Position",on_delete=models.CASCADE)
     agendas=models.ManyToManyField(Agenda)
     roll_no = models.IntegerField(default=0)
-    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE, )
+    hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     tagline = models.CharField(max_length=1000, blank=True, default="Technology is my Middle Name!")
     image = models.ImageField(upload_to='ContestantImage/',null=True)
     agenda_pdf = models.FileField(upload_to='agenda/',null=True,validators=[FileExtensionValidator(['pdf'])])
@@ -94,9 +101,11 @@ class Contestant(models.Model):
 
 class Vote(models.Model):
     vote = models.CharField(max_length=200)
-    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE )
+    hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     def __str__(self):
         return self.vote
+
+
 
 class Setting(models.Model):
     key= models.CharField(max_length=50,null=False)
@@ -108,7 +117,7 @@ class Setting(models.Model):
 class Stat(models.Model):
     contestant= models.ForeignKey(Contestant,on_delete=models.CASCADE)
     no_of_vote= models.IntegerField(default=0)
-    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE)
+    hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     def __str__(self):
         return f"{self.contestant.email}:{self.no_of_vote}"
     
