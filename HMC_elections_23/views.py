@@ -14,6 +14,12 @@ from HMC_elections_23.models import Voter
 from pathlib import Path
 
 from .models import Contestant
+from HMC_elections.settings import MEDIA_ROOT, MEDIA_URL
+
+
+
+
+from .models import Contestant
 
 
 def index(request):
@@ -32,8 +38,26 @@ def get_client_ip(request):
         ip = request.META.get('REMOTE_ADDR')
     return ip
 
-def vote(request):
-    return HttpResponse('your captcha worked!! And you have been identified as a human')
+HOSTELS = (
+        ('0','HOSTEL NOT ALLOTED'),
+        ('1','BRAHMAPUTRA'),
+        ('2','DHANSIRI'),
+        ('3','DIBANG'),
+        ('4','DIHING'),
+        ('5','DISANG'),
+        ('6','KAMENG'),
+        ('7','KAPILI'),
+        ('8','LOHIT'),
+        ('9','MANAS'),
+        ('10','MARRIED SCHOLARS HOSTEL'),
+        ('11','SIANG'),
+        ('12','SUBHANSIRI'),
+        ('13','UMIAM'),
+        ('14','BARAK'),
+)
+
+# def vote(request):
+#     return HttpResponse('your captcha worked!! And you have been identified as a human')
 
 def saveImage(request):
     return HttpResponse("hello")
@@ -127,7 +151,8 @@ def vote(request):
         'MaintSecy':'MaintenanceSecretary',
         'LitSecy':'LibrarySecretary',
     }]
-    return render(request,"vote.html",{'positions': positions})
+    contestantList=Contestant.objects.all()
+    return render(request,"vote.html",{'positions': positions,'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
 def error(request):
     return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})

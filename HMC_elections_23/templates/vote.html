@@ -76,26 +76,26 @@
 </style>
   <ul class="nota-effect space-y-4 sm:space-y-0 sm:flex sm:space-x-4">
       {% for i in contestantList %}
+      
         <li id="{{i.pk}}"
-          class="custom-li hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black pl-4 rounded-md flex space-x-4"
+          class="custom-li hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black pl-4 rounded-md flex items-center space-x-4 h-100"
         >
           <span  class="py-4 flex flex-wrap content-center ">
             <span id = "action_box_container_{{i.pk}}"
-              class=" transition-opacity duration-500 ease-in-out absolute m-auto border border-black rounded-md bg-gray-100 text-base font-bold px-3 py-2 ">
-              <span id="text_{{i.pk}}" class="hidden" >Vote for</span><span id="index_{{i.pk}}">{{forloop.counter|to_char}}
+              class=" transition-opacity duration-500 ease-in-out absolute border border-black rounded-md bg-gray-100 text-base font-bold px-4 py-2 ">
+              <span id="text_{{i.pk}}"  >Vote for </span><span id="index_{{i.pk}}">{{forloop.counter|to_char}}
               </span>
             </span>
           </span>
-          <span class="py-6">
-            <span><img
-                class="rounded-sm lozad"
-                width="130"
-                src="{% static i.pic %}"
-                data-src="{% static i.pic %}" />
-            </span>
-          </span>
-          <span class="py-6"
-            ><p class="text-xl name_{{i.pk}} font-bold text-gray-800">{{i.name}}</p>
+          <div class="flex flex-col md:flex-row items-center">
+
+      
+          <span class="py-6 px-28">
+            <p class="text-xl name_{{i.pk}} font-bold text-gray-800">{{i.name}}</p>
+            
+            
+            
+            
             <!-- <ul
               class="font-medium max-w-md space-y-1 text-1xl pt-2 text-gray-600 pr-2"
             >
@@ -106,7 +106,7 @@
             </ul> -->
             <div class="mt-4">      
               <a
-                class="agenda__link text-indigo-500 inline-flex items-center md:mb-2 lg:mb-0" href="{% static i.agendaPDF %}"
+                class="agenda__link text-indigo-500 inline-flex items-center md:mb-2 lg:mb-0" href="{{ media_url }}{{ i.agenda_pdf }}"
                 >View Agenda
                 <svg
                   class="w-4 h-4 ml-2"
@@ -121,8 +121,18 @@
                   <path d="M12 5l7 7-7 7"></path>
                 </svg>
               </a>
+              
             </div>
           </span>
+          <span class="py-6">
+            <span><img
+                class="rounded-sm lozad"
+                width="130"
+                src="{{ media_url }}{{ i.image }}"
+                data-src="{{ media_url }}{{ i.image }}" />
+            </span>
+          </span>
+        </div>
         </li>
         {% if forloop.counter|divisibleby:2 %}
           </ul>
