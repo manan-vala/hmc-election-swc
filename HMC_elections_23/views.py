@@ -11,6 +11,8 @@ import uuid
 import datetime
 from functools import wraps
 from HMC_elections_23.models import Voter
+from pathlib import Path
+
 from .models import Contestant
 
 
@@ -91,8 +93,28 @@ def verification(request):
        return render(request, 'verification.html', {'form': form,'rollNumber':rollNumber,'dept':dept,'reCaptchaKey':reCaptchaKey,'voter_id':uid[0].upper()})
 
 
-def temp(request):
-    return HttpResponse("you are at correct page")
+# save user_image
+@login_required
+@is_valid    
+def save_image(request):
+    email1 = request.user.username
+    voter = Voter.objects.get(email = email1)
+    image_name = str(voter.roll_no) + ".png"
+    if request.method == 'POST':
+        imagebase64= request.POST['imagebase64data']
+        try:
+            with open(f'{Path(__file__).resolve().parent}/voter_images/{image_name}','wb') as f:
+                f.write(base64.b64decode(imagebase64))
+            voter.voter_image=image_name
+            voter.save()
+            print("hello")
+            request.session['image'] = True
+        except Exception as e:
+            print(e)
+            return HttpResponse('something went wrong')
+        return redirect('verification')
+    else:
+        return redirect('verification')
 
 def vote(request):
     positions = [{
