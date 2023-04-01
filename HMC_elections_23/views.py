@@ -11,6 +11,14 @@ import uuid
 import datetime
 from functools import wraps
 from HMC_elections_23.models import Voter
+from pathlib import Path
+
+from .models import Contestant
+from HMC_elections.settings import MEDIA_ROOT, MEDIA_URL
+
+
+
+
 from .models import Contestant
 
 
@@ -30,6 +38,30 @@ def get_client_ip(request):
         ip = request.META.get('REMOTE_ADDR')
     return ip
 
+<<<<<<< HEAD
+=======
+HOSTELS = (
+        ('0','HOSTEL NOT ALLOTED'),
+        ('1','BRAHMAPUTRA'),
+        ('2','DHANSIRI'),
+        ('3','DIBANG'),
+        ('4','DIHING'),
+        ('5','DISANG'),
+        ('6','KAMENG'),
+        ('7','KAPILI'),
+        ('8','LOHIT'),
+        ('9','MANAS'),
+        ('10','MARRIED SCHOLARS HOSTEL'),
+        ('11','SIANG'),
+        ('12','SUBHANSIRI'),
+        ('13','UMIAM'),
+        ('14','BARAK'),
+)
+
+# def vote(request):
+#     return HttpResponse('your captcha worked!! And you have been identified as a human')
+
+>>>>>>> bbf96b21593494fc3d8b9ff869acd350fb908eda
 def saveImage(request):
     return HttpResponse("hello")
 
@@ -97,12 +129,31 @@ def verification(request):
        form = FormWithCaptcha()
        return render(request, 'verification.html', {'form': form,'rollNumber':rollNumber,'dept':dept,'reCaptchaKey':reCaptchaKey,'voter_id':uid[0].upper()})
 
+
+# save user_image
 @login_required
-@is_verified
-@is_valid
-def vote(request, post_got="default"):
-    voter = Voter.objects.get(email = request.user.username)
-    voter.hostel
+@is_valid    
+def save_image(request):
+    email1 = request.user.username
+    voter = Voter.objects.get(email = email1)
+    image_name = str(voter.roll_no) + ".png"
+    if request.method == 'POST':
+        imagebase64= request.POST['imagebase64data']
+        try:
+            with open(f'{Path(__file__).resolve().parent}/voter_images/{image_name}','wb') as f:
+                f.write(base64.b64decode(imagebase64))
+            voter.voter_image=image_name
+            voter.save()
+            print("hello")
+            request.session['image'] = True
+        except Exception as e:
+            print(e)
+            return HttpResponse('something went wrong')
+        return redirect('verification')
+    else:
+        return redirect('verification')
+
+def vote(request):
     positions = [{
         'GS': 'GeneralSecretary',
         'Mess': 'MessConvener',
@@ -113,7 +164,8 @@ def vote(request, post_got="default"):
         'MaintSecy':'MaintenanceSecretary',
         'LitSecy':'LibrarySecretary',
     }]
-    return render(request,"vote.html",{'positions': positions})
+    contestantList=Contestant.objects.all()
+    return render(request,"vote.html",{'positions': positions,'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
 def error(request):
     return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})
