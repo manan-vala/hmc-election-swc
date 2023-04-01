@@ -386,7 +386,7 @@
             imagebase64data: imagebase64data,
             'csrfmiddlewaretoken': csrf
           };
-          var url = "{% url 'image' %}";
+          var url = "{% url 'save_image' %}";
           $.post(url, postdata)
           .done(function(){
             image = true;
