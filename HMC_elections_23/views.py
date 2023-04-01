@@ -38,33 +38,6 @@ def get_client_ip(request):
         ip = request.META.get('REMOTE_ADDR')
     return ip
 
-<<<<<<< HEAD
-=======
-HOSTELS = (
-        ('0','HOSTEL NOT ALLOTED'),
-        ('1','BRAHMAPUTRA'),
-        ('2','DHANSIRI'),
-        ('3','DIBANG'),
-        ('4','DIHING'),
-        ('5','DISANG'),
-        ('6','KAMENG'),
-        ('7','KAPILI'),
-        ('8','LOHIT'),
-        ('9','MANAS'),
-        ('10','MARRIED SCHOLARS HOSTEL'),
-        ('11','SIANG'),
-        ('12','SUBHANSIRI'),
-        ('13','UMIAM'),
-        ('14','BARAK'),
-)
-
-# def vote(request):
-#     return HttpResponse('your captcha worked!! And you have been identified as a human')
-
->>>>>>> bbf96b21593494fc3d8b9ff869acd350fb908eda
-def saveImage(request):
-    return HttpResponse("hello")
-
 def is_valid(function):
     @wraps(function)
     def wrap(request, *args, **kwargs):
