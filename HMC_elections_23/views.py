@@ -38,6 +38,8 @@ def get_client_ip(request):
         ip = request.META.get('REMOTE_ADDR')
     return ip
 
+<<<<<<< HEAD
+=======
 HOSTELS = (
         ('0','HOSTEL NOT ALLOTED'),
         ('1','BRAHMAPUTRA'),
@@ -59,6 +61,7 @@ HOSTELS = (
 # def vote(request):
 #     return HttpResponse('your captcha worked!! And you have been identified as a human')
 
+>>>>>>> bbf96b21593494fc3d8b9ff869acd350fb908eda
 def saveImage(request):
     return HttpResponse("hello")
 
@@ -90,7 +93,17 @@ def is_valid(function):
 
     return wrap
 
-
+def is_verified(function):
+  @wraps(function)
+  def wrap(request, *args, **kwargs):
+    captcha = request.session.get('human',False)
+    image = request.session.get('image',False)
+    b = captcha and image
+    if not b:
+        return redirect('verification')
+    else:
+        return function(request, *args, **kwargs)    
+  return wrap
 
 # verification
 @login_required

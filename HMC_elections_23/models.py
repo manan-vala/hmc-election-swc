@@ -68,13 +68,13 @@ class Voter(models.Model):
 
     def __str__(self):
         return self.roll_no
+    
 
 class Agenda(models.Model):
     title= models.CharField(max_length=50,null=False)
     desc= models.CharField(max_length=200,null=False)
     def __str__(self):
-        return "Title:" + self.title + "             ,Desc:" + self.desc[0:70]
-    
+        return f"{self.title}:{self.desc[0:70]}"
 
 class Contestant(models.Model):
     name = models.CharField(max_length=50,null=False )
@@ -95,6 +95,7 @@ class Contestant(models.Model):
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     tagline = models.CharField(max_length=1000, blank=True, default="Technology is my Middle Name!")
     image = models.ImageField(upload_to='ContestantImage/',null=True)
+    agendas=models.ManyToManyField(Agenda)
     agenda_pdf = models.FileField(upload_to='agenda/',null=True,validators=[FileExtensionValidator(['pdf'])])
     def __str__(self):
         return self.name + " for " + self.post
