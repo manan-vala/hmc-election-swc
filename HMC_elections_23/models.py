@@ -15,11 +15,25 @@ HOSTEL_CHOICE = (
         ('Subansiri','Subansiri'),
         ('Dhansiri','Dhansiri'),
     )
+
+class Hostel(models.Model):
+    name=models.CharField(max_length=100,unique=True)
+    slug = models.CharField(max_length=30, unique=True)
+    def __str__(self):
+        return self.name
+
+class Position(models.Model):
+    name=models.CharField(max_length=100,unique=True)
+    slug = models.CharField(max_length=30, unique=True)
+    short= models.CharField(max_length=30, unique=False)
+    def __str__(self):
+        return self.name
+
 class Voter(models.Model):
     name=models.CharField(max_length=100,unique=True)
     email=models.CharField(max_length=100,default="email@iitg.ac.in")
     roll_no=models.CharField(max_length=10)
-    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE)
+    hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     is_voted=models.BooleanField(default=False)
     BRANCH = (
     ('01', 'CSE'),
@@ -60,43 +74,36 @@ class Voter(models.Model):
     voter_image=models.ImageField(upload_to='voter_images/',null=True, blank=True)
 
     def __str__(self):
-        return self.roll_no
+        return self.email
+    
 
 class Agenda(models.Model):
     title= models.CharField(max_length=50,null=False)
     desc= models.CharField(max_length=200,null=False)
     def __str__(self):
-        return "Title:" + self.title + "             ,Desc:" + self.desc[0:70]
-    
+        return f"{self.title}:{self.desc[0:70]}"
 
 class Contestant(models.Model):
     name = models.CharField(max_length=50,null=False )
-    email = models.CharField(max_length=50,null=False,primary_key=True )
-    CATEGORY = (
-        ('GS', 'General Secretary'),
-        ('Mess', 'Mess Convener'),
-        ('Tech','Technical Secretary'),
-        ('Cult','Cultural Secretary'),
-        ('Welfy','Welfare Secretary'),
-        ('Sports','Sports Secretary'),
-        ('MaintSecy','Maintenance Secretary'),
-        ('LitSecy','Library Secretary'),
-    )
-    post = models.CharField(max_length=20, choices=CATEGORY ,null=False )
+    email = models.CharField(max_length=50,null=False,primary_key=True)
+    post =models.ForeignKey("Position",on_delete=models.CASCADE)
     agendas=models.ManyToManyField(Agenda)
     roll_no = models.IntegerField(default=0)
-    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE, )
+    hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     tagline = models.CharField(max_length=1000, blank=True, default="Technology is my Middle Name!")
     image = models.ImageField(upload_to='ContestantImage/',null=True)
+    agendas=models.ManyToManyField(Agenda)
     agenda_pdf = models.FileField(upload_to='agenda/',null=True,validators=[FileExtensionValidator(['pdf'])])
     def __str__(self):
-        return self.name + " for " + self.post
+        return f"{self.email}:{self.post}"
 
 class Vote(models.Model):
     vote = models.CharField(max_length=200)
-    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE )
+    hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     def __str__(self):
         return self.vote
+
+
 
 class Setting(models.Model):
     key= models.CharField(max_length=50,null=False)
@@ -108,7 +115,7 @@ class Setting(models.Model):
 class Stat(models.Model):
     contestant= models.ForeignKey(Contestant,on_delete=models.CASCADE)
     no_of_vote= models.IntegerField(default=0)
-    hostel = models.CharField(max_length=20, choices=HOSTEL_CHOICE)
+    hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     def __str__(self):
         return f"{self.contestant.email}:{self.no_of_vote}"
     

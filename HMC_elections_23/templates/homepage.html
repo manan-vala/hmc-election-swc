@@ -108,7 +108,7 @@
             >Candidates</a
           >
         </nav>
-       <a href='/election_portal'> <button
+       <a href='/login'> <button
           class="vote__button transition inline-flex items-center bg-black text-white border-0 py-3 px-4 focus:outline-none hover:bg-white hover:text-black rounded mt-4 md:mt-0"
         >
           Vote
@@ -267,12 +267,16 @@
           Girls Senator
         </button>
       </div>
-      <p>Welcome to {{ hostel }}</span> hostel page</p>
+      
+      
       {% for i in candidates %}
+
          <section id="{{i.1}}" class="text-gray-600 body-font designation_tabcontent">
         <div class="container px-5 py-24 mx-auto">
           <div class="flex flex-wrap -m-4">
+            
             {% for j in i.2 %}
+           
             <div class="p-4 md:w-1/3">
               <div
                 class="h-full border-2 border-black border-opacity-60 rounded-lg overflow-hidden"
@@ -280,23 +284,23 @@
 
                 <div class="video-container">
                   
-                  <iframe src="{{j.video}}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                  <iframe src="/{{j.video}}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
 
                 <div class="p-6">
                   <h2
                     class="tracking-widest text-xs title-font font-medium text-indigo-500 mb-1"
                   >
-                    {{j.tagline}}
+                    {{ j.tagline }}
                   </h2>
                   <h1
                     class="title-font text-lg font-medium font-bold text-gray-900 mb-3"
                   >
-                    {{j.name}}
+                    {{ j.name }}
                   </h1>
                   <ul class="designation-list browser-default space-y-1">
                     <li style="font-size: 1.3em">
-                      1. {{j.agenda1}}
+                      1. {{ j.agenda1 }}
                     </li>
                     <li style="font-size: 1.3em"> 2. {{j.agenda2}}</li>
                     <li style="font-size: 1.3em"> 3. {{j.agenda3}}</li>

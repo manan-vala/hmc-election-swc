@@ -1,4 +1,3 @@
-
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 import json
@@ -12,7 +11,13 @@ import uuid
 import datetime
 from functools import wraps
 from HMC_elections_23.models import Voter
+from pathlib import Path
+
 from .models import Contestant
+from HMC_elections.settings import MEDIA_ROOT, MEDIA_URL
+
+from .models import Contestant, Position,Hostel
+
 
 hostels= [
         'BRAHMAPUTRA',
@@ -33,17 +38,29 @@ hostels= [
 def index(request):
     if request.method == 'POST':
         selected_hostel = request.POST.get('hostel', '') 
-        if selected_hostel == '':
+        if (selected_hostel == ''):
             return redirect('index')
         else:
             selected_hostel = selected_hostel.replace(' ','_').lower()
             return redirect('/home/'+selected_hostel)
     return render(request,'home.html',{'hostels':hostels})
 
+
 def candidatesHomePage(request,hostel):
-    hostel=hostel.capitalize()
-    return render(request,'homepage.html',{'hostel':hostel})
+        hostel=hostel.capitalize()
+        post=[]
     
+        Hostels = Hostel.objects.get(name=hostel)
+        VPPosts=Position.objects.get(name='VP')
+        HABPosts=Position.objects.get(name='HAB')
+        contestants = [
+                ('VP', 'VP',Contestant.objects.filter(post=VPPosts,hostel=Hostels).order_by('?')),
+                ('HAB', 'HAB',Contestant.objects.filter(post=HABPosts,hostel=Hostels).order_by('?'))
+                
+            ]
+        return render(request,'homepage.html',{'hostel':Hostels,'candidates':contestants})
+        
+         
 
 def login(request):
     return render(request,"login.html")
@@ -56,16 +73,6 @@ def get_client_ip(request):
     else:
         ip = request.META.get('REMOTE_ADDR')
     return ip
-
- 
-
-def vote(request):
-    return HttpResponse('your captcha worked!! And you have been identified as a human')
-
-def saveImage(request):
-    return HttpResponse("hello")
-def geo(request):
-    return HttpResponse('geo')
 
 def is_valid(function):
     @wraps(function)
@@ -95,65 +102,113 @@ def is_valid(function):
 
     return wrap
 
-
+def is_verified(function):
+  @wraps(function)
+  def wrap(request, *args, **kwargs):
+    captcha = request.session.get('human',False)
+    image = request.session.get('image',False)
+    b = captcha and image
+    if not b:
+        return redirect('verification')
+    else:
+        return function(request, *args, **kwargs)    
+  return wrap
 
 # verification
 @login_required
-# @is_valid
+@is_valid
 def verification(request):
     request.session['ip']=get_client_ip(request)
-    y = "student at"
     uid = str(uuid.uuid1()).split('-')
-        
-    voter='siddhant'
-    rollNumber=210107081
-    dept="CL"
-    # try:
-    #         voter = Voter.objects.get(username = request.user.username)
-    #         rollNumber = voter.rollNumber
-    #         dept = voter.dept
-               
-    # except:
-    #     return redirect('captcha')
-    
+    try:
+        voter = Voter.objects.get(email = request.user.username)
+        rollNumber = voter.roll_no
+        dept = voter.department 
+    except:
+        return redirect('verification') 
  
     if  request.method=='POST':
-       
-        
-            
         form = FormWithCaptcha(request.POST)
-        # voter.hostel = request.POST.get('hostel_data','0')
-        # voter.save()
-        #print(voter.get_hostel_display())
         if form.is_valid():
-            #print('u are not a robot')
             request.session['human']= True
             return redirect('vote')
         else:
-            return redirect('captcha')
+            return redirect('verification')
     else:
        form = FormWithCaptcha()
- 
-       return render(request, 'verification.html', {'form': form,'rollNumber':rollNumber,'dept':dept,'year':y,'reCaptchaKey':reCaptchaKey,'voter_id':uid[0].upper()})
+       return render(request, 'verification.html', {'form': form,'rollNumber':rollNumber,'dept':dept,'reCaptchaKey':reCaptchaKey,'voter_id':uid[0].upper()})
 
 
+# save user_image
+@login_required
+@is_valid    
+def save_image(request):
+    email = request.user.username
+    voter = Voter.objects.get(email = email)
+    image_name = str(voter.roll_no) + ".png"
+    if request.method == 'POST':
+        imagebase64= request.POST['imagebase64data']
+        try:
+            with open(f'{Path(__file__).resolve().parent}/voter_images/{image_name}','wb') as f:
+                f.write(base64.b64decode(imagebase64))
+            voter.voter_image=image_name
+            voter.save()
+            print("hello")
+            request.session['image'] = True
+        except Exception as e:
+            print(e)
+            return HttpResponse('something went wrong')
+        return redirect('verification')
+    else:
+        return redirect('verification')
 
- 
-def temp(request):
-    return HttpResponse("you are at correct page")
+@login_required
+@is_verified
+@is_valid
+def vote(request, post="default"):
+    if 'option' not in request.session.keys():
+        request.session['option'] = {}
+    try:
+        voter = Voter.objects.get(email=request.user.username)
+    except:
+        voter = Voter.objects.get(email=request.user.last_name)
+    contestantList = Contestant.objects.filter(hostel=voter.hostel)
+    positions = Position.objects.all()
+    selected = positions[0]
+    for position in positions:
+        if position.slug == post:
+            selected = position
 
-def vote(request):
-    positions = [{
-        'GS': 'GeneralSecretary',
-        'Mess': 'MessConvener',
-        'Tech':'TechnicalSecretary',
-        'Cult':'CulturalSecretary',
-        'Welfy':'WelfareSecretary',
-        'Sports':'SportsSecretary',
-        'MaintSecy':'MaintenanceSecretary',
-        'LitSecy':'LibrarySecretary',
-    }]
-    return render(request,"vote.html",{'positions': positions})
+    options = request.session['option']
+    data = {}
+    if request.method == "POST":
+        try:
+            choice = request.POST['choice']
+        except:
+            return redirect('vote')
+        if choice == selected.slug:
+            options[selected.slug] = "NOTA"
+        else:
+            try:
+                cont = Contestant.objects.get(roll_no=choice)
+            except:
+                return redirect('vote')
+            options[selected.slug] = cont.email
+    
+    data[selected.slug] = 'selected'
+    for position in positions:
+        if position != selected:
+            vote = options.get(position.slug, None)
+            if vote == None:
+                data[position.slug] = 'inactive'
+            elif vote == 'NOTA':
+                data[position.slug] = 'nota'
+            else:
+                data[position.slug] = 'voted'
+
+    # print(positions)
+    return render(request,"vote.html",{'positions': positions,'selected':selected.name, 'data':data, 'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
+
 
 def error(request):
     return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})

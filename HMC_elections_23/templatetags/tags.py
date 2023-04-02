@@ -11,4 +11,7 @@ def to_char(value):
 @register.filter('startswith')
 def startswith(text):
     return text.startswith("Current")
-    
+
+@register.filter
+def get_item(dictionary, key):
+    return dictionary.get(key)

@@ -148,28 +148,21 @@
   <div id="primary_nav" class="fixed  block w-36 left-0 h-full z-10 bg-black">
       <ul class="block mt-8 list-none text-left transition no-underline text-white font-bold text-xl ml-4">
     {% for position in positions %}
-     
-       
-        {% for i, value in position.items %}
-
-        
-        {% if i.1|startswith %}
+        {% if data|get_item:position.slug == "selected" %}
         <!-- Selected -->
-          <li><button onclick="hamClick(this.id, '{{i.2}}')" id= "ham-{{forloop.counter}}" Class="relative line active h-12 w-full pl-7 text-left  green_ki_ma_ki_black  waves-effect waves-light cursor-pointer bg-white bg-opacity-20">{{i}}</button></li>
-        {% elif i.1 == "-1"%}
+          <li><button onclick="hamClick(this.id, '{{position.pk}}')" id= "ham-{{forloop.counter}}" Class="relative line active h-12 w-full pl-7 text-left  green_ki_ma_ki_black  waves-effect waves-light cursor-pointer bg-white bg-opacity-20">{{position.short}}</button></li>
+        {% elif data|get_item:position.slug == "inactive" %}
          <!-- Inactive -->
-          <li><button onclick="hamClick(this.id, '{{i.2}}')" id= "ham-{{forloop.counter}}" Class="relative line null opacity-50 pl-7 text-left h-12 w-full  green_ki_ma_ki_black waves-effect waves-light cursor-pointer hover:bg-white hover:bg-opacity-20">{{i}}</button></li>
-        {% elif i.1 == "NOTA" %}
+          <li><button onclick="hamClick(this.id, '{{position.pk}}')" id= "ham-{{forloop.counter}}" Class="relative line null opacity-50 pl-7 text-left h-12 w-full  green_ki_ma_ki_black waves-effect waves-light cursor-pointer hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
+        {% elif data|get_item:position.slug == "nota" %}
          <!-- NOTA -->
-          <li><button onclick="hamClick(this.id, '{{i.2}}')" id="ham-{{forloop.counter}}" Class="relative line nota pl-7 text-left h-12 w-full  green_ki_ma_ki_orange cursor-pointer waves-effect waves-light hover:bg-white hover:bg-opacity-20">{{i}}</button></li>
-        {% elif i.1 != "-2" %}
+          <li><button onclick="hamClick(this.id, '{{position.pk}}')" id="ham-{{forloop.counter}}" Class="relative line nota pl-7 text-left h-12 w-full  green_ki_ma_ki_orange cursor-pointer waves-effect waves-light hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
+        {% elif data|get_item:position.slug == "voted" %}
          <!-- Voted --> 
-          <li><button onclick="hamClick(this.id, '{{i.2}}')" id="ham-{{forloop.counter}}" Class="relative line voted waves-effect waves-light pl-7 text-left h-12 w-full  green_ki_ma_ki_blue cursor-pointer hover:bg-white hover:bg-opacity-20">{{i}}</button></li>
+          <li><button onclick="hamClick(this.id, '{{position.pk}}')" id="ham-{{forloop.counter}}" Class="relative line voted waves-effect waves-light pl-7 text-left h-12 w-full  green_ki_ma_ki_blue cursor-pointer hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
         {% endif %}
         {% endfor %}
-    
-      <br>
-      {% endfor %}
+        <br>
       <li class="relative legend-active h-10 w-full pl-7 text-left cursor-default py-2.5 text-align-center text-base">Selected</li>
       <li class="relative legend-voted h-10 w-full pl-7 text-left cursor-default py-2.5 text-align-center text-base">Voted</li>
       <li class="relative legend-nota h-10  w-full pl-7 text-left cursor-default py-2.5 text-align-center text-base">NOTA</li>
@@ -201,6 +194,45 @@
     {% block save_and_next %}
     {% endblock save_and_next %}
   </div>
+
+  <style>
+     .bg-footer{
+      background-color: #2e2f2f;
+      border: none;
+    }
+    .bg-footer:hover{
+      background-color: #2e2f2f;
+      cursor: default;
+    }
+    .footer div{
+      font-size: 75%;
+      align-items: center;
+    }
+    .footer_font{
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
+    }
+    .font-medium {
+                font-weight: 500;
+            }
+    .footer svg{
+                padding-right: 1em;
+                height: 2rem;
+            }
+    </style>
+    
+        
+    <div class="p-3 footer bg-footer sm:absolute " style="justify-content: center;align-items: center;display: flex; bottom: 0;width: 100vw;">
+      <svg viewBox="0 0 130 93" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26.6038 0L59.0798 0L32.6741 45.2587L40.3452 59.8646L75.5318 0L103.354 0L130 45.8674L103.048 92.4742H70.5199L97.4219 46.3235L89.2897 32.7323L53.9998 92.4742H26.6378L0 45.2547L26.6038 0Z" fill="white"/>
+      </svg>
+      <div class=" text-sm sm:text-base footer_font" style="color: white;font-size: 2.4vh;line-height: 3.5vh; align-items: center;">Built with ❤ by  
+        <span class="font-medium">
+                
+          Students' Web Committee, IITG
+     
+  </span>
+      </div>
+    </div>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
        var elems = document.querySelectorAll('.tooltipped');
