@@ -108,7 +108,7 @@ $(document).ready(function () {
   $("#nota").click(function () {
     let nextBtn = $("#next-btn");
     if (selected_id) {
-      var cha = String.fromCharCode(65+ids.indexOf(selected_id));
+      var cha = String.fromCharCode(65+$(".candidate").index($("#"+selected_id)));
       $("#" + selected_id).removeClass(" bg-gray-200");
       $("#action_box_container_" + selected_id).removeClass(
         " bg-black text-white"

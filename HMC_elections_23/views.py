@@ -186,7 +186,7 @@ def vote(request, post="default"):
             choice = request.POST['choice']
         except:
             return redirect('vote')
-        if choice == selected.slug:
+        if choice == selected.name:
             options[selected.slug] = "NOTA"
         else:
             try:
@@ -194,7 +194,11 @@ def vote(request, post="default"):
             except:
                 return redirect('vote')
             options[selected.slug] = cont.email
-    
+        
+        for slug,val in data:
+            if slug != selected.slug and val == 'inactive':
+                return redirect('named_vote', slug)
+
     data[selected.slug] = 'selected'
     for position in positions:
         if position != selected:
@@ -205,6 +209,8 @@ def vote(request, post="default"):
                 data[position.slug] = 'nota'
             else:
                 data[position.slug] = 'voted'
+
+
 
     # print(positions)
     return render(request,"vote.html",{'positions': positions,'selected':selected.name, 'data':data, 'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
