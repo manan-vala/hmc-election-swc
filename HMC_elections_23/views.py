@@ -12,15 +12,38 @@ import uuid
 import datetime
 from functools import wraps
 from HMC_elections_23.models import Voter
-
-
-
-
 from .models import Contestant
 
+hostels= [
+        'BRAHMAPUTRA',
+        'DHANSIRI',
+        'DIBANG',
+        'DIHING',
+        'DISANG',
+        'KAMENG',
+        'KAPILI',
+        'LOHIT',
+        'MANAS',
+        'MARRIED SCHOLARS HOSTEL',
+        'SIANG',
+        'SUBHANSIRI',
+        'UMIAM',
+        'BARAK',
+]
 def index(request):
-    return HttpResponse("Welcome to gymkhana election")
+    if request.method == 'POST':
+        selected_hostel = request.POST.get('hostel', '') 
+        if selected_hostel == '':
+            return redirect('index')
+        else:
+            selected_hostel = selected_hostel.replace(' ','_').lower()
+            return redirect('/home/'+selected_hostel)
+    return render(request,'home.html',{'hostels':hostels})
 
+def candidatesHomePage(request,hostel):
+    hostel=hostel.capitalize()
+    return render(request,'homepage.html',{'hostel':hostel})
+    
 
 def login(request):
     return render(request,"login.html")
@@ -34,23 +57,7 @@ def get_client_ip(request):
         ip = request.META.get('REMOTE_ADDR')
     return ip
 
-HOSTELS = (
-        ('0','HOSTEL NOT ALLOTED'),
-        ('1','BRAHMAPUTRA'),
-        ('2','DHANSIRI'),
-        ('3','DIBANG'),
-        ('4','DIHING'),
-        ('5','DISANG'),
-        ('6','KAMENG'),
-        ('7','KAPILI'),
-        ('8','LOHIT'),
-        ('9','MANAS'),
-        ('10','MARRIED SCHOLARS HOSTEL'),
-        ('11','SIANG'),
-        ('12','SUBHANSIRI'),
-        ('13','UMIAM'),
-        ('14','BARAK'),
-)
+ 
 
 def vote(request):
     return HttpResponse('your captcha worked!! And you have been identified as a human')
@@ -127,7 +134,7 @@ def verification(request):
     else:
        form = FormWithCaptcha()
  
-       return render(request, 'verification.html', {'form': form,'rollNumber':rollNumber,'dept':dept,'year':y,'hostel':HOSTELS,'reCaptchaKey':reCaptchaKey,'voter_id':uid[0].upper()})
+       return render(request, 'verification.html', {'form': form,'rollNumber':rollNumber,'dept':dept,'year':y,'reCaptchaKey':reCaptchaKey,'voter_id':uid[0].upper()})
 
 
 

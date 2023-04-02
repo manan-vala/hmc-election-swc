@@ -4,7 +4,7 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
-
+    path('home/<str:hostel>/',views.candidatesHomePage,name="homepage"),
     path('verification/', views.verification,name="verification"),
 	path('geo/', views.geo,name="geo"),
 	path('image/', views.saveImage,name="image"),
