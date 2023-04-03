@@ -12,11 +12,10 @@ import datetime
 from functools import wraps
 from HMC_elections_23.models import Voter
 from pathlib import Path
-
 from .models import Contestant
 from HMC_elections.settings import MEDIA_ROOT, MEDIA_URL
 
-from .models import Contestant, Position,Hostel
+from .models import Contestant, Position,Hostel, ReviewCategories
 
 
 hostels= [
@@ -189,7 +188,7 @@ def vote(request, post="default"):
             request.session[selected.slug] = "NOTA"
         else:
             try:
-                cont = Contestant.objects.get(roll_no=choice)
+                cont = Contestant.objects.get(hostel=voter.hostel, post=selected, roll_no=choice)
             except Exception as e:
                 print(e)
                 return redirect('vote')
@@ -198,7 +197,24 @@ def vote(request, post="default"):
         for position in positions:
             if not request.session.get(position.slug):   
                 return redirect('named_vote', position.slug)
-        return render(request,'review.html',{'selectedCandidates':[]})
+        categories = ReviewCategories.objects.all()
+        cats = []
+        pos = []
+        for category in categories:
+            cats.append(category)
+            lis = []
+            for position in category.positions.all():
+                voted_for = request.session.get(position.slug)
+                if voted_for == 'NOTA':
+                    lis.append({'position':position, 'candidate':'NOTA'})
+                else:
+                    try:
+                        cand = Contestant.objects.get(hostel=voter.hostel, post=position, roll_no=voted_for)
+                    except:
+                        return redirect('vote')
+                    lis.append({'position':position, 'candidate':cand})
+            pos.append(lis)
+        return render(request,'review.html',{'categories':cats, 'candidates':pos, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
     # Get all contestants
     contestantList = Contestant.objects.filter(hostel=voter.hostel, post=selected)

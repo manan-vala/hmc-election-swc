@@ -1,5 +1,6 @@
 {% extends 'review_base.html' %}
 {% load static %}
+{% load tags %}
 {% block content %}
 <img class = "fixed right-0 top-0 sm:h-32 h-16 z-50 hidden sm:block " src = "{% static 'iitg.jpg' %}"></img>
 <div class="fixed  top-0 z-40 w-full h-32 lg:h-32 bg-black">
@@ -21,73 +22,29 @@
   </div>
 <form method="post">
     {% csrf_token %}
-    {% for candidate in selectedCandidates %}
-        
-        {% if candidate.0 == "Gen Sec" %}
-            <br>
-            <p class="ml-5 font-bold sm:ml-10 text-2xl sm:text-3xl">General Secretary</p>
-            <ul class="sm:flex sm:flex-wrap space-x-7 sm:space-x-10">
-                <button class="mt-3 mb-3 ml-5 sm:mt-5 sm:mb-5 sm:ml-10" type="submit" name="choice" value={{candidate.2}}>
-                    <li id="{{candidate.0}}"
-                    class="{{candidate.0}} py-5 hover-effect w-40 hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black px-4 rounded-md">
-                        <span class="py-4 content-center">
-                            <span
-                                class="bg_{{candidate.0}} relative bottom-2 bg-black text-white self-center transition-opacity duration-500 ease-in-out m-auto border border-black rounded-md bg-gray-100 text-base font-bold px-3 py-2 ">
-                                <span class="text_{{candidate.0}} hidden " >Change Vote</span><span class="index_{{candidate.0}}">{{candidate.0}}
-                                </span>
-                            </span>
-                        </span>
-                        {% if candidate.1 == "NOTA" %}
-                            <span class="py-6">
-                                <span><img
-                                    class="rounded-sm mt-3"
-                                    width="130  "
-                                    src="{% static 'contestants/Nota.jpeg' %}" />
-                                </span>
-                            </span>
-                            <p class="ml-0 mt-3 text-center text-lg font-bold text-gray-800">NOTA</p>
-                        {% else %}
-                            <span class="py-6">
-                                <span><img
-                                    class="rounded-sm mt-3"
-                                    width="130"
-                                    src="{% static candidate.1.pic %}" />
-                                </span>
-                            </span>
-                            <p class="ml-0 mt-3 text-center text-lg font-bold text-gray-800">{{candidate.1.name}}</p>
-                        {% endif %}
-                    </li>
-                </button>
-            </ul>
-            <br>
-        {% endif %}
 
-        {% if forloop.counter == 2 %}
-            <p class="ml-5 font-bold sm:ml-10 text-2xl sm:text-3xl">Boards</p>
-            <ul class="sm:flex sm:flex-wrap space-x-7 sm:space-x-10">
-            <button class="mt-3 mb-3 ml-5 sm:mt-5 sm:mb-5 sm:ml-10" type="submit" name="choice" value={{candidate.2}}>
-        {% endif %}
-
-        {% if forloop.counter >= 2 and 8 >= forloop.counter %}
-            {% if not forloop.counter == 2 %}
-                <button class="mt-3 mb-3 sm:mt-5 sm:mb-5" type="submit" name="choice" value={{candidate.2}}>
-            {% endif %}
-                <li id="{{candidate.0}}"
-                class="{{candidate.0}} py-5 hover-effect w-40 hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black px-4 rounded-md">
+    {% for category in categories %}
+        <br>
+        <p class="ml-5 font-bold sm:ml-10 text-2xl sm:text-3xl">{{category}}</p>
+        <ul class="sm:flex sm:flex-wrap space-x-7 sm:space-x-10">
+        <button class="mt-3 mb-3 ml-5 sm:mt-5 sm:mb-5 sm:ml-10" type="submit" name="choice" value={{candidate.2}}>
+            {% for obj in candidates|get_from_array:forloop.counter %}
+                <li id="{{obj.position}}"
+                class="{{obj.position}} py-5 hover-effect w-40 hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black px-4 rounded-md">
                     <span  class="py-4 content-center ">
                         <span
-                            class="bg_{{candidate.0}} relative bottom-2 bg-black text-white self-center transition-opacity duration-500 ease-in-out m-auto border border-black rounded-md bg-gray-100 text-base font-bold px-3 py-2 ">
-                            <span class="text_{{candidate.0}} hidden" >Change Vote</span><span class="index_{{candidate.0}}">
-                                {{candidate.0}}
+                            class="bg_{{obj.position}} relative bottom-2 bg-black text-white self-center transition-opacity duration-500 ease-in-out m-auto border border-black rounded-md bg-gray-100 text-base font-bold px-3 py-2 ">
+                            <span class="text_{{obj.position}} hidden" >Change Vote</span><span class="index_{{obj.position}}">
+                                {{obj.position.short}}
                             </span>
                         </span>
                     </span>
-                    {% if candidate.1 == "NOTA" %}
+                    {% if obj.candidate == "NOTA" %}
                         <span class="py-6">
                             <span><img
                                 class="rounded-sm mt-3"
                                 width="130"
-                                src="{% static 'contestants/Nota.jpeg' %}" />
+                                src="{% static 'Nota.jpeg' %}" />
                             </span>
                         </span>
                         <p class="ml-0 mt-3 text-center text-lg font-bold text-gray-800">NOTA</p>
@@ -96,88 +53,19 @@
                             <span><img
                                 class="rounded-sm mt-3"
                                 width="130"
-                                src="{% static candidate.1.pic %}" />
+                                src="{{ media_url }}{{ obj.candidate.image }}"
+                                data-src="{{ media_url }}{{ obj.candidate.image }}" />
                             </span>
                         </span>
-                        <p class="ml-0 mt-3 text-center text-lg font-bold text-gray-800">{{candidate.1.name}}</p>
+                        <p class="ml-0 mt-3 text-center text-lg font-bold text-gray-800">{{obj.candidate.name}}</p>
                     {% endif %}
                 </li>
             </button>
-        {% endif %}
 
-        <!-- {% if forloop.counter == 8 %}
-            <br>
-            </ul>
-            <p class="ml-5 sm:ml-10 font-bold text-2xl sm:text-3xl">Senate</p>
-        {% endif %} -->
-        
-        {% if forloop.counter >= 9 %}
-            {% if candidate.0 == "GS" %}
-                <p class="ml-5 sm:ml-10 font-bold text-2xl sm:text-3xl">Girls Senate</p>
-            {% endif %}
-            <ul class="sm:flex sm:flex-wrap space-x-7 sm:space-x-10">
-                {% if candidate.1 == "NOTA" %}
-                <button class="mt-3 mb-3 ml-5 sm:mt-5 sm:mb-5 sm:ml-10" type="submit" name="choice" value={{candidate.2}}>
-                    <li id="{{candidate.0}}"
-                        class="{{candidate.0}} py-5 hover-effect w-40 hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black px-4 rounded-md">
-                            <span  class="py-4 content-center ">
-                                <span
-                                    class="bg_{{candidate.0}} relative bottom-2 text-white bg-black self-center transition-opacity duration-500 ease-in-out m-auto border border-black rounded-md bg-gray-100 text-base font-bold px-3 py-2 ">
-                                    <span class="text_{{candidate.0}} hidden" >Change Vote</span><span class="index_{{candidate.0}}">
-                                        {% if candidate.0 == 'GS' %}
-                                            Girls
-                                        {% else %}
-                                            {{candidate.0}}
-                                        {% endif %}
-                                    </span>
-                                </span>
-                            </span>
-                            <span class="py-6">
-                                <span><img
-                                    class="rounded-sm mt-3"
-                                    width="130"
-                                    src="{% static 'contestants/Nota.jpeg' %}" />
-                                </span>
-                            </span>
-                            <p class="ml-0 mt-3 text-center text-lg font-bold text-gray-800">NOTA</p>
-                        </li>
-                </button>
-                {% else %}
-                    {% for cand in candidate.1 %}
-                        {% if forloop.counter == 1 %}
-                            <button class="mt-3 mb-3 ml-5 sm:mt-5 sm:mb-5 sm:ml-10" type="submit" name="choice" value={{candidate.2}}>
-                        {% else %}
-                            <button class="mt-3 mb-3 sm:mt-5 sm:mb-5" type="submit" name="choice" value={{candidate.2}}>
-                        {% endif %}
-                            <li id="{{candidate.0}}"
-                                class="{{candidate.0}} py-5 hover-effect w-40 hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black px-4 rounded-md">
-                                    <span class="py-4 content-center ">
-                                        <span
-                                            class="bg_{{candidate.0}} relative bottom-2 bg-black text-white self-center transition-opacity duration-500 ease-in-out m-auto border border-black rounded-md bg-gray-100 text-base font-bold px-3 py-2 ">
-                                            <span class="text_{{candidate.0}} hidden" >Change Vote</span><span class="index_{{candidate.0}}">
-                                                {% if candidate.0 == 'GS' %}
-                                                    Girls
-                                                {% else %}
-                                                    {{candidate.0}}
-                                                {% endif %}
-                                            </span>
-                                        </span>
-                                    </span>
-                                    <span class="py-6">
-                                        <span><img
-                                            class="rounded-sm mt-3"
-                                            width="130"
-                                            src="{% static cand.1.pic %}" />
-                                        </span>
-                                    </span>
-                                    <p class="ml-0 mt-3 text-center text-lg font-bold text-gray-800">{{cand.1.name}}</p>
-                            </li>
-                        </button>
-                    {% endfor %}
-                {% endif %}
-            </ul>
-        {% endif %}
+            {% endfor %}
+    
     {% endfor %}
+
     <div class="w-full mx-5 sm:ml-10 mb-10 mt-10">
         <input id="submit_pucca" type="submit" class="hidden" name="choice" value="done">
         <button id="submit_final" type="button" class="bg-black text-white hover:bg-blue-600 h-14 w-48 text-lg text-center font-bold rounded-sm next-btn">Submit</button>

@@ -92,7 +92,6 @@ class Contestant(models.Model):
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     tagline = models.CharField(max_length=1000, blank=True, default="Technology is my Middle Name!")
     image = models.ImageField(upload_to='ContestantImage/',null=True)
-    agendas=models.ManyToManyField(Agenda)
     agenda_pdf = models.FileField(upload_to='agenda/',null=True,validators=[FileExtensionValidator(['pdf'])])
     def __str__(self):
         return f"{self.email}:{self.post}"
@@ -119,3 +118,8 @@ class Stat(models.Model):
     def __str__(self):
         return f"{self.contestant.email}:{self.no_of_vote}"
     
+class ReviewCategories(models.Model):
+    name=models.CharField(max_length=50,null=False)
+    positions=models.ManyToManyField(Position)
+    def __str__(self):
+        return f"{self.name}"

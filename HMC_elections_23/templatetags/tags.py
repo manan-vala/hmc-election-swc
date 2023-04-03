@@ -15,3 +15,9 @@ def startswith(text):
 @register.filter
 def get_item(dictionary, key):
     return dictionary.get(key)
+
+@register.filter
+def get_from_array(arr, ind):
+    # print(ind)
+    # print(arr)
+    return arr[ind-1]
