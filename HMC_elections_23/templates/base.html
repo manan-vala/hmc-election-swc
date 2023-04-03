@@ -150,16 +150,16 @@
     {% for position in positions %}
         {% if data|get_item:position.slug == "selected" %}
         <!-- Selected -->
-          <li><button onclick="hamClick(this.id, '{{position.pk}}')" id= "ham-{{forloop.counter}}" Class="relative line active h-12 w-full pl-7 text-left  green_ki_ma_ki_black  waves-effect waves-light cursor-pointer bg-white bg-opacity-20">{{position.short}}</button></li>
+          <li><button onclick="hamClick('{{position.slug}}')" id= "ham-{{forloop.counter}}" Class="relative line active h-12 w-full pl-7 text-left  green_ki_ma_ki_black  waves-effect waves-light cursor-pointer bg-white bg-opacity-20">{{position.short}}</button></li>
         {% elif data|get_item:position.slug == "inactive" %}
          <!-- Inactive -->
-          <li><button onclick="hamClick(this.id, '{{position.pk}}')" id= "ham-{{forloop.counter}}" Class="relative line null opacity-50 pl-7 text-left h-12 w-full  green_ki_ma_ki_black waves-effect waves-light cursor-pointer hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
+          <li><button onclick="hamClick('{{position.slug}}')" id= "ham-{{forloop.counter}}" Class="relative line null opacity-50 pl-7 text-left h-12 w-full  green_ki_ma_ki_black waves-effect waves-light cursor-pointer hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
         {% elif data|get_item:position.slug == "nota" %}
          <!-- NOTA -->
-          <li><button onclick="hamClick(this.id, '{{position.pk}}')" id="ham-{{forloop.counter}}" Class="relative line nota pl-7 text-left h-12 w-full  green_ki_ma_ki_orange cursor-pointer waves-effect waves-light hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
+          <li><button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}" Class="relative line nota pl-7 text-left h-12 w-full  green_ki_ma_ki_orange cursor-pointer waves-effect waves-light hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
         {% elif data|get_item:position.slug == "voted" %}
          <!-- Voted --> 
-          <li><button onclick="hamClick(this.id, '{{position.pk}}')" id="ham-{{forloop.counter}}" Class="relative line voted waves-effect waves-light pl-7 text-left h-12 w-full  green_ki_ma_ki_blue cursor-pointer hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
+          <li><button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}" Class="relative line voted waves-effect waves-light pl-7 text-left h-12 w-full  green_ki_ma_ki_blue cursor-pointer hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
         {% endif %}
         {% endfor %}
         <br>
@@ -261,25 +261,12 @@
      }
      
    });
-   function hamClick(idstr,poststr){
-       // console.log(idstr);
-       var id = parseInt(idstr.substr(4,idstr.length-1));
-       if (id<9){
-         var post_value = poststr.toLowerCase();
-         // console.log(post_value);
-         
-         var temp = "#";
-         // console.log(temp);
-         var post = temp+post_value;
-       } 
-       else if(id==11){
-         var post = "#";
-         
-       }
-       else{
-         var post = "#";
-       }
-       window.location.href = post;
+   function hamClick(post){
+      if(window.location.pathname == '/vote'){
+        window.location.href = 'vote/' + post;
+      }else{
+        window.location.href = post;
+      }
      };
    
    // console.log(selected_new);

@@ -32,7 +32,7 @@ class Position(models.Model):
 class Voter(models.Model):
     name=models.CharField(max_length=100,unique=True)
     email=models.CharField(max_length=100,default="email@iitg.ac.in")
-    roll_no=models.CharField(max_length=10)
+    roll_no=models.CharField(max_length=10, unique=True)
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     is_voted=models.BooleanField(default=False)
     BRANCH = (
@@ -88,7 +88,7 @@ class Contestant(models.Model):
     email = models.CharField(max_length=50,null=False,primary_key=True)
     post =models.ForeignKey("Position",on_delete=models.CASCADE)
     agendas=models.ManyToManyField(Agenda)
-    roll_no = models.IntegerField(default=0)
+    roll_no = models.CharField(max_length=10, unique=True)
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     tagline = models.CharField(max_length=1000, blank=True, default="Technology is my Middle Name!")
     image = models.ImageField(upload_to='ContestantImage/',null=True)

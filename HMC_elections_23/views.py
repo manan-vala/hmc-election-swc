@@ -166,55 +166,53 @@ def save_image(request):
 @is_verified
 @is_valid
 def vote(request, post="default"):
-    if 'option' not in request.session.keys():
-        request.session['option'] = {}
+    # Get voter
     try:
         voter = Voter.objects.get(email=request.user.username)
     except:
-        voter = Voter.objects.get(email=request.user.last_name)
-    contestantList = Contestant.objects.filter(hostel=voter.hostel)
+        voter = Voter.objects.get(roll_no=request.user.last_name)
+
     positions = Position.objects.all()
+
+    # Get selected post
     selected = positions[0]
     for position in positions:
         if position.slug == post:
             selected = position
-
-    options = request.session['option']
-    data = {}
+    
     if request.method == "POST":
         try:
             choice = request.POST['choice']
         except:
             return redirect('vote')
         if choice == selected.name:
-            options[selected.slug] = "NOTA"
+            request.session[selected.slug] = "NOTA"
         else:
             try:
                 cont = Contestant.objects.get(roll_no=choice)
-            except:
+            except Exception as e:
+                print(e)
                 return redirect('vote')
-            options[selected.slug] = cont.email
-        
-        for slug,val in data:
-            if slug != selected.slug and val == 'inactive':
-                return redirect('named_vote', slug)
+            request.session[selected.slug] = cont.roll_no
 
-    data[selected.slug] = 'selected'
+        for position in positions:
+            if not request.session.get(position.slug):   
+                return redirect('named_vote', position.slug)
+        return render(request,'review.html',{'selectedCandidates':[]})
+
+    # Get all contestants
+    contestantList = Contestant.objects.filter(hostel=voter.hostel, post=selected)
+    data = {}
     for position in positions:
-        if position != selected:
-            vote = options.get(position.slug, None)
-            if vote == None:
-                data[position.slug] = 'inactive'
-            elif vote == 'NOTA':
-                data[position.slug] = 'nota'
-            else:
-                data[position.slug] = 'voted'
+        voted_for = request.session.get(position.slug)
+        if voted_for == 'NOTA':
+            data[position.slug] = 'nota'
+        elif voted_for == None:
+            data[position.slug] = 'inactive'
+        else:
+            data[position.slug] = 'voted'
 
-
-
-    # print(positions)
     return render(request,"vote.html",{'positions': positions,'selected':selected.name, 'data':data, 'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
-
 
 def error(request):
     return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})
