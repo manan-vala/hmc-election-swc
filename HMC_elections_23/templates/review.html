@@ -20,20 +20,18 @@
       <span>×</span>
     </button>
   </div>
-<form method="post">
+<form method="post" action="./vote_final">
     {% csrf_token %}
 
     {% for category in categories %}
         <br>
         <p class="ml-5 font-bold sm:ml-10 text-2xl sm:text-3xl">{{category}}</p>
-        <ul class="sm:flex sm:flex-wrap space-x-7 sm:space-x-10">
+        <div class="sm:flex sm:flex-wrap space-x-7 sm:space-x-10 ">
+        {% for obj in candidates|get_from_array:forloop.counter %}
         <button class="mt-3 mb-3 ml-5 sm:mt-5 sm:mb-5 sm:ml-10" type="submit" name="choice" value={{candidate.2}}>
-            {% for obj in candidates|get_from_array:forloop.counter %}
-                <li id="{{obj.position}}"
-                class="{{obj.position}} py-5 hover-effect w-40 hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black px-4 rounded-md">
-                    <span  class="py-4 content-center ">
-                        <span
-                            class="bg_{{obj.position}} relative bottom-2 bg-black text-white self-center transition-opacity duration-500 ease-in-out m-auto border border-black rounded-md bg-gray-100 text-base font-bold px-3 py-2 ">
+            <div id="{{obj.position}}" class="{{obj.position}} py-5 hover-effect w-40 hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black px-4 rounded-md">
+                    <span class="py-4 content-center ">
+                        <span class="bg_{{obj.position}} relative bottom-2 bg-black text-white self-center transition-opacity duration-500 ease-in-out m-auto border border-black rounded-md bg-gray-100 text-base font-bold px-3 py-2 ">
                             <span class="text_{{obj.position}} hidden" >Change Vote</span><span class="index_{{obj.position}}">
                                 {{obj.position.short}}
                             </span>
@@ -59,8 +57,9 @@
                         </span>
                         <p class="ml-0 mt-3 text-center text-lg font-bold text-gray-800">{{obj.candidate.name}}</p>
                     {% endif %}
-                </li>
-            </button>
+            </div>
+        </button>
+    </div>
 
             {% endfor %}
     

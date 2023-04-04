@@ -15,7 +15,7 @@ from pathlib import Path
 from .models import Contestant
 from HMC_elections.settings import MEDIA_ROOT, MEDIA_URL
 
-from .models import Contestant, Position,Hostel, ReviewCategories
+from .models import Contestant, Position,Hostel, ReviewCategories, Vote
 
 
 hostels= [
@@ -229,6 +229,26 @@ def vote(request, post="default"):
             data[position.slug] = 'voted'
 
     return render(request,"vote.html",{'positions': positions,'selected':selected.name, 'data':data, 'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
+
+@login_required
+@is_verified
+@is_valid
+def vote_final(request):
+    if request.method == "POST":
+        try:
+            choice = request.POST['choice']
+        except:
+            return redirect('vote')
+        if choice == "done":
+            # Check All Voted
+            positions = Position.objects.all()
+            final_vote = {}
+            for position in positions:
+                if not request.session.get(position.slug):
+                    return redirect('vote')
+                final_vote[position.slug] = request.session.get(position.slug)
+            
+            
 
 def error(request):
     return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})
