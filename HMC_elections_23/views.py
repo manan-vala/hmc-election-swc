@@ -12,8 +12,12 @@ import datetime
 from functools import wraps
 from HMC_elections_23.models import Voter
 from pathlib import Path
-from .models import Contestant
+from .models import Contestant, Setting
 from HMC_elections.settings import MEDIA_ROOT, MEDIA_URL
+from dateutil import parser
+from datetime import *
+import pytz
+
 
 from .models import Contestant, Position,Hostel, ReviewCategories, Vote
 
@@ -44,6 +48,26 @@ def index(request):
             return redirect('/home/'+selected_hostel)
     return render(request,'home.html',{'hostels':hostels})
 
+def is_election_open(function):
+    @wraps(function)
+    def wrap(request, *args, **kwargs):
+        election_start_time = parser.parse(Setting.objects.get(key="election_start_time").value)
+        election_end_time = parser.parse(Setting.objects.get(key="election_end_time").value)
+        current_datetime =  datetime.now(pytz.timezone('Asia/Calcutta'))
+        # election_end_time = 2023-06-19 17:21:00 IST
+        election_end_time = election_end_time.astimezone(current_datetime.tzinfo)
+        election_start_time = election_start_time.astimezone(current_datetime.tzinfo)
+
+        if current_datetime < election_start_time :
+            return render(request,'error.html',{'message': f'Elections have not started will start at {election_start_time}'})
+        
+
+        if current_datetime > election_end_time :
+            return render(request,'error.html',{'message': 'Elections have ended'})
+
+        return function(request, *args, **kwargs)  
+
+    return wrap
 
 def candidatesHomePage(request,hostel):
         hostel=hostel.capitalize()
@@ -116,6 +140,7 @@ def is_verified(function):
 # verification
 @login_required
 @is_valid
+@is_election_open
 def verification(request):
     request.session['ip']=get_client_ip(request)
     uid = str(uuid.uuid1()).split('-')
@@ -140,7 +165,8 @@ def verification(request):
 
 # save user_image
 @login_required
-@is_valid    
+@is_valid
+@is_election_open   
 def save_image(request):
     email = request.user.username
     voter = Voter.objects.get(email = email)
@@ -164,6 +190,7 @@ def save_image(request):
 @login_required
 @is_verified
 @is_valid
+@is_election_open
 def vote(request, post="default"):
     # Get voter
     try:
