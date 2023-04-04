@@ -235,6 +235,11 @@ def vote(request, post="default"):
 @is_valid
 def vote_final(request):
     if request.method == "POST":
+        # Get voter
+        try:
+            voter = Voter.objects.get(email=request.user.username)
+        except:
+            voter = Voter.objects.get(roll_no=request.user.last_name)
         try:
             choice = request.POST['choice']
         except:
@@ -247,8 +252,13 @@ def vote_final(request):
                 if not request.session.get(position.slug):
                     return redirect('vote')
                 final_vote[position.slug] = request.session.get(position.slug)
-            
-            
+
+            encrypted_vote = json.dumps(final_vote)
+            print(voter.hostel)
+            Vote.objects.create(vote=encrypted_vote, hostel=voter.hostel)
+            voter.is_voted = True
+            voter.save()
+        return render(request, "thankyou.html")
 
 def error(request):
     return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})
