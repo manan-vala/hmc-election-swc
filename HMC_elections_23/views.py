@@ -14,12 +14,11 @@ from HMC_elections_23.models import Voter
 from pathlib import Path
 from .models import Contestant, Setting
 from HMC_elections.settings import MEDIA_ROOT, MEDIA_URL
+from . import RSA
+from .models import Contestant, Position,Hostel, ReviewCategories, Vote, Setting
 from dateutil import parser
 from datetime import *
 import pytz
-
-
-from .models import Contestant, Position,Hostel, ReviewCategories, Vote
 
 
 hostels= [
@@ -279,8 +278,9 @@ def vote_final(request):
                 if not request.session.get(position.slug):
                     return redirect('vote')
                 final_vote[position.slug] = request.session.get(position.slug)
-
-            encrypted_vote = json.dumps(final_vote)
+            public_key = Setting.objects.get(key="public_key").value.encode()
+            ciphertext = RSA.encrypt(public_key, json.dumps(final_vote).encode())
+            encrypted_vote = ciphertext
             print(voter.hostel)
             Vote.objects.create(vote=encrypted_vote, hostel=voter.hostel)
             voter.is_voted = True

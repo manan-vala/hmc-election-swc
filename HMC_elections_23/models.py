@@ -106,7 +106,7 @@ class Vote(models.Model):
 
 class Setting(models.Model):
     key= models.CharField(max_length=50,null=False)
-    value=models.CharField(max_length=1000,null=False)
+    value=models.TextField(max_length=1000,null=False)
     def __str__(self):
         return f"{self.key}:{self.value}"
     
