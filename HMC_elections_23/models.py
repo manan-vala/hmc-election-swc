@@ -83,7 +83,7 @@ class Agenda(models.Model):
     def __str__(self):
         return f"{self.title}:{self.desc[0:70]}"
 
-class Contestant(models.Model):
+class Contestant(models.Model): 
     name = models.CharField(max_length=50,null=False )
     email = models.CharField(max_length=50,null=False,primary_key=True)
     post =models.ForeignKey("Position",on_delete=models.CASCADE)
@@ -112,7 +112,9 @@ class Setting(models.Model):
     
 
 class Stat(models.Model):
+    # contestant= models.CharField(max_length=100)
     contestant= models.ForeignKey(Contestant,on_delete=models.CASCADE)
+    # position=models.ForeignKey(Position,on_delete=models.CASCADE)
     no_of_vote= models.IntegerField(default=0)
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     def __str__(self):

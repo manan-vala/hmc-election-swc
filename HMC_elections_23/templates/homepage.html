@@ -22,11 +22,7 @@
         width:100%;
     }
 
-    .video-container::after {
-        padding-top: 56.25%;
-        display: block;
-        content: '';
-    }
+   
 
     .video-container iframe {
         position: absolute;
@@ -199,92 +195,34 @@
       <div
         class="designation_tab container mx-auto flex flex-wrap justify-center"
       >
+      {% for post in posts %}
         <button
           class="tablinks float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'VP')"
+          onclick="openDesignation(event, '{{post.name}}')"
           id="default_tab"
         >
-          VP
+         {{ post.short }}
         </button>
-        <button
-          class="tablinks transition float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'Technical')"
-        >
-          Technical
-        </button>
-        <button
-          class="tablinks transition float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'Cultural')"
-        >
-          Cultural
-        </button>
-        <button
-          class="tablinks transition float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'Sports')"
-        >
-          Sports
-        </button>
-        <button
-          class="tablinks transition float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'Welfare')"
-        >
-          Welfare
-        </button>
-        <button
-          class="tablinks transition float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'HAB')"
-        >
-          HAB
-        </button>
-        <button
-          class="tablinks transition float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'SWC')"
-        >
-          SWC
-        </button>
-        <button
-          class="tablinks transition float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'SAIL')"
-        >
-          SAIL
-        </button>
-        <button
-          class="tablinks transition float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'UG_Senator')"
-        >
-          UG Senator
-        </button>
-        <button
-          class="tablinks transition float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'PG_Senator')"
-        >
-          PG Senator
-        </button>
-        <button
-          class="tablinks transition float-left cursor-pointer px-6 py-2 hover:text-blue-600"
-          onclick="openDesignation(event, 'G_Senator')"
-        >
-          Girls Senator
-        </button>
+      {% endfor %}
       </div>
       
       
       {% for i in candidates %}
-
+        
          <section id="{{i.1}}" class="text-gray-600 body-font designation_tabcontent">
         <div class="container px-5 py-24 mx-auto">
           <div class="flex flex-wrap -m-4">
             
             {% for j in i.2 %}
-           
+            
             <div class="p-4 md:w-1/3">
               <div
                 class="h-full border-2 border-black border-opacity-60 rounded-lg overflow-hidden"
               >
-
+              
                 <div class="video-container">
                   
-                  <iframe src="/{{j.video}}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                  <img src="/media/{{j.image}}" alt="">
                 </div>
 
                 <div class="p-6">
@@ -298,14 +236,7 @@
                   >
                     {{ j.name }}
                   </h1>
-                  <ul class="designation-list browser-default space-y-1">
-                    <li style="font-size: 1.3em">
-                      1. {{ j.agenda1 }}
-                    </li>
-                    <li style="font-size: 1.3em"> 2. {{j.agenda2}}</li>
-                    <li style="font-size: 1.3em"> 3. {{j.agenda3}}</li>
-                    <li style="font-size: 1.3em"> 4. {{j.agenda4}}</li>
-                  </ul>
+                
                   <div class="mt-4">
                     
                     <a
@@ -333,16 +264,9 @@
             </div>
          </section>
       {% endfor %}
-  
-      <div id="VP" class="designation_tabcontent"></div>
-      <div id="Tech" class="designation_tabcontent"></div>
-      <div id="Cultural" class="designation_tabcontent"></div>
-      <div id="Sports" class="designation_tabcontent"></div>
-      <div id="Welfare" class="designation_tabcontent"></div>
-      <div id="HAB" class="designation_tabcontent"></div>
-      <div id="3_Senator" class="designation_tabcontent"></div>
-      <div id="PG_Senator" class="designation_tabcontent"></div>
-      <div id="G_Senator" class="designation_tabcontent"></div>
+  {% for post in posts %}
+      <div id="{{ post.short }}" class="designation_tabcontent"></div>
+      {% endfor %}
     </section>
     <script src="{% static 'js/home.js' %}"></script>
     <script src="https://vjs.zencdn.net/7.10.2/video.min.js"></script>
