@@ -97,7 +97,7 @@ class Contestant(models.Model):
         return f"{self.email}:{self.post}"
 
 class Vote(models.Model):
-    vote = models.CharField(max_length=200)
+    vote = models.CharField(max_length=2000)
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     def __str__(self):
         return self.vote
