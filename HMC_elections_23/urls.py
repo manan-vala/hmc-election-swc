@@ -13,7 +13,7 @@ urlpatterns = [
     path("vote",views.vote,name="vote"),
     path("error",views.error,name="error"),
     path("thanku",views.thanku,name="thanku"),
-    path("vote_final", views.vote_final, name="vote_final")
+    # path("vote_final", views.vote_final, name="vote_final")
 ]
 
 

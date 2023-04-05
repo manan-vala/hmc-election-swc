@@ -12,75 +12,37 @@ import datetime
 from functools import wraps
 from HMC_elections_23.models import Voter
 from pathlib import Path
-from .models import Contestant, Setting
+
+from .models import Contestant
 from HMC_elections.settings import MEDIA_ROOT, MEDIA_URL
-from . import RSA
-from .models import Contestant, Position,Hostel, ReviewCategories, Vote, Setting
-from dateutil import parser
-from datetime import *
-import pytz
+from .models import Contestant, Position,Hostel
 
 
-hostels= [
-        'BRAHMAPUTRA',
-        'DHANSIRI',
-        'DIBANG',
-        'DIHING',
-        'DISANG',
-        'KAMENG',
-        'KAPILI',
-        'LOHIT',
-        'MANAS',
-        'MARRIED SCHOLARS HOSTEL',
-        'SIANG',
-        'SUBHANSIRI',
-        'UMIAM',
-        'BARAK',
-]
+
 def index(request):
+    hostels=Hostel.objects.all()
     if request.method == 'POST':
         selected_hostel = request.POST.get('hostel', '') 
+        hostel=Hostel.objects.get(name=selected_hostel)
+        slug=hostel.slug
+        print(slug)
         if (selected_hostel == ''):
             return redirect('index')
         else:
-            selected_hostel = selected_hostel.replace(' ','_').lower()
-            return redirect('/home/'+selected_hostel)
+            return redirect('/home/'+slug)
     return render(request,'home.html',{'hostels':hostels})
 
-def is_election_open(function):
-    @wraps(function)
-    def wrap(request, *args, **kwargs):
-        election_start_time = parser.parse(Setting.objects.get(key="election_start_time").value)
-        election_end_time = parser.parse(Setting.objects.get(key="election_end_time").value)
-        current_datetime =  datetime.now(pytz.timezone('Asia/Calcutta'))
-        # election_end_time = 2023-06-19 17:21:00 IST
-        election_end_time = election_end_time.astimezone(current_datetime.tzinfo)
-        election_start_time = election_start_time.astimezone(current_datetime.tzinfo)
-
-        if current_datetime < election_start_time :
-            return render(request,'error.html',{'message': f'Elections have not started will start at {election_start_time}'})
-        
-
-        if current_datetime > election_end_time :
-            return render(request,'error.html',{'message': 'Elections have ended'})
-
-        return function(request, *args, **kwargs)  
-
-    return wrap
 
 def candidatesHomePage(request,hostel):
         hostel=hostel.capitalize()
-        post=[]
-
+        contestants=[]
         Hostels = Hostel.objects.get(name=hostel)
-        VPPosts=Position.objects.get(name='VP')
-        HABPosts=Position.objects.get(name='HAB')
-        contestants = [
-                ('VP', 'VP',Contestant.objects.filter(post=VPPosts,hostel=Hostels).order_by('?')),
-                ('HAB', 'HAB',Contestant.objects.filter(post=HABPosts,hostel=Hostels).order_by('?'))
-                
-            ]
-        return render(request,'homepage.html',{'hostel':Hostels,'candidates':contestants})
+        posts=Position.objects.all()
+        for j in posts:
+            post=Position.objects.get(name=j)
+            contestants.append([post.short,post.name,Contestant.objects.filter(post=post,hostel=Hostels).order_by('?')])
+        
+        return render(request,'homepage.html',{'hostel':Hostels,'candidates':contestants,'posts':posts})
         
          
 
@@ -139,7 +101,6 @@ def is_verified(function):
 # verification
 @login_required
 @is_valid
-@is_election_open
 def verification(request):
     request.session['ip']=get_client_ip(request)
     uid = str(uuid.uuid1()).split('-')
@@ -164,8 +125,7 @@ def verification(request):
 
 # save user_image
 @login_required
-@is_valid
-@is_election_open   
+@is_valid    
 def save_image(request):
     email = request.user.username
     voter = Voter.objects.get(email = email)
@@ -189,108 +149,50 @@ def save_image(request):
 @login_required
 @is_verified
 @is_valid
-@is_election_open
 def vote(request, post="default"):
-    # Get voter
+    if 'option' not in request.session.keys():
+        request.session['option'] = {}
     try:
         voter = Voter.objects.get(email=request.user.username)
     except:
-        voter = Voter.objects.get(roll_no=request.user.last_name)
-
+        voter = Voter.objects.get(email=request.user.last_name)
+    contestantList = Contestant.objects.filter(hostel=voter.hostel)
     positions = Position.objects.all()
-
-    # Get selected post
     selected = positions[0]
     for position in positions:
         if position.slug == post:
             selected = position
-    
+
+    options = request.session['option']
+    data = {}
     if request.method == "POST":
         try:
             choice = request.POST['choice']
         except:
             return redirect('vote')
-        if choice == selected.name:
-            request.session[selected.slug] = "NOTA"
+        if choice == selected.slug:
+            options[selected.slug] = "NOTA"
         else:
             try:
-                cont = Contestant.objects.get(hostel=voter.hostel, post=selected, roll_no=choice)
-            except Exception as e:
-                print(e)
-                print(f"1 {voter.hostel}{selected}{choice}")
+                cont = Contestant.objects.get(roll_no=choice)
+            except:
                 return redirect('vote')
-            request.session[selected.slug] = cont.roll_no
-
-        for position in positions:
-            if not request.session.get(position.slug):   
-                return redirect('named_vote', position.slug)
-        categories = ReviewCategories.objects.all()
-        cats = []
-        pos = []
-        for category in categories:
-            cats.append(category)
-            lis = []
-            for position in category.positions.all():
-                voted_for = request.session.get(position.slug)
-                if voted_for == 'NOTA':
-                    lis.append({'position':position, 'candidate':'NOTA'})
-                else:
-                    try:
-                        cand = Contestant.objects.get(hostel=voter.hostel, post=position, roll_no=voted_for)
-                    except Exception as e:
-                        print(e)
-                        print(f"2 {voter.hostel}{position}{voted_for}")
-                        return redirect('vote')
-                    lis.append({'position':position, 'candidate':cand})
-            pos.append(lis)
-        return render(request,'review.html',{'categories':cats, 'candidates':pos, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL,
-         'post':post})
-
-    # Get all contestants
-    contestantList = Contestant.objects.filter(hostel=voter.hostel, post=selected)
-    data = {}
+            options[selected.slug] = cont.email
+    
+    data[selected.slug] = 'selected'
     for position in positions:
-        voted_for = request.session.get(position.slug)
-        if voted_for == 'NOTA':
-            data[position.slug] = 'nota'
-        elif voted_for == None:
-            data[position.slug] = 'inactive'
-        else:
-            data[position.slug] = 'voted'
+        if position != selected:
+            vote = options.get(position.slug, None)
+            if vote == None:
+                data[position.slug] = 'inactive'
+            elif vote == 'NOTA':
+                data[position.slug] = 'nota'
+            else:
+                data[position.slug] = 'voted'
 
+    # print(positions)
     return render(request,"vote.html",{'positions': positions,'selected':selected.name, 'data':data, 'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
-@login_required
-@is_verified
-@is_valid
-@is_election_open
-def vote_final(request):
-    if request.method == "POST":
-        # Get voter
-        try:
-            voter = Voter.objects.get(email=request.user.username)
-        except:
-            voter = Voter.objects.get(roll_no=request.user.last_name)
-        try:
-            choice = request.POST['choice']
-        except:
-            return redirect('vote')
-        if choice == "done":
-            # Check All Voted
-            positions = Position.objects.all()
-            final_vote = {}
-            for position in positions:
-                if not request.session.get(position.slug):
-                    return redirect('vote')
-                final_vote[position.slug] = request.session.get(position.slug)
-            public_key = Setting.objects.get(key="public_key").value.encode()
-            ciphertext = RSA.encrypt(public_key, json.dumps(final_vote).encode())
-            encrypted_vote = ciphertext
-            print(voter.hostel)
-            Vote.objects.create(vote=encrypted_vote, hostel=voter.hostel)
-            voter.is_voted = True
-            voter.save()
-        return render(request, "thankyou.html")
 
 def error(request):
     return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})
