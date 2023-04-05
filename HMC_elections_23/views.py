@@ -287,10 +287,9 @@ def vote_final(request):
             voter.save()
         return render(request, "thankyou.html")
 
-def error(request):
-    return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})
+def logout(request):
 
-def thanku(request):
-   
-    return render(request,"thankyou.html")
+    logout(request)
+
+    return render(request,"home.html")
 
