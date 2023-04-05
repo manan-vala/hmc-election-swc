@@ -1,5 +1,5 @@
 
-from .forms import FileUploadForm,FileUploadFormContestant
+from .forms import FileUploadForm
 import csv
 from .models import Contestant, Position, Hostel, ReviewCategories, Vote, Setting
 import pytz
@@ -70,6 +70,7 @@ def upload_file_voter(request):
 
 
 def index(request):
+    hostels=Hostel.objects.all()
     if request.method == 'POST':
         selected_hostel = request.POST.get('hostel', '')
         if (selected_hostel == ''):
@@ -78,6 +79,7 @@ def index(request):
             selected_hostel = selected_hostel.replace(' ', '_').lower()
             return redirect('/home/'+selected_hostel)
     return render(request, 'home.html', {'hostels': hostels})
+
 
 
 def is_election_open(function):
@@ -204,7 +206,6 @@ def verification(request):
         form = FormWithCaptcha()
         return render(request, 'verification.html', {'form': form, 'rollNumber': rollNumber, 'dept': dept, 'reCaptchaKey': reCaptchaKey, 'voter_id': uid[0].upper()})
 
-
 # save user_image
 @login_required
 @is_valid
@@ -262,6 +263,7 @@ def vote(request, post="default"):
                     hostel=voter.hostel, post=selected, roll_no=choice)
             except Exception as e:
                 print(e)
+                print(f"1 {voter.hostel}{selected}{choice}")
                 return redirect('vote')
             request.session[selected.slug] = cont.roll_no
 
@@ -304,9 +306,36 @@ def vote(request, post="default"):
     return render(request, "vote.html", {'positions': positions, 'selected': selected.name, 'data': data, 'contestantList': contestantList, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
 
+def logout(request):
+
+    logout(request)
+
+    return render(request,"home.html")
+
+def enterPrivKey(request):
+    if  request.method=='POST':
+        priv_key= request.POST['priv_key']
+        key=priv_key
+        votes=Vote.objects.all()
+        Stat.objects.all().delete()
+        for vote in votes:
+            text=json.loads(RSA.decrypt(key.encode(), vote.vote, password=None))
+            for key,value in text.items():
+                try:
+                    contestant=Stat.objects.get(contestant=value, hostel=vote.hostel, position=Position.objects.get(slug=key))
+                except:
+                    contestant=Stat.objects.create(contestant=value,no_of_vote=0,hostel=vote.hostel,position=Position.objects.get(slug=key))
+                contestant.no_of_vote+=1
+                contestant.save()
+        return redirect('enterprivatekey')
+    else:
+       return render(request, 'enterkey.html')
+
+
 @login_required
 @is_verified
 @is_valid
+@is_election_open
 def vote_final(request):
     if request.method == "POST":
         # Get voter
