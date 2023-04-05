@@ -83,7 +83,7 @@ class Agenda(models.Model):
     def __str__(self):
         return f"{self.title}:{self.desc[0:70]}"
 
-class Contestant(models.Model):
+class Contestant(models.Model): 
     name = models.CharField(max_length=50,null=False )
     email = models.CharField(max_length=50,null=False,primary_key=True)
     post =models.ForeignKey("Position",on_delete=models.CASCADE)
