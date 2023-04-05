@@ -1,9 +1,9 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 import json
-from .models import Voter
+from .models import Voter,Stat,Contestant
 import base64
-from .forms import FormWithCaptcha
+from .forms import FormWithCaptcha,EnterPrivateKey
 from django.contrib.auth.decorators import login_required
 from django.conf import settings as conf_settings
 reCaptchaKey=conf_settings.RECAPTCHA_PUBLIC_KEY
@@ -19,6 +19,7 @@ from .models import Contestant, Position,Hostel, ReviewCategories, Vote, Setting
 from dateutil import parser
 from datetime import *
 import pytz
+
 
 
 hostels= [
@@ -298,3 +299,70 @@ def logout(request):
 
     return render(request,"home.html")
 
+
+def enterPrivKey(request):
+    if  request.method=='POST':
+        priv_key= request.POST['priv_key']
+        key=priv_key
+        print("Key is")
+        print(key)
+        votes=Vote.objects.all()
+        for vote in votes:
+            text=json.loads(RSA.decrypt(key.encode(), vote.vote, password=None))
+            print("Text would come here")
+            print(text)
+            for key,value in text:
+                contestant=Stat.objects.filter(contestant=value)
+                if not contestant:
+                    contestant=Stat.objects.create(contestant=value,no_of_vote=0,hostel=vote.hostel,position=Position.objects.get(slug=key))
+                contestant.no_of_vote+=1
+                contestant.save()
+            
+            #1 Contestant Votes Hostel
+                
+        return redirect('enterprivatekey')
+    else:
+       
+       return render(request, 'enterkey.html')
+
+
+
+# def decrypt():
+#     votes=Vote.objects.all()
+#     for encvote in votes.vote:
+#         encrypted_msg_str = encvote
+#         private_key = '''MIIEpQIBAAKCAQEAtPV78QtNYJwHHPnRjbO1oFYn8W1XIsRC7aw5HsKHFiayNgUF
+#         QqpZIGbUgt/pVEhQhQJH7LHgVsr498k9aZjWaVARC6e/j4xUswp9JseCevAS1/jh
+#         rzz0FU36mTlTs0EccMii4hED/JlrEEhW+1rQyIYCDC/Wv9Nnep9GteByaENiy7Zs
+#         uh07+GhmPHTjEeNq22JRmyTIv2iszzWEC0YcIan0QzrNKWLGy/k3JqI+UKYI3Vgb
+#         15qkmMvx3zwC5q9JCmxKcReBc6YcCJtHnxg6R2pWNqLlOrUM66jVwBttVSBMZ4Qd
+#         uszWJgKcBWzgEzi7vmWXSaMNxgbBXqb1qQorfQIDAQABAoIBAQCGPtOa6AKYWEgi
+#         o+ZlFFv6vc/WGIKbJTRts+WQP0oOEdkFoEXdxhhmpEKlcM1dnGQ3uJB5NSCz4tI+
+#         qMlpjFwMNrzeg6zmJnozdOWRnlLbNz0TgeyTn0mIgJgXkeLZScV6mi3UPkFR5NL7
+#         el8lC6N2D4x3VAohtwi+fGjtxru5QnthZhGToyt85JOjb8Cr1R07z27//KGPvcxh
+#         9EMa2uABMUDwkMOOq54BQJCDnvXT9xLyBAIjEbIjlezaGM7aZAvS2mm8HGkXzHbH
+#         an/q0T+lnPKQc6uIoUTrnoTDk/bUiYQXU4m0sB0aPoCcRoBwhv30t7dcXbm4gsOL
+#         RJcaf451AoGBAO9inrZWylmshZbbNQJFizKXNZRNDAxvJN0THqiU6AQinlBTYyQC
+#         MmAcRI7es1kyBj/fUaQoWtOEgW3cSZjzI9zJOj7GCyDC8iFj3Kfy80iX6++3K0Nd
+#         bVAd5sAVHEBp9i/9gxaIGGKi5CnVji0EsHDvZEnBXguALvsBbLAV3P2rAoGBAMGE
+#         v+P04fdU3Pp7jbYOPhuw8yWt81JjC3cmgWna1QOlIFfmValwva9UNI5Pl4X5Qtx8
+#         BEltZpMPwH7yMFicedna6yNgKaGgsXWLaptTqGoIby1VlF7/QPqkPOdxNclPT6km
+#         PA8GzXvzZqw37kKiZ4yaCV0je8YwD/+0XVJhRcN3AoGBAJvyfT6AD9aXY3fBWike
+#         sO3GP+tavgyjozo6KHDegL+g5c2iZSWiILsn7ym7vs7One+iRgdRGspMuhyds3xm
+#         eOhuVvlp/vnaxe4mpirrRL336oYBp7d896eHszlTB1KXNQBSgMF+65PmVglCzBpb
+#         wa3w5j5+MAwB95khdnLH6219AoGBAIFvxFW5xqaDCac0mu2pixtEeO278uMpQlL4
+#         21itOQtOGFsSwjsqIIW0Ic8KJ4RB29nTzZ47YX996rg+T94FE2+HAP3RZScpb2j6
+#         zlyEUUJSz+IXurzrqE+9KMt5Kouy08qEu2klmK2OeR857dB+BhrCMP8uK6y9GwZi
+#         YoUmcN4zAoGAUWf0tmRf8cSHek7LPQp9WUqBmH/Ow3TTu8VMBmJmnF1Fh5VP+LfZ
+#         gYu2WNx0sGi5hesGsrBn8V9Z5XozAxfmgJaq0BObsqgtUUWTlu7YtLimuOKmJ/A6
+#         nu/dGT4bMzbPXynC3MFbqKy98GyIRG8S6YD24rSO+Hv5dKNDuBXA0OY='''
+#         modulus = <modulus>
+
+# # Step 2: Convert the encrypted message string to an integer
+#         encrypted_msg = int(encrypted_msg_str)
+
+# # Step 3: Decrypt the message
+#         decrypted_msg = pow(encrypted_msg, private_key, modulus)
+
+# # Step 4: Convert the decrypted message integer to a string
+#         decrypted_msg_str = str(decrypted_msg)
