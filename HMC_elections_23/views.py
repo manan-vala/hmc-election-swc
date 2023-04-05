@@ -71,7 +71,7 @@ def is_election_open(function):
 def candidatesHomePage(request,hostel):
         hostel=hostel.capitalize()
         post=[]
-    
+
         Hostels = Hostel.objects.get(name=hostel)
         VPPosts=Position.objects.get(name='VP')
         HABPosts=Position.objects.get(name='HAB')
@@ -217,6 +217,7 @@ def vote(request, post="default"):
                 cont = Contestant.objects.get(hostel=voter.hostel, post=selected, roll_no=choice)
             except Exception as e:
                 print(e)
+                print(f"1 {voter.hostel}{selected}{choice}")
                 return redirect('vote')
             request.session[selected.slug] = cont.roll_no
 
@@ -236,11 +237,14 @@ def vote(request, post="default"):
                 else:
                     try:
                         cand = Contestant.objects.get(hostel=voter.hostel, post=position, roll_no=voted_for)
-                    except:
+                    except Exception as e:
+                        print(e)
+                        print(f"2 {voter.hostel}{position}{voted_for}")
                         return redirect('vote')
                     lis.append({'position':position, 'candidate':cand})
             pos.append(lis)
-        return render(request,'review.html',{'categories':cats, 'candidates':pos, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
+        return render(request,'review.html',{'categories':cats, 'candidates':pos, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL,
+         'post':post})
 
     # Get all contestants
     contestantList = Contestant.objects.filter(hostel=voter.hostel, post=selected)
@@ -259,6 +263,7 @@ def vote(request, post="default"):
 @login_required
 @is_verified
 @is_valid
+@is_election_open
 def vote_final(request):
     if request.method == "POST":
         # Get voter
