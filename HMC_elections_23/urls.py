@@ -5,6 +5,7 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('upload',views.upload_file_voter,name="upload"),
     path('home/<str:hostel>/',views.candidatesHomePage,name="homepage"),
     path('verification/', views.verification,name="verification"),
 	path('save_image/', views.save_image,name="save_image"),
