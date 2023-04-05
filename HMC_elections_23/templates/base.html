@@ -148,7 +148,7 @@
   <div id="primary_nav" class="fixed  block w-36 left-0 h-full z-10 bg-black">
       <ul class="block mt-8 list-none text-left transition no-underline text-white font-bold text-xl ml-4">
     {% for position in positions %}
-        {% if data|get_item:position.slug == "selected" %}
+        {% if position.name == selected %}
         <!-- Selected -->
           <li><button onclick="hamClick('{{position.slug}}')" id= "ham-{{forloop.counter}}" Class="relative line active h-12 w-full pl-7 text-left  green_ki_ma_ki_black  waves-effect waves-light cursor-pointer bg-white bg-opacity-20">{{position.short}}</button></li>
         {% elif data|get_item:position.slug == "inactive" %}
