@@ -1,21 +1,6 @@
 from django.db import models
 from django.core.validators import FileExtensionValidator
 
-HOSTEL_CHOICE = (
-        ('Lohit', 'Lohit'),
-        ('Bhrama', 'Bhramaputra'),
-        ('Siang','Siang'),
-        ('Disang','Disang'),
-        ('Dihing','Dihing'),
-        ('Kameng','Kameng'),
-        ('Kapili','Kapili'),
-        ('Manas','Manas'),
-        ('Barak','Barak'),
-        ('Umiam','Umiam'),
-        ('Subansiri','Subansiri'),
-        ('Dhansiri','Dhansiri'),
-    )
-
 class Hostel(models.Model):
     name=models.CharField(max_length=100,unique=True)
     slug = models.CharField(max_length=30, unique=True)
@@ -112,13 +97,12 @@ class Setting(models.Model):
     
 
 class Stat(models.Model):
-    # contestant= models.CharField(max_length=100)
-    contestant= models.ForeignKey(Contestant,on_delete=models.CASCADE)
-    # position=models.ForeignKey(Position,on_delete=models.CASCADE)
+    contestant= models.CharField(max_length=100)
+    position=models.ForeignKey(Position,on_delete=models.CASCADE)
     no_of_vote= models.IntegerField(default=0)
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     def __str__(self):
-        return f"{self.contestant.email}:{self.no_of_vote}"
+        return f"{self.contestant}:{self.no_of_vote}"
     
 class ReviewCategories(models.Model):
     name=models.CharField(max_length=50,null=False)
