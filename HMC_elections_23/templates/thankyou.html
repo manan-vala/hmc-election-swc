@@ -45,14 +45,7 @@
         <div class="h-10"></div>
         <span>Thank You</span>
         <div class="h-5"></div>
-        <p class="text-2xl">Add <span class="text-or">this</span> to your story and tag your friends to go and vote</p>
-        <div class="h-7"></div>
-        <button
-          class="bg-orange transition text-lg font-ah text-white border-0 rounded-3xl py-1 px-8 focus:outline-none hover:bg-blue-600 rounded md:mt-0"
-        >   
-            <a href="#" id="share">Download</a>
-        </button>
-        <div class="h-7"></div>
+    
 
     </div>
          
@@ -68,17 +61,6 @@
         </span>
         </div>
       </div>
-    <script>
-        $(document).ready(function () {
-            let links = [
-                "{% static 'Yellow.jpg' %}",
-                "{% static 'Pink.jpg' %}",
-                "{% static 'Blue.jpg' %}",
-                "{% static 'Green.jpg' %}",
-            ];
-            let random_num  = Math.floor(Math.random() * 4);
-            $("#share").attr("href", links[random_num]);
-        });
-    </script>
+
 </body>
 </html>

@@ -194,10 +194,9 @@ def vote(request, post="default"):
     return render(request,"vote.html",{'positions': positions,'selected':selected.name, 'data':data, 'contestantList':contestantList,'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
 
-def error(request):
-    return render(request,"error.html",{'message': 'Voting Time is over.See you next year'})
+def logout(request):
 
-def thanku(request):
-   
-    return render(request,"thankyou.html")
+    logout(request)
+
+    return render(request,"home.html")
 
