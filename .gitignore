@@ -1,3 +1,4 @@
+.env.prod
 # Migrations
 **/migrations/**
 !**/migrations
