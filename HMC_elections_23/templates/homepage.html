@@ -134,7 +134,7 @@
           href="#candidiates"
           >Candidiates</a
         >
-	<a href='/election_portal'>
+	<a href='../../login'>
         <button
           class="transition inline-flex items-center bg-black text-white border-0 py-3 px-4 focus:outline-none hover:bg-white hover:text-black rounded mt-4 md:mt-0"
         >
@@ -218,7 +218,7 @@
                   <div class="mt-4">
                     
                     <a
-                      class="agenda__link text-indigo-500 inline-flex items-center md:mb-2 lg:mb-0" href="{% static j.agendaPDF %}"
+                      class="agenda__link text-indigo-500 inline-flex items-center md:mb-2 lg:mb-0" href="/{{ media_url }}{{ j.agenda_pdf }}"
                       >View Agenda
                       <svg
                         class="w-4 h-4 ml-2"

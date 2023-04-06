@@ -262,7 +262,7 @@
      
    });
    function hamClick(post){
-      if(window.location.pathname == '/vote'){
+      if(window.location.pathname.endsWith('/vote')){
         window.location.href = 'vote/' + post;
       }else{
         window.location.href = post;
