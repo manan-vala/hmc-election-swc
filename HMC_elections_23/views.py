@@ -171,19 +171,13 @@ def is_valid(function):
         if request.user.is_anonymous:
             return redirect('login')
         email = request.user.username
-        try:
-            # this contains the roll_number coming from the request
-            rollNumber = int(request.user.last_name)
-        except Exception as e:
-            rollNumber = 1
-            return render(request, 'error.html', {'message': 'You are not a recognized voter! Please login with your student id.'})
-        if (Voter.objects.all().filter(email=email).exists() or Voter.objects.all().filter(roll_no=rollNumber).exists()):
+        if (Voter.objects.all().filter(email=email).exists()):
             try:
                 voter = Voter.objects.get(email=email)
-            except:
-                voter = Voter.objects.get(roll_no=rollNumber)
-                voter.email = email
-                voter.save()
+            except Exception as e:
+                print(e)
+                return render(request, 'error.html', {'message': 'You are not a recognized voter! Please login with your student id.'})
+       
             if voter.is_voted:
                 return render(request, 'error.html', {'message': 'You have already voted, hope we meet next year.'})
             else:
