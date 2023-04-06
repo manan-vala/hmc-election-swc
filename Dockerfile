@@ -1,7 +1,7 @@
 FROM python:3.8-alpine
 
 RUN apk update \
-    && apk add gcc python3-dev musl-dev
+    && apk add gcc python3-dev musl-dev build-essential
 RUN pip install --upgrade pip
 
 WORKDIR /app
