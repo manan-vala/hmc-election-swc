@@ -16,7 +16,7 @@ class Position(models.Model):
 
 class Voter(models.Model):
     name=models.CharField(max_length=100)
-    email=models.CharField(max_length=100,default="email@iitg.ac.in")
+    email=models.CharField(max_length=150, unique=True)
     roll_no=models.CharField(max_length=10, unique=True)
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     is_voted=models.BooleanField(default=False)
@@ -72,14 +72,14 @@ class Contestant(models.Model):
     name = models.CharField(max_length=50,null=False )
     email = models.CharField(max_length=50,null=False,primary_key=True)
     post =models.ForeignKey("Position",on_delete=models.CASCADE)
-    agendas=models.ManyToManyField(Agenda)
+    agendas=models.ManyToManyField(Agenda, blank=True)
     roll_no = models.CharField(max_length=10, unique=True)
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     tagline = models.CharField(max_length=1000, blank=True, default="Technology is my Middle Name!")
-    image = models.ImageField(upload_to='ContestantImage/',null=True)
-    agenda_pdf = models.FileField(upload_to='agenda/',null=True,validators=[FileExtensionValidator(['pdf'])])
+    image = models.ImageField(upload_to='contestant_images/',null=True)
+    agenda_pdf = models.FileField(upload_to='agendas/',null=True,validators=[FileExtensionValidator(['pdf'])])
     def __str__(self):
-        return f"{self.email}:{self.post}"
+        return f"{self.email}:{self.post}:{self.hostel.name}"
 
 class Vote(models.Model):
     vote = models.CharField(max_length=2000)

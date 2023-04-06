@@ -5,12 +5,12 @@
     <title>HMC Elections 2023</title>
   </head>
   <body>
-    <form method="POST" action="{% url 'upload' %}" enctype="multipart/form-data">
+    <form method="POST" action="{% url 'upload_voters' %}" enctype="multipart/form-data">
         {% csrf_token %}
         <select class="h3-18px pt-4" name="hostel" id="hostel">
             <option value="Hostel" selected disabled>HOSTEL</option>
             {% for hostel in hostels %}
-                <option value="{{ hostel }}">{{ hostel }}</option>
+                <option value="{{ hostel }}">{{ hostel.name }}</option>
             {% endfor %}
         </select>
         <h1>Upload a file</h1> {{ form.as_p }}

@@ -1,7 +1,7 @@
 
 from .forms import FileUploadForm
 import csv
-from .models import Contestant, Position, Hostel, ReviewCategories, Vote, Setting
+from .models import Contestant, Position, Hostel, ReviewCategories, Vote, Setting, Stat
 import pytz
 from datetime import *
 from dateutil import parser
@@ -11,7 +11,6 @@ from .models import Contestant, Setting
 from pathlib import Path
 from HMC_elections_23.models import Voter
 from functools import wraps
-import datetime
 import uuid
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
@@ -22,32 +21,19 @@ import codecs
 from .forms import FormWithCaptcha
 from django.contrib.auth.decorators import login_required
 from django.conf import settings as conf_settings
+from slugify import slugify
 reCaptchaKey = conf_settings.RECAPTCHA_PUBLIC_KEY
 
-hostels = [
-    'BRAHMAPUTRA',
-    'DHANSIRI',
-    'DIBANG',
-    'DIHING',
-    'DISANG',
-    'KAMENG',
-    'KAPILI',
-    'LOHIT',
-    'MANAS',
-    'MARRIED SCHOLARS HOSTEL',
-    'SIANG',
-    'SUBHANSIRI',
-    'UMIAM',
-    'BARAK',
-]
 
-
-def upload_file_voter(request):
+BLACKLIST = ["#N/A", "NA", ""]
+def upload_voters(request):
+    if not request.user.is_superuser:
+        return HttpResponse(status=404)
     if request.method == 'POST':
         selected_hostel = request.POST.get('hostel', '')
 
         if (selected_hostel == ''):
-            return redirect('upload')
+            return redirect('upload_voters')
         form = FileUploadForm(request.POST, request.FILES)
         if form.is_valid():
             # Get the uploaded file
@@ -55,19 +41,64 @@ def upload_file_voter(request):
 
             # Process the uploaded file
             reader = csv.reader(codecs.iterdecode(uploaded_file, 'utf-8'))
+
+            # Name, Roll No, Email
             for row in reader:
                 # Create a new Voter object for each row
-                studentId = row[4]
-                if ("@iitg.ac.in" not in studentId):
-                    studentId += "@iitg.ac.in"
-                data_field = Voter(name=row[2], email=studentId, roll_no=row[3], hostel=Hostel.objects.get(
-                    name=selected_hostel), is_voted=False, department="Mnc", degree="B-Tech")
-                data_field.save()
+                email = row[2]
+                if email.strip() in BLACKLIST:
+                    continue
+                if ("@iitg.ac.in" not in email):
+                    email += "@iitg.ac.in"
+                try:
+                    voter = Voter(name=row[0], email=email, roll_no=row[1], hostel=Hostel.objects.get(
+                    name=selected_hostel), is_voted=False, department="x", degree="y")
+                    voter.save()
+                except Exception as e:
+                    print(e)
+                    print(row[0], email, row[1], selected_hostel)
 
     else:
         form = FileUploadForm()
-    return render(request, 'upload.html', {'form': form, 'hostels': hostels})
+    hostels = Hostel.objects.all()
+    return render(request, 'upload_voters.html', {'form': form, 'hostels': hostels})
 
+
+def upload_candidates(request):
+    if not request.user.is_superuser:
+        return HttpResponse(status=404)
+    if request.method == 'POST':
+        form = FileUploadForm(request.POST, request.FILES)
+        if form.is_valid():
+            uploaded_file = request.FILES['file']
+            reader = csv.reader(codecs.iterdecode(uploaded_file, 'utf-8'))
+            for row in reader:
+                name = row[0].strip()
+                roll_no = row[1].strip()
+                email = row[2].strip()
+                position = row[3].strip()
+                hostel = row[4].strip()
+
+                # Convert username to email
+                if "@iitg.ac.in" not in email:
+                    email += "@iitg.ac.in"
+
+                # Check if hostel exists
+                try:
+                    hostel = Hostel.objects.get(name=hostel)
+                except Exception as e:
+                    hostel = Hostel.objects.create(name=hostel, slug=slugify(hostel))
+
+                # Check if position exists
+                try:
+                    position = Position.objects.get(name=position)
+                except Exception as e:
+                    return HttpResponse(f"{e} :: {position}")
+                
+                contestant = Contestant.objects.create(name=name, email=email, post=position, roll_no=roll_no, hostel=hostel, image=f"contestant_images/{roll_no}.png", agenda_pdf=f"agendas/{roll_no}.pdf")
+    else:
+        form = FileUploadForm()
+    return render(request, 'upload_candidates.html', {'form': form})
 
 def index(request):
     hostels=Hostel.objects.all()
@@ -76,8 +107,8 @@ def index(request):
         if (selected_hostel == ''):
             return redirect('index')
         else:
-            selected_hostel = selected_hostel.replace(' ', '_').lower()
-            return redirect('/home/'+selected_hostel)
+            selected_hostel = Hostel.objects.get(name=selected_hostel)
+            return redirect('/home/'+selected_hostel.slug)
     return render(request, 'home.html', {'hostels': hostels})
 
 
@@ -107,21 +138,18 @@ def is_election_open(function):
     return wrap
 
 
-def candidatesHomePage(request, hostel):
-    hostel = hostel.capitalize()
-    post = []
-
-    Hostels = Hostel.objects.get(name=hostel)
-    VPPosts = Position.objects.get(name='VP')
-    HABPosts = Position.objects.get(name='HAB')
-    contestants = [
-        ('VP', 'VP', Contestant.objects.filter(
-            post=VPPosts, hostel=Hostels).order_by('?')),
-        ('HAB', 'HAB', Contestant.objects.filter(
-                post=HABPosts, hostel=Hostels).order_by('?'))
-
-    ]
-    return render(request, 'homepage.html', {'hostel': Hostels, 'candidates': contestants})
+def candidatesHomePage(request,hostel):
+        contestants=[]
+        try:
+            hostel = Hostel.objects.get(slug=hostel)
+        except:
+            return HttpResponse(status=404)
+        posts=Position.objects.all()
+        for j in posts:
+            post=Position.objects.get(name=j)
+            contestants.append([post.short,post.name,Contestant.objects.filter(post=post,hostel=hostel).order_by('?')])
+        
+        return render(request,'homepage.html',{'hostel':hostel,'candidates':contestants,'posts':posts})
 
 
 def login(request):
@@ -307,9 +335,7 @@ def vote(request, post="default"):
 
 
 def logout(request):
-
     logout(request)
-
     return render(request,"home.html")
 
 def enterPrivKey(request):
@@ -366,12 +392,3 @@ def vote_final(request):
             voter.is_voted = True
             voter.save()
         return render(request, "thankyou.html")
-
-
-def error(request):
-    return render(request, "error.html", {'message': 'Voting Time is over.See you next year'})
-
-
-def thanku(request):
-
-    return render(request, "thankyou.html")

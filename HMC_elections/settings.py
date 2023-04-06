@@ -12,6 +12,9 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 
 from pathlib import Path
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -20,13 +23,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-p@aed--9%ah^kt!nubv75*==t@&a)*az8!j40q^u4&oquu4gfn'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-p@aed--9%ah^kt!nubv75*==t@&a)*az8!j40q^u4&oquu4gfn')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False') != 'False'
 
-ALLOWED_HOSTS = []
-
+if not DEBUG:
+    ALLOWED_HOSTS = [
+        'swc.iitg.ac.in',
+        'www.swc.iitg.ac.in'
+    ]
+else:
+    ALLOWED_HOSTS = []
 
 # Application definition
 
@@ -97,6 +105,19 @@ DATABASES = {
     }
 }
 
+if not DEBUG:
+    print("Connecting to db....")
+    DATABASES = {
+        'default': {
+            "ENGINE":"django.db.backends.postgresql_psycopg2",
+            "NAME":os.environ.get("DB_NAME"),
+            "USER":os.environ.get("DB_USER"),
+            "HOST":os.environ.get("DB_HOST"),
+            "PASSWORD":os.environ.get("DB_PASS"),
+            "PORT":int(os.environ.get("DB_PORT"))
+        }
+
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/4.1/ref/settings/#auth-password-validators
@@ -128,8 +149,8 @@ LOGIN_URL = "django_auth_adfs:login"
 LOGIN_REDIRECT_URL = "verification" 
 
 #recaptcha secrets
-RECAPTCHA_PUBLIC_KEY = '6Ld6GA4aAAAAAOqs7W7tVW4DayvPyCzHzbBZNGiB'
-RECAPTCHA_PRIVATE_KEY = '6Ld6GA4aAAAAANjcqKHCw3_YgqcuF6wMRTgZR1-v'
+RECAPTCHA_PUBLIC_KEY = os.environ.get('RECAPTCHA_PUBLIC_KEY','')
+RECAPTCHA_PRIVATE_KEY = os.environ.get('RECAPTCHA_PRIVATE_KEY', '')
 
 
 # Internationalization
