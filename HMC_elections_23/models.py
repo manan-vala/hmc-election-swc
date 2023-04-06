@@ -15,7 +15,7 @@ class Position(models.Model):
         return self.name
 
 class Voter(models.Model):
-    name=models.CharField(max_length=100,unique=True)
+    name=models.CharField(max_length=100)
     email=models.CharField(max_length=100,default="email@iitg.ac.in")
     roll_no=models.CharField(max_length=10, unique=True)
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
