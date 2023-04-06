@@ -18,24 +18,6 @@ from dateutil import parser
 from datetime import *
 import pytz
 
-
-
-hostels= [
-        'BRAHMAPUTRA',
-        'DHANSIRI',
-        'DIBANG',
-        'DIHING',
-        'DISANG',
-        'KAMENG',
-        'KAPILI',
-        'LOHIT',
-        'MANAS',
-        'MARRIED SCHOLARS HOSTEL',
-        'SIANG',
-        'SUBHANSIRI',
-        'UMIAM',
-        'BARAK',
-]
 def index(request):
     hostels=Hostel.objects.all()
     if request.method == 'POST':
@@ -267,13 +249,15 @@ def logout(request):
     return render(request,"home.html")
 
 def enterPrivKey(request):
+    if not request.user.is_superuser:
+        return HttpResponse(status=404)
+        
     if  request.method=='POST':
         priv_key= request.POST['priv_key']
-        key=priv_key
         votes=Vote.objects.all()
         Stat.objects.all().delete()
         for vote in votes:
-            text=json.loads(RSA.decrypt(key.encode(), vote.vote, password=None))
+            text=json.loads(RSA.decrypt(priv_key.encode(), vote.vote, password=None))
             for key,value in text.items():
                 try:
                     contestant=Stat.objects.get(contestant=value, hostel=vote.hostel, position=Position.objects.get(slug=key))
