@@ -15,6 +15,10 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+
+# FORCE_SCRIPT_NAME=os.environ.get("BASE_URL","")
+BASE_URL=os.environ.get("BASE_URL","")
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -48,9 +52,6 @@ INSTALLED_APPS = [
     'HMC_elections_23',
     'captcha',
     'django_auth_adfs',
-  
-
-
 ]
 
 MIDDLEWARE = [
@@ -168,10 +169,10 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.1/howto/static-files/
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-MEDIA_URL='/media/'
+MEDIA_URL=f'{BASE_URL}/media/'
 
 
-STATIC_URL = 'static/'
+STATIC_URL = f'{BASE_URL}/static/'
 import os
 STATICFILES_DIRS=[os.path.join(BASE_DIR,"static"),]
 

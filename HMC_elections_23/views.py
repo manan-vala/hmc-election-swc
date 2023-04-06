@@ -108,7 +108,7 @@ def index(request):
             return redirect('index')
         else:
             selected_hostel = Hostel.objects.get(name=selected_hostel)
-            return redirect('/home/'+selected_hostel.slug)
+            return redirect('homepage',selected_hostel.slug)
     return render(request, 'home.html', {'hostels': hostels})
 
 
@@ -149,7 +149,7 @@ def candidatesHomePage(request,hostel):
             post=Position.objects.get(name=j)
             contestants.append([post.short,post.name,Contestant.objects.filter(post=post,hostel=hostel).order_by('?')])
         
-        return render(request,'homepage.html',{'hostel':hostel,'candidates':contestants,'posts':posts})
+        return render(request,'homepage.html',{'hostel':hostel,'candidates':contestants,'posts':posts, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
 
 def login(request):

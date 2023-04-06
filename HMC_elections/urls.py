@@ -17,11 +17,11 @@ from django.contrib import admin
 from django.urls import path,include
 from django.conf import settings
 from django.conf.urls.static import static
-
+from .settings import BASE_URL
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('HMC_elections_23.urls')),
-    path('login/oauth2/', include('django_auth_adfs.urls')),
+    path(f'{BASE_URL}/admin/', admin.site.urls),
+    path(f'{BASE_URL}/', include('HMC_elections_23.urls')),
+    path(f'{BASE_URL}/login/oauth2/', include('django_auth_adfs.urls')),
 
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
