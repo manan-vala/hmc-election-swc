@@ -16,6 +16,10 @@ def startswith(text):
 def get_item(dictionary, key):
     return dictionary.get(key)
 
+@register.simple_tag
+def get_items(dictionary, key1, key2):
+    return dictionary.get(key1).get(key2)
+
 @register.filter
 def get_from_array(arr, ind):
     # print(ind)

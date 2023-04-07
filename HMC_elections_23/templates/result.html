@@ -1,0 +1,25 @@
+{% load tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Results</title>
+</head>
+<body>
+    {% for k in data %}
+        <h3>{{k.0}} {{ k.1 }}</h3>
+        {% for user in data|get_item:k %}
+            <br>
+            {% if user == 'NOTA' %}
+                <span>{{user}}</span>
+            {% else %}
+                <span>{{user.name}}</span>
+            {% endif %}
+            <span>{% get_items data k user %}</span>
+        {% endfor %}
+        <br>
+    {% endfor %}
+</body>
+</html>

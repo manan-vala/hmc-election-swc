@@ -386,3 +386,26 @@ def vote_final(request):
             voter.is_voted = True
             voter.save()
         return render(request, "thankyou.html")
+
+
+
+def view_result(request):
+    if not request.user.is_superuser:
+        return HttpResponse(status=404)
+    stats = Stat.objects.all()
+    mapping = {}
+    for stat in stats:
+        key = (stat.position,stat.hostel)
+        try:
+            user=Contestant.objects.get(roll_no=stat.contestant)
+        except Exception as e:
+            user="NOTA"
+        if key not in mapping.keys():
+            mapping[key]={}
+        
+        if user not in mapping[key].keys():
+            mapping[key][user] = 0
+        
+        mapping[key][user] += 1
+    
+    return render(request, "result.html", {'data':mapping})
