@@ -406,6 +406,6 @@ def view_result(request):
         if user not in mapping[key].keys():
             mapping[key][user] = 0
         
-        mapping[key][user] += 1
+        mapping[key][user] += stat.no_of_vote
     
     return render(request, "result.html", {'data':mapping})
