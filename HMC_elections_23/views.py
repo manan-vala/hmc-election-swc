@@ -26,6 +26,7 @@ reCaptchaKey = conf_settings.RECAPTCHA_PUBLIC_KEY
 
 
 BLACKLIST = ["#N/A", "NA", ""]
+#uploading voters for each hostel by reading csv 
 def upload_voters(request):
     if not request.user.is_superuser:
         return HttpResponse(status=404)
@@ -78,7 +79,10 @@ def upload_candidates(request):
                 email = row[2].strip()
                 position = row[3].strip()
                 hostel = row[4].strip()
-
+                agenda1 = row[5].strip()
+                agenda2 = row[6].strip()
+                agenda3 = row[7].strip()
+                tagline = row[8].strip()
                 # Convert username to email
                 if "@iitg.ac.in" not in email:
                     email += "@iitg.ac.in"
@@ -95,7 +99,20 @@ def upload_candidates(request):
                 except Exception as e:
                     return HttpResponse(f"{e} :: {position}")
                 
-                contestant = Contestant.objects.create(name=name, email=email, post=position, roll_no=roll_no, hostel=hostel, image=f"contestant_images/{roll_no}.png", agenda_pdf=f"agendas/{roll_no}.pdf")
+                
+                contestant = Contestant.objects.create(
+                    name=name,
+                    email=email,
+                    post=position,
+                    roll_no=roll_no,
+                    hostel=hostel,
+                    image=f"contestant_images/{roll_no}.png",
+                    agenda_pdf=f"agendas/{roll_no}.pdf",
+                    agenda1=agenda1,
+                    agenda2=agenda2,
+                    agenda3=agenda3,
+                    tagline=tagline
+                )
     else:
         form = FileUploadForm()
     return render(request, 'upload_candidates.html', {'form': form})

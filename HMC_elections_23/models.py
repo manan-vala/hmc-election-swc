@@ -62,17 +62,17 @@ class Voter(models.Model):
         return self.email
     
 
-class Agenda(models.Model):
-    title= models.CharField(max_length=50,null=False)
-    desc= models.CharField(max_length=200,null=False)
-    def __str__(self):
-        return f"{self.title}:{self.desc[0:70]}"
+
+    
+    
 
 class Contestant(models.Model): 
     name = models.CharField(max_length=50,null=False )
     email = models.CharField(max_length=50,null=False,primary_key=True)
     post =models.ForeignKey("Position",on_delete=models.CASCADE)
-    agendas=models.ManyToManyField(Agenda, blank=True)
+    agenda1= models.CharField(max_length=200,null=False)
+    agenda2= models.CharField(max_length=200,null=True)
+    agenda3= models.CharField(max_length=200,null=True)
     roll_no = models.CharField(max_length=10, unique=True)
     hostel = models.ForeignKey("Hostel",on_delete=models.CASCADE)
     tagline = models.CharField(max_length=1000, blank=True, default="Technology is my Middle Name!")
