@@ -25,8 +25,34 @@ from slugify import slugify
 reCaptchaKey = conf_settings.RECAPTCHA_PUBLIC_KEY
 
 
-BLACKLIST = ["#N/A", "NA", ""]
+
+#setting date and time for election  
+def is_election_open(function):
+    @wraps(function)
+    def wrap(request, *args, **kwargs):
+        election_start_time = parser.parse(
+            Setting.objects.get(key="election_start_time").value)
+        election_end_time = parser.parse(
+            Setting.objects.get(key="election_end_time").value)
+        current_datetime = datetime.now(pytz.timezone('Asia/Calcutta'))
+        # election_end_time = 2023-06-19 17:21:00 IST
+        election_end_time = election_end_time.astimezone(
+            current_datetime.tzinfo)
+        election_start_time = election_start_time.astimezone(
+            current_datetime.tzinfo)
+
+        if current_datetime < election_start_time:
+            return render(request, 'error.html', {'message': f'Elections have not started will start at {election_start_time}'})
+
+        if current_datetime > election_end_time:
+            return render(request, 'error.html', {'message': 'Elections have ended'})
+
+        return function(request, *args, **kwargs)
+
+    return wrap
+
 #uploading voters for each hostel by reading csv 
+BLACKLIST = ["#N/A", "NA", ""]
 def upload_voters(request):
     if not request.user.is_superuser:
         return HttpResponse(status=404)
@@ -64,7 +90,7 @@ def upload_voters(request):
     hostels = Hostel.objects.all()
     return render(request, 'upload_voters.html', {'form': form, 'hostels': hostels})
 
-
+#uploading candidate for each hostel by reading csv 
 def upload_candidates(request):
     if not request.user.is_superuser:
         return HttpResponse(status=404)
@@ -116,70 +142,22 @@ def upload_candidates(request):
     else:
         form = FileUploadForm()
     return render(request, 'upload_candidates.html', {'form': form})
-
+# chosing and storing hostel
 def index(request):
     hostels=Hostel.objects.all()
     if request.method == 'POST':
         selected_hostel = request.POST.get('hostel', '')
         if (selected_hostel == ''):
+          
             return redirect('index')
         else:
-            selected_hostel = Hostel.objects.get(name=selected_hostel)
-            return redirect('homepage',selected_hostel.slug)
+            return redirect('login')
     return render(request, 'home.html', {'hostels': hostels})
-
-
-
-def is_election_open(function):
-    @wraps(function)
-    def wrap(request, *args, **kwargs):
-        election_start_time = parser.parse(
-            Setting.objects.get(key="election_start_time").value)
-        election_end_time = parser.parse(
-            Setting.objects.get(key="election_end_time").value)
-        current_datetime = datetime.now(pytz.timezone('Asia/Calcutta'))
-        # election_end_time = 2023-06-19 17:21:00 IST
-        election_end_time = election_end_time.astimezone(
-            current_datetime.tzinfo)
-        election_start_time = election_start_time.astimezone(
-            current_datetime.tzinfo)
-
-        if current_datetime < election_start_time:
-            return render(request, 'error.html', {'message': f'Elections have not started will start at {election_start_time}'})
-
-        if current_datetime > election_end_time:
-            return render(request, 'error.html', {'message': 'Elections have ended'})
-
-        return function(request, *args, **kwargs)
-
-    return wrap
-
-
-def candidatesHomePage(request,hostel):
-        contestants=[]
-        try:
-            hostel = Hostel.objects.get(slug=hostel)
-        except:
-            return HttpResponse(status=404)
-        posts=Position.objects.all()
-        for j in posts:
-            post=Position.objects.get(name=j)
-            contestants.append([post.short,post.name,Contestant.objects.filter(post=post,hostel=hostel).order_by('?')])
-        
-        return render(request,'homepage.html',{'hostel':hostel,'candidates':contestants,'posts':posts, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
-
-
+#login page
 def login(request):
     return render(request, "login.html")
 
 
-def get_client_ip(request):
-    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-    if x_forwarded_for:
-        ip = x_forwarded_for.split(',')[0]
-    else:
-        ip = request.META.get('REMOTE_ADDR')
-    return ip
 
 
 def is_valid(function):
@@ -206,72 +184,8 @@ def is_valid(function):
     return wrap
 
 
-def is_verified(function):
-    @wraps(function)
-    def wrap(request, *args, **kwargs):
-        captcha = request.session.get('human', False)
-        image = request.session.get('image', False)
-        b = captcha and image
-        if not b:
-            return redirect('verification')
-        else:
-            return function(request, *args, **kwargs)
-    return wrap
-
-# verification
-
 
 @login_required
-@is_valid
-@is_election_open
-def verification(request):
-    request.session['ip'] = get_client_ip(request)
-    uid = str(uuid.uuid1()).split('-')
-    try:
-        voter = Voter.objects.get(email=request.user.username)
-        rollNumber = voter.roll_no
-        dept = voter.department
-    except:
-        return redirect('verification')
-
-    if request.method == 'POST':
-        form = FormWithCaptcha(request.POST)
-        if form.is_valid():
-            request.session['human'] = True
-            return redirect('vote')
-        else:
-            return redirect('verification')
-    else:
-        form = FormWithCaptcha()
-        return render(request, 'verification.html', {'form': form, 'rollNumber': rollNumber, 'dept': dept, 'reCaptchaKey': reCaptchaKey, 'voter_id': uid[0].upper()})
-
-# save user_image
-@login_required
-@is_valid
-@is_election_open
-def save_image(request):
-    email = request.user.username
-    voter = Voter.objects.get(email=email)
-    image_name = str(voter.roll_no) + ".png"
-    if request.method == 'POST':
-        imagebase64 = request.POST['imagebase64data']
-        try:
-            with open(f'{Path(__file__).resolve().parent}/voter_images/{image_name}', 'wb') as f:
-                f.write(base64.b64decode(imagebase64))
-            voter.voter_image = image_name
-            voter.save()
-            print("hello")
-            request.session['image'] = True
-        except Exception as e:
-            print(e)
-            return HttpResponse('something went wrong')
-        return redirect('verification')
-    else:
-        return redirect('verification')
-
-
-@login_required
-@is_verified
 @is_valid
 @is_election_open
 def vote(request, post="default"):
@@ -292,6 +206,7 @@ def vote(request, post="default"):
     if request.method == "POST":
         try:
             choice = request.POST['choice']
+            
         except:
             return redirect('vote')
         if choice == selected.name:
@@ -372,7 +287,7 @@ def enterPrivKey(request):
 
 
 @login_required
-@is_verified
+
 @is_valid
 @is_election_open
 def vote_final(request):
