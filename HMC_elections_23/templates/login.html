@@ -28,7 +28,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
 }
 .instruction-header img{
     height:4vh;
-   margin-top: 3%;
+   margin-top: 20px;
    margin-left: 3%;
 }
 .instruction-container {
@@ -37,6 +37,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
     justify-content: center;
     padding: 0px 15px;
     padding-bottom: 17vh;
+    font-size: 1.2rem;
 }
 
 .instruction-login {
@@ -86,7 +87,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
 
 .instruction-login-btn button {
     padding: 10px 20px; 
-    font-size: 25px; 
+    font-size: 2rem; 
     border: none;
     width: 100%;
     max-width: 640px; 
@@ -102,7 +103,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
 
 .instruction-home-btn button {
     padding: 10px 20px;
-    font-size: 25px; 
+    font-size: 2rem; 
     background-color: #fbfafd; 
     color: rgb(0, 0, 0);
     width: 100%; 
@@ -115,7 +116,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
 }
 
 
-.instruction-footer {
+.footer {
     background-color: #D8E9E8;
     color: rgb(0, 0, 0);
     text-align: center;
@@ -128,7 +129,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
 }
 
 /* Styles for the SWC logo section */
-.instruction-swclogo {
+.footer-swclogo {
     display: flex;
     align-items: center;
     padding-left: 8%;
@@ -149,10 +150,11 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
     box-sizing: border-box;
     background-color: #3F3D56;
     color: white;
-    font-size: 16px;
+    font-size: 1.5rem;
+    z-index:1 ;
 }
 
-.instruction-swclogo img {
+.footer-swclogo img {
     height: 50px; 
     
      /* Adjust the margin as needed */
@@ -163,36 +165,36 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
 
 
 /* Styles for the crafted comment section */
-.instruction-Comment {
+.footer-Comment {
     font-family: 'Nunito', sans-serif;
     margin: 10px 0; /* Adjust the margin as needed */
     padding-right: 5%;
     font-weight: bold;
-    font-size: larger;
+    font-size: 1.2rem;
 }
 
 /* Styles for the social media icons */
-.instruction-icons {
+.footer-icons {
     display: flex;
     padding-right: 8%;
 }
 
-.instruction-icons a {
+.footer-icons a {
     text-decoration: none;
     color: inherit;
 
 }
 
-.instruction-icons img {
+.footer-icons img {
     height: 20px; /* Adjust the height as needed */
-    margin-right: 15px;
+    margin-right: 16px;
     
 }
 /* Media query for smaller screens */
 @media (max-width: 600px) {
-    .instruction-swclogo,
-    .instruction-Comment,
-    .instruction-icons {
+    .footer-swclogo,
+    .footer-Comment,
+    .footer-icons {
         width: 100%;
         height: 40%;
         padding-top: 4%;
@@ -200,19 +202,19 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
         
         
     }
-    .instruction-footer {
+    .footer-footer {
         position:fixed;
         z-index:1000;
     }
-    .instruction-swclogo {
+    .footer-swclogo {
         padding-left:15%;
     }
     
-    .instruction-Comment{
+    .footer-Comment{
         display:none;
     }
 
-    .instruction-icons {
+    .footer-icons {
         padding-left:15%;
         flex-direction: row;
     }
@@ -283,9 +285,9 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
         
 
     </div>
-    <div class="instruction-footer">
+    <div class="footer">
         
-        <div class="instruction-swclogo">
+        <div class="footer-swclogo">
                 <img src="{% static 'images/swclogo.png' %}">            
             
                 
@@ -293,10 +295,10 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
         </div>
         
 
-        <div class="instruction-Comment">
+        <div class="footer-Comment">
             Crafted with care by Students’ Web Committee, IITG
         </div>
-        <div class="instruction-icons">
+        <div class="footer-icons">
             <a target="_blank" href="https://www.instagram.com/swc_iitg/"><img src="{% static 'images/instagram.png' %}" alt="Instagram"></a>
             <a target="_blank" href="https://www.linkedin.com/company/student-s-web-committee-iitg/mycompany/"><img src="{% static 'images/linkedin-in.png' %}" alt="LinkedIn"></a>
             <a target="_blank" href="https://twitter.com/swciitghy"><img src="{% static 'images/x-twitter.png' %}" alt="Twitter"></a>

@@ -1,199 +1,592 @@
-<!DOCTYPE html>
+
 {% load static %}
+           
+
+{% load static %}
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
-
-    <title>Uvote-HMC Elections 2023 by SWC</title>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.0.2/tailwind.min.css" />
-    <link rel="stylesheet" href="{% static 'css/main.css' %}" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"
-        integrity="sha512-z4OUqw38qNLpn1libAN9BsoDx6nbNFio5lA6CuTp9NlK83b89hgyCVq+N5FdBJptINztxn1Z3SaKSKUS5UP60Q=="
-        crossorigin="anonymous"></script>
-    <style>
-        #hostel {
-            width: 65%;
-            margin: auto;
-            margin-top: 2vh;
-            border-radius: 10px;
-            background-color:rgb(239, 239, 239);
-            align-items: center;
-          padding-bottom: 1vh;
-            
-        }
-
-        #hostel:hover {
-            background-color: rgb(255, 255, 255);
-        }
-  
-        .bg-custom{
-         background-color: #2e2f2f;
-         border: none;
-       }
-       .bg-custom:hover{
-         background-color: #2e2f2f;
-         cursor: default;
-       }
-       .footer div{
-         font-size: 75%;
-         align-items: center;
-       }
-       .footer_font{
-         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
-       }
-       .font-medium {
-                   font-weight: 500;
-               }
-       .footer svg{
-                   padding-right: 1em;
-                   height: 2rem;
-               }
-         
-       </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300&display=swap" rel="stylesheet">
+    <title>HMC Election</title>
+    
 </head>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+.header img{
+    height:4vh;
+   margin-top: 20px;
+   margin-left: 3%;
+}
 
-<body>
+
+.footer {
+    background-color: #D8E9E8;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Styles for the SWC logo section */
+.footer-swclogo {
+    display: flex;
+    align-items: center;
+    padding-left: 8%;
+    padding-top:1%;
+    padding-bottom:1%;
+}
+
+
+
+.instruction-swclogo img {
+    height: 50px; 
+    
+     /* Adjust the margin as needed */
+    
+}
+
+
+
+
+/* Styles for the crafted comment section */
+.footer-Comment {
+    font-family: 'Nunito', sans-serif;
+    margin: 10px 0; /* Adjust the margin as needed */
+    padding-right: 5%;
+    font-weight: bold;
+    font-size: 1.2rem
+}
+
+/* Styles for the social media icons */
+.footer-icons {
+    display: flex;
+    padding-right: 8%;
+}
+
+.footer-icons a {
+    text-decoration: none;
+    color: inherit;
+
+}
+
+.footer-icons img {
+    height: 20px; /* Adjust the height as needed */
+    margin-right: 16px;
+    
+}
+/* Media query for smaller screens */
+@media (max-width: 600px) {
+    .footer-swclogo,
+    .footer-Comment,
+    .footer-icons {
+        width: 100%;
+        height: 40%;
+        padding-top: 4%;
+        padding-bottom: 4%;
+        
+        
+    }
+    .footer-footer {
+        position:fixed;
+        z-index:1000;
+    }
+    .footer-swclogo {
+        padding-left:15%;
+    }
+    
+    .footer-Comment{
+        display:none;
+    }
+
+    .footer-icons {
+        padding-left:15%;
+        flex-direction: row;
+    }
+    
+}
+
+/* Landing page */
+.landingPage{
+    margin: 2%;
+}
+
+.landingPage-topSection{
+    margin: auto;
+    width: 90%; 
+    max-height: 29%;
+    height: 29%; 
+    display: flex;
+    justify-content:center; 
+    align-items:center; 
+    gap: 5%; 
+}
+
+.landingPage-topRightSection,.landingPage-topLeftImg{
+    width: 50%;
+}
+.landingPage-topLeftImg{
+    max-width: 100%; 
+    max-height: 100%; 
+    overflow: hidden;
+}
+
+.landingPage-topLeftImg img{
+    width: 100%; 
+    height: auto;
+    display: block;
+}
+
+
+.landingPage-topText1{
+    width: 100%;
+   
+    color: black; 
+    font-size: 3rem; 
+    font-family: Rubik; 
+    font-weight: 500; 
+    word-wrap: break-word
+}
+
+.landingPage-topText2{
+    width: 100%; 
+    margin-top: 3%;
+    color: black; 
+    font-size: 2rem; 
+    font-family: Nunito; 
+    font-weight: 400; 
+    word-wrap: break-word
+}
+
+.landingPage-dropdownCover{
+    padding: 0 10px 5px;
+    border-radius: 10px; 
+    border: 2px black solid;
+    margin-bottom: 16px;
+    margin-top: 2%;
+}
+
+.landingPage-dropdownCover.active{
+     border: 2px #AE1F00 solid;
+}
+
+.landingPage-dropdownLegend{
+    color: black; 
+    font-size: 2rem; 
+    font-family: Nunito; 
+    font-weight: 400; 
+    word-wrap: break-word
+}
+
+.landingPage-dropdownLegend.active{
+    color: #AE1F00;
+}
+
+.landingPage-alertMsg{
+    display: none;
+    color: #AE1F00;
+    font-size: 1.5rem; 
+    font-family: Nunito; 
+    font-weight: 400; 
+    word-wrap: break-word
+}
+
+#hostels{
+    outline: none;
+    border: none;
+    width: 100%;
+}
+
+
+
+.landingPage-select-menu{
+    width: 100%;
+    height: 18%;
+    position: relative;
+}
+
+.landingPage-sBtn-text{
+    width: 100%; 
+    color: #959595; 
+    font-size: 1.5rem; 
+    font-family: Nunito; 
+    font-weight: 400; 
+    word-wrap: break-word
+}
+
+.landingPage-select-menu .landingPage-select-btn{
+    display: flex;
+    background: #fff;
+    padding: 5px;
+    font-size: 1.5rem;
+    font-weight: 400;
+    border-radius: 8px;
+    align-items: center;
+    cursor: pointer;
+    justify-content: space-between;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.landingPage-select-btn img{
+    font-size: 2rem;
+    transition: 0.3s;
+}
+
+.landingPage-select-menu.active .landingPage-select-btn img{
+    transform: rotate(-180deg);
+}
+
+.landingPage-select-menu .landingPage-options{
+    width: 100%;
+    position: absolute;
+    overflow:visible;
+    padding: 20px;
+    margin-top: 0px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 0 3px rgba(0,0,0,0.1);
+    display: none;
+}
+.landingPage-select-menu.active .landingPage-options{
+    display: block;
+}
+.landingPage-options .landingPage-option{
+    display: flex;
+    height: 30px;
+    cursor: pointer;
+    padding: 0 10px;
+    
+    border-radius: 8px;
+    align-items: center;
+    background: #fff;
+}
+.landingPage-options .landingPage-option:hover{
+    background: #F2F2F2;
+}
+
+.landingPage-option .landingPage-option-text{
+    
+    color: black;
+    font-size: 1.5rem;
+    font-family: Nunito; 
+    font-weight: 400; 
+}
+
+
+.landingPage-loginButton{
+    width: 100%; 
+    height: 17%;
+    border-radius: 10px;
+    padding: 2%;
+    background: #3F3D56;
+    outline: none;
+    border: none;
+    color: white; 
+    font-size: 2rem; 
+    font-family: Nunito; 
+    font-weight: 400; 
+    cursor: pointer;
+    word-wrap: break-word
+}
+
+
+
+.centerText{
+    margin: 30px auto;
+    max-width: 80%; 
+    color: black; 
+    font-size: 2rem; 
+    font-family: Nunito; 
+    font-weight: 500; 
+    word-wrap: break-word; 
+    text-align: center;
+}
+
+
+.landingPage-allProcess{
+    margin: auto;
+    width: 90%;
+    height: 18%;
+    display: flex;
+    flex-wrap: wrap;
+margin-bottom: 15vh;
+}
+.landingPage-process{
+    width: 33.33%;
+    height: 100%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #D8E9E8;
+    border-radius: 10px;
+}
+
+.landingPage-processInside{
+    width: 100%; 
+    padding:10%;
+    height: 70%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.landingPage-processText{
+    margin-left: 10%;
+    width: 70%;
+}
+
+.landingPage-processTextTop{
+    width: 100%;
+    color: black; 
+    font-size: 2rem; 
+    font-family: Nunito; 
+    font-weight: 600; 
+    word-wrap: break-word
+}
+
+.landingPage-processTextBottom{
+    width: 100%;
+    margin-top: 10%;
+    color: black; 
+    font-size: 1.5rem; 
+    font-family: Nunito; 
+    font-weight: 400; 
+    word-wrap: break-word
+}
+
+
+
+@media (max-width: 768px) {
+    .landingPage-allProcess {
+        display: flex;
+        width: 90%; 
+    }
+
+    .landingPage-process {
+        width: 100%; 
+        margin: 2%;
+    }
+.landingPage-topSection{
+    display: flex;
+    flex-direction: column;
+}
+    .centerText{
+        width: 100%;
+       
+    }
+   
+    .landingPage-topRightSection{
+        width: 100%;
+    }
+    .landingPage-topText1,.landingPage-topText2{
+       
+        width: 100%;
+    }
+    .landingPage-topText1{
+        margin-top: 5%;
+        font-size: 1.8rem;
+    }
+    .landingPage-topText2{
+
+        font-size: 1.8rem;
+    }
+    .landingPage-dropdownLegend{
+        font-size: 1.3rem;
+    }
+    .landingPage-select-menu .landingPage-options{
+        padding: 5px 10px;
+    }
+    .landingPage-stepImage img{
+        height: 130px;
+        object-fit: contain;
+        width: 100%;
+    }
+    
+    .landingPage-processInside{
+        padding: 5% 5%;
+    }
+}
+
+@media (max-width:500px) {
+
+ 
+    .landingPage-processTextTop{
+        font-size: 1rem;
+    }
+    .landingPage-processTextBottom{
+        font-size: 1rem;
+    }
   
-    <div class="grid place-items-center h-screen w-full">
+  
+    .centerText{
+        font-size: 2rem;
+    }
+  
+} 
 
-        <div class="flex flex-col align-items-center">
-            <div class="flex justify-center z-40 mt-4" >
-                <img style= "" src="{% static 'images/logo.svg'%}" />
+
+
+</style>
+<body>
+    <div class="header">
+        <img src="{% static 'images/logo.svg' %}">
+    </div>
+    <div class="landingPage">
+        <div class="landingPage-topSection" >
+            <div class="landingPage-topLeftImg">
+                <img src="{% static 'images/landingImg.svg' %}" alt="landingImg">
             </div>
-            <div class="text-center h1-64px pt-8 z-40 relative">
-                Efficient Secure <br />
-                <span id="blue">Online </span>Voting.<br />
-                <div class="h3-18px pt-4">
-                    Powering HMC Elections 2023 IIT Guwahati
-                    <div class="h3-18px pt-4" style="display: flex;flex-direction:column;">
-                        <div style="display:flex ;justify-content:center;font-size: 3vh; margin-top: 2vh;"><span
-                                id="blue">Choose&nbsp;</span> Your Hostel</div>
-                                
-<form method="POST" action="{% url 'index' %}">
-    {% csrf_token %}
-    <select class="h3-18px pt-4" name="hostel" id="hostel">
-        <option value="Hostel" selected disabled>HOSTEL</option>
-        {% for hostel in hostels %}
-            <option value="{{ hostel }}">{{ hostel }}</option>
-        {% endfor %}
-    </select>
-    <button 
-    class="transition relative mt-8 text-black bg-white border-2 border-black py-4 px-8 focus:outline-none hover:bg-blue-600 hover:text-white rounded text-lg z-60">
-    Meet the Candidates👋
-</button>
-</form>
-                        
-
+            <div class="landingPage-topRightSection">
+                <div class="landingPage-topText1">Enhance Your Safety Vote for <span style="color: #448E78;">Hostel</span> Excellence Today!</div>
+                <div class="landingPage-topText2">Empowring HMC Elections 2024 IIT Guwahati</div>
+                
+                    <div class="landingPage-select-menu">
+                        <fieldset class="landingPage-dropdownCover">
+                            <legend class="landingPage-dropdownLegend">choose your hostel</legend>
+                            <div class="landingPage-select-btn">
+                                <span class="landingPage-sBtn-text">Hostel</span>
+                                <img src="{% static 'images/dropdownArrow.svg' %}" alt="dropdownArrow"></img>
+                            </div>
+                        </fieldset>
+                        <p class="landingPage-alertMsg">choose your hostel first</p>
+                            <ul class="landingPage-options">
+                                {% for hostel in hostels %}
+                                <li class="landingPage-option">
+                                    <span class="landingPage-option-text" value="{{ hostel }}">{{ hostel }}</span>
+                                </li>
+                              
+                            {% endfor %}
+                              
+                            </ul>
+                    </div>
+                
+                    
+                <div class="loginButtonDiv">
+                    <button class="landingPage-loginButton">Login</button>
+                </div>
+                
+            </div>
+        </div>
+    
+        <div class="centerText">Cast your vote in three simple steps</div>
+    
+    
+    
+        <div class="landingPage-allProcess">
+            <div class="landingPage-process">
+                <div class="landingPage-processInside">
+                    <div class="landingPage-stepImage">
+                        <img src="{% static 'images/vector1.svg' %}" alt="vectors"></img>
+                    </div>
+                    <div class="landingPage-processText">
+                        <div class="landingPage-processTextTop">LOGIN</div>
+                        <div class="landingPage-processTextBottom">Choose your hostel and login with your credentials.</div>
                     </div>
                 </div>
-
-                
-
-                <div class="flex justify-center mt-6 w-full relative z-4">
-                    <img src="{% static 'logos_update.png' %}" alt="iitg" style="height: 54px" />
-
+            </div>
+        
+            <div class="landingPage-process">
+                <div class="landingPage-processInside">
+                    <div class="landingPage-stepImage">
+                        <img src="{% static 'images/vector2.svg' %}" alt="vectors"></img>
+                    </div>
+                    <div class="landingPage-processText">
+                        <div class="landingPage-processTextTop">VOTE</div>
+                        <div class="landingPage-processTextBottom">Vote your preferred candidate or NOTA</div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="landingPage-process">
+                <div class="landingPage-processInside">
+                    <div class="landingPage-stepImage">
+                        <img src="{% static 'images/vector3.svg' %}" alt="vectors"></img>
+                    </div>
+                    <div class="landingPage-processText">
+                        <div class="landingPage-processTextTop">SUBMIT</div>
+                        <div class="landingPage-processTextBottom">Confirm and submit your valuable votes</div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="p-3 footer bg-custom w-full" style="justify-content: center;align-items: center;display: flex;bottom: 0;position: fixed;">
-            <svg viewBox="0 0 130 93" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M26.6038 0L59.0798 0L32.6741 45.2587L40.3452 59.8646L75.5318 0L103.354 0L130 45.8674L103.048 92.4742H70.5199L97.4219 46.3235L89.2897 32.7323L53.9998 92.4742H26.6378L0 45.2547L26.6038 0Z" fill="white"/>
-            </svg>
-            <div class=" text-sm sm:text-base footer_font" style="color: white;font-size: 2.4vh; align-items: center;line-height: 3.5vh;z-index: 4;">Built with ❤ by  
-              <span class="font-medium">
-                      
-                Students' Web Committee, IITG
-           
-        </span>
-            </div>
-          </div>
-</div>
-        <script>
-            //   const anime = require('animejs');
-            anime({
-                targets: "video",
-                //   translateX: 250,
-                scale: 0.75,
-                opacity: 0.1,
-                //   rotate: '1turn',
-                // backgroundColor: "#FFF",
-                duration: 800,
-            });
-            anime({
-                targets: "section",
-                translateX: 45,
-                // scale: 0.75,
-                // opacity: 0.1,
-                //   rotate: '1turn',
-                // backgroundColor: "#FFF",
-                duration: 800,
-            });
-            anime({
-                targets: "#video4",
-                translateX: 105,
-                // scale: 0.75,
-                // opacity: 0.1,
-                //   rotate: '1turn',
-                // backgroundColor: "#FFF",
-                duration: 800,
-            });
+    </div>
 
-            function sleep(ms) {
-                return new Promise((resolve) => setTimeout(resolve, ms));
-            }
-            async function waitforit(video) {
-                // console.log("Taking a break...");
-                await sleep(100);
-                // console.log("Two seconds later, showing sleep in a loop...");
-                video.pause();
-            }
+    <div class="footer">
+        
+        <div class="footer-swclogo">
+                <img src="{% static 'images/swclogo.png' %}">            
+            
+                
+            
+        </div>
+        
 
-            function videoPlayer(video_id) {
-                var myVideo = document.getElementById(video_id);
-                myVideo.playbackRate = 1.5;
+        <div class="footer-Comment">
+            Crafted with care by Students’ Web Committee, IITG
+        </div>
+        <div class="footer-icons">
+            <a target="_blank" href="https://www.instagram.com/swc_iitg/"><img src="{% static 'images/instagram.png' %}" alt="Instagram"></a>
+            <a target="_blank" href="https://www.linkedin.com/company/student-s-web-committee-iitg/mycompany/"><img src="{% static 'images/linkedin-in.png' %}" alt="LinkedIn"></a>
+            <a target="_blank" href="https://twitter.com/swciitghy"><img src="{% static 'images/x-twitter.png' %}" alt="Twitter"></a>
+            
+            
+        </div>
+        
+    </div>
 
-                myVideo.currentTime = 10;
-                $("#" + video_id).css({
-                    //   left: Math.random() * window.innerWidth,
-                    //   top: Math.random() * window.innerHieght,
-                    //   height: ((Math.random() * 400) % 200) + 100,
-                    padding: Math.random() * 50,
-                });
-                $("#" + video_id).hover(
-                    function () {
-                        // console.log("hover");
-                        $(this).css("transform", "scale(1.2,1.2)");
-                        $(this).css("opacity", "0.75");
-                        $(this).css("background", "none");
-                        myVideo.play();
-                    },
-                    function () {
-                        // waitforit(myVideo);
-                        $(this).css("opacity", "0.10");
-                        $(this).css("transform", "scale(0.8,0.8)");
-                        // myVideo.pause();
-                        setTimeout(function () {
-                            myVideo.pause();
-                        }, 10000);
-                    }
-                );
-            }
-            for (var i = 1; i <= 16; i++) {
-                videoPlayer("video" + i);
-            }
 
-            //   videoPlayer("video1");
-            //   videoPlayer("video2");
-            //   videoPlayer("video3");
-            //   videoPlayer("video4");
-        </script>
 </body>
+<script>
+    const optionMenu = document.querySelector(".landingPage-select-menu"),
+       selectBtn = optionMenu.querySelector(".landingPage-select-btn"),
+       options = optionMenu.querySelectorAll(".landingPage-option"),
+       sBtn_text = optionMenu.querySelector(".landingPage-sBtn-text"),
+       loginBtn=document.querySelector(".landingPage-loginButton"),
+       dropdownCover=document.querySelector(".landingPage-dropdownCover"),
+       dropdownLegend=dropdownCover.querySelector(".landingPage-dropdownLegend"),
+       alertMsg=document.querySelector(".landingPage-alertMsg");
 
+
+
+selectBtn.addEventListener("click", () => {
+    optionMenu.classList.toggle("active");
+    if(dropdownCover.classList.contains("active")) dropdownCover.classList.remove("active");
+    if(dropdownLegend.classList.contains("active")) dropdownLegend.classList.remove("active");
+    if(alertMsg.style.display ==="block") alertMsg.style.display ="none";
+});  
+
+let selectedOption;
+options.forEach(option =>{
+    option.addEventListener("click", ()=>{
+        selectedOption = option.querySelector(".landingPage-option-text").innerText;
+        sBtn_text.innerText = selectedOption;
+        optionMenu.classList.remove("active");
+    });
+});
+
+loginBtn.addEventListener('click',()=>{
+    if(!selectedOption){
+        alertMsg.style.display ="block";
+        dropdownCover.classList.toggle("active");
+        dropdownLegend.classList.toggle("active");
+    }
+    else  
+    window.location.href = "{% url 'login' %}";;
+
+})
+</script>
 </html>
 
+                
