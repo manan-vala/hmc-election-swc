@@ -7,6 +7,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300&display=swap" rel="stylesheet">
+    
+ 
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<script
+type="text/javascript"
+src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+
+></script>
+
     <title>HMC Election</title>
     
 </head>
@@ -17,13 +27,16 @@
     font-family: Arial, sans-serif;
 }
 .instruction-header img{
-    height:5%;
-    transform: translate(20%,20%);
+    height:4vh;
+   margin-top: 3%;
+   margin-left: 3%;
 }
 .instruction-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    padding: 0px 15px;
+    padding-bottom: 17vh;
 }
 
 .instruction-login {
@@ -49,7 +62,7 @@
     flex: 0 0 45%;
     text-align: left;
     font-family: 'Nunito', sans-serif;
-    margin: 20px;
+   
 }
 .instruction-content p b {
     font-weight: 600; 
@@ -123,7 +136,21 @@
     padding-bottom:1%;
 }
 
-
+.toastes{
+    position:absolute;
+    top:0%;
+    left: 0%;
+   display: flex;
+   justify-content: center;
+    width: 100%;
+   padding: 10px;
+   box-sizing:border-box ;
+    font-family: 'Nunito', sans-serif;
+    box-sizing: border-box;
+    background-color: #3F3D56;
+    color: white;
+    font-size: 16px;
+}
 
 .instruction-swclogo img {
     height: 50px; 
@@ -200,27 +227,28 @@
     .instruction-container {
         flex-direction: column; 
         align-items: center;
-        padding-bottom: 20%;
+        padding-bottom: 25%;
     
         
     }
 
-    .instruction-login,.instruction-header ,.instruction-topic,.instruction-content, .instruction-checkbox-container, .instruction-login-btn, .instruction-home-btn{
+    .instruction-login,.instruction-header ,.instruction-topic,.instruction-content, .instruction-checkbox-container, .instruction-login-btn, .instruction-home-btn,.toastes{
         width: 100%;
         text-align: left;
-        padding-right:2%;
+       
+        box-sizing: border-box;
         
     }
-    
-    
+ 
 }
 
 </style>
 <body>
-    <div class="instruction-container">
-        <div class="instruction-header">
-            <img src="{% static 'icons/Logos.svg' %}">
-        </div>
+    <div class="instruction-header">
+        <img src="{% static 'images/logo.svg' %}">
+    </div>
+    <div class="instruction-container"  >
+        
         <div class="instruction-login">
             <img src="{% static 'images/instruction.png' %}" >
         </div>
@@ -240,11 +268,15 @@
             
         
                 <label class="instruction-checkbox-container">
-                    <input type="checkbox" id="agreeCheckbox">
+                    <input 
+                    required
+                    type="checkbox"
+                    name="accept_t_and_c"
+                    id="accept_t_and_c">
                     I have read the above usage and agree to proceed
                 </label>
-                <div class="instruction-login-btn" ><button id="login-btn" href="{% url 'django_auth_adfs:login' %}" >Login</button></div>
-                <div class="instruction-home-btn"><button  href="{% url 'HMC_elections_23:index' %}">Go to Home</button></div>
+                <div class="instruction-login-btn" id="login-btn" ><button> <a  href="{% url 'django_auth_adfs:login'%}"></a> Login</button></div>
+                <div class="instruction-home-btn"><button> <a href="{% url 'index' %}" style="text-decoration: none;color: #3F3D56;">Go to Home</a> </button></div>
                 
     </div>
         
@@ -265,30 +297,29 @@
             Crafted with care by Students’ Web Committee, IITG
         </div>
         <div class="instruction-icons">
-            <a href=""><img src="{% static 'images/instagram.png' %}" alt="Instagram"></a>
-            <a href=""><img src="{% static 'images/linkedin-in.png' %}" alt="LinkedIn"></a>
-            <a href=""><img src="{% static 'images/x-twitter.png' %}" alt="Twitter"></a>
+            <a target="_blank" href="https://www.instagram.com/swc_iitg/"><img src="{% static 'images/instagram.png' %}" alt="Instagram"></a>
+            <a target="_blank" href="https://www.linkedin.com/company/student-s-web-committee-iitg/mycompany/"><img src="{% static 'images/linkedin-in.png' %}" alt="LinkedIn"></a>
+            <a target="_blank" href="https://twitter.com/swciitghy"><img src="{% static 'images/x-twitter.png' %}" alt="Twitter"></a>
             
             
         </div>
         
     </div>
 
-    
-    
-</body>
-
-</html>
 <script>
   $("#login-btn").click(function (e) {
     e.preventDefault();
-    if ($("#agreeCheckbox").prop("checked") == true) {
+    if ($("#accept_t_and_c").prop("checked") == true) {
       window.location.href = "{% url 'django_auth_adfs:login' %}";
     } else {
       M.toast({
         html: "Please agree with the Terms and Conditions first!",
-        classes: "toast",
+        classes: "toastes",
       });
     }
   });
 </script>
+    
+</body>
+
+</html>
