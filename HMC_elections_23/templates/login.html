@@ -1,165 +1,294 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Compiled and minified CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
-    />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300&display=swap" rel="stylesheet">
+    <title>HMC Election</title>
+    
+</head>
+<style>
+    body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+.instruction-header img{
+    height:5%;
+    transform: translate(20%,20%);
+}
+.instruction-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
 
-    <!-- Compiled and minified JavaScript -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+.instruction-login {
+    flex: 0 0 45%;
+    padding-top: 10%;
+}
 
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.0.2/tailwind.min.css"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="{% static 'css/index.css' %}" />
-    <script
-      type="text/javascript"
-      src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
-    ></script>
+.instruction-login img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    
+}
 
-    <title>HMC Elections 2023</title>
-  </head>
-  <style>
-  
-    .bg-custom{
-     background-color: #2e2f2f;
-     border: none;
-   }
-   .bg-custom:hover{
-     background-color: #2e2f2f;
-     cursor: default;
-   }
-   .footer div{
-     font-size: 75%;
-     align-items: center;
-   }
-   .footer_font{
-     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
-   }
-   .font-medium {
-               font-weight: 500;
-           }
-   .footer svg{
-               padding-right: 1em;
-               height: 2rem;
-           }
-   </style>
-  <body>
-    <div class="partition h-full hidden xl:block"></div>
+.instruction-topic {
+    flex: 0 0 45%;
+    font-family: 'Nunito', sans-serif;
+    text-align: left;
+    
+}
 
-    <div
-      class="flex flex-wrap px-0 sm:px-0 container mt-0 sm:mt-10 xl:mt-10 2xl:mt-16 pb-8" 
-    >
-      <div class="sm:w-1/2">
-        <!-- <a href="#"><img class="sm:p-10 sm:h-auto" src="{% static 'icons/Logo_Vote.svg' %}"></a> -->
-        <img
-          class="pl-10 mt-16 mb-6 sm:mb-0 sm:p-10 h-16 sm:h-auto"
-          src="{% static 'icons/Logos.svg' %}"
-          alt="Elections logo"
-        />
-        <p
-          class="w-1/2 text-6xl sm:text-6xl md:text-7xl lg:text-8xl font-bold pl-12"
-        >
-           HMC Elections 2023
-        </p>
-      </div>
-      <div
-        class="px-12 sm:pr-0 sm:pl-4 lg:px-6 xl:px-12 sm:w-1/2 space-y-2 text-gray-600 mt-0 sm:mt-20"
-      >
-        <h3 class="rules-heading pt-10 pb-2 text-2xl">
-          Instructions for Voting
-        </h3>
-        <p>
-          1. Welcome to Online Election Portal 2023; This is an Interactive
-          voting platform developed by <b>SWC IIT Guwahati</b>.
-        </p>
-        <p>
-          2. Make sure you are using <b>Incognito Mode</b> in your browser. It
-          is recommended to use Chromium-based browsers (Google Chrome, Firefox,
-          Microsoft Edge), for Voting.
-        </p>
-        <p>
-          3. Once you login, We will ask you to capture your image. Make sure
-          your face is visible, Voters using malpraticies to defer camera
-          functionality will face strict disciplinary action including
-          cancellation of voting rights.
-        </p>
-        <p>
-          4. You can also recapture your image if you feel so and the latest
-          version will be uploaded.
-        </p>
-        <p>
-          5. The Posts will be displayed one by one, You can select the
-          candidiate or click NOTA ( None of the above ) and you are required to
-          save your choices before proceeding to the next section.
-        </p>
-        <p>
-          6. You can use the <b>Hamburger Menu</b> for navigating between
-          different posts.
-        </p>
-        <p>
-          7. After Voting you will be redirected to <b>the Review page</b>.
-          There you can edit your choices and review them once. Then
-          <b>Click Submit to finally Submit your votes.</b> You won't be able to
-          change your votes after submiting.
-        </p>
-        <div class="tandc">
-          <label>
-            <input
-              class="checkbox"
-              required
-              type="checkbox"
-              name="accept_t_and_c"
-              id="accept_t_and_c"
-            />
-            <span class="text-black text-lg mt-6 text-gray-600"
-              >I have read above usage terms.</span
-            >
-          </label>
+.instruction-content {
+    flex: 0 0 45%;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    margin: 20px;
+}
+.instruction-content p b {
+    font-weight: 600; 
+}
+.instruction-content p {
+    font-weight: 500; 
+}
+.instruction-checkbox-container {
+    text-align: left;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+.instruction-login-btn, .instruction-home-btn {
+    margin-top: 20px;
+    text-align: center;
+    width: 100%; 
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+.instruction-login-btn button {
+    padding: 10px 20px; 
+    font-size: 25px; 
+    border: none;
+    width: 100%;
+    max-width: 640px; 
+    margin: 0 auto; 
+    box-sizing: border-box;
+    background-color: #3F3D56;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+
+}
+
+
+.instruction-home-btn button {
+    padding: 10px 20px;
+    font-size: 25px; 
+    background-color: #fbfafd; 
+    color: rgb(0, 0, 0);
+    width: 100%; 
+    max-width: 640px; 
+    margin: 0 auto; 
+    box-sizing: border-box;
+    cursor: pointer;
+    border-color: black;
+    border-radius: 5px; 
+}
+
+
+.instruction-footer {
+    background-color: #D8E9E8;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Styles for the SWC logo section */
+.instruction-swclogo {
+    display: flex;
+    align-items: center;
+    padding-left: 8%;
+    padding-top:1%;
+    padding-bottom:1%;
+}
+
+
+
+.instruction-swclogo img {
+    height: 50px; 
+    
+     /* Adjust the margin as needed */
+    
+}
+
+
+
+
+/* Styles for the crafted comment section */
+.instruction-Comment {
+    font-family: 'Nunito', sans-serif;
+    margin: 10px 0; /* Adjust the margin as needed */
+    padding-right: 5%;
+    font-weight: bold;
+    font-size: larger;
+}
+
+/* Styles for the social media icons */
+.instruction-icons {
+    display: flex;
+    padding-right: 8%;
+}
+
+.instruction-icons a {
+    text-decoration: none;
+    color: inherit;
+
+}
+
+.instruction-icons img {
+    height: 20px; /* Adjust the height as needed */
+    margin-right: 15px;
+    
+}
+/* Media query for smaller screens */
+@media (max-width: 600px) {
+    .instruction-swclogo,
+    .instruction-Comment,
+    .instruction-icons {
+        width: 100%;
+        height: 40%;
+        padding-top: 4%;
+        padding-bottom: 4%;
+        
+        
+    }
+    .instruction-footer {
+        position:fixed;
+        z-index:1000;
+    }
+    .instruction-swclogo {
+        padding-left:15%;
+    }
+    
+    .instruction-Comment{
+        display:none;
+    }
+
+    .instruction-icons {
+        padding-left:15%;
+        flex-direction: row;
+    }
+}
+
+
+
+
+
+@media screen and (max-width: 768px) {
+
+    .instruction-container {
+        flex-direction: column; 
+        align-items: center;
+        padding-bottom: 20%;
+    
+        
+    }
+
+    .instruction-login,.instruction-header ,.instruction-topic,.instruction-content, .instruction-checkbox-container, .instruction-login-btn, .instruction-home-btn{
+        width: 100%;
+        text-align: left;
+        padding-right:2%;
+        
+    }
+    
+    
+}
+
+</style>
+<body>
+    <div class="instruction-container">
+        <div class="instruction-header">
+            <img src="{% static 'icons/Logos.svg' %}">
         </div>
-        <div class="conclusion">
-          <button
-            id="next-btn"
-            type="button"
-            class="transition mt-6 mb-20 login_button relative mx-auto font-bold text-black bg-white border-2 border-black py-4 px-12 focus:outline-none hover:bg-blue-600 hover:text-white rounded text-lg z-60"
-          >
-            <a href="{% url 'django_auth_adfs:login' %}"
-              ><span>Login with outlook</span></a
-            >
-          </button>
+        <div class="instruction-login">
+            <img src="{% static 'images/instruction.png' %}" >
         </div>
-      </div>
-    </div>
-    <div class="p-3 footer bg-custom w-full" style="justify-content: center;align-items: center;display: flex;bottom: 0;position: fixed;">
-      <svg viewBox="0 0 130 93" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M26.6038 0L59.0798 0L32.6741 45.2587L40.3452 59.8646L75.5318 0L103.354 0L130 45.8674L103.048 92.4742H70.5199L97.4219 46.3235L89.2897 32.7323L53.9998 92.4742H26.6378L0 45.2547L26.6038 0Z" fill="white"/>
-      </svg>
-      <div class=" text-sm sm:text-base footer_font" style="color: white;font-size: 2.4vh; align-items: center;line-height: 3.5vh;z-index: 4;">Built with ❤ by  
-        <span class="font-medium">
+        <div class="instruction-content">
+        <div class="instruction-topic">
+            <h1>Instructions for Voting</h1>
+        </div>
+        
+            
+                <p>1.Welcome to <b>HMC Election Portal 2024,</b> this is an interactive voting platform developed by <b>SWC IIT Guwahati.</b></p>
+                <p>2.Make sure you are using <b>Incognito Mode</b> in your browser. It is recommended to use Chromium-based browsers (Google Chrome, Firefox, Microsoft Edge), for Voting.</p>
+                <p>3.Login using your outlook credentials, you will be redirected to the candidates page where you can find the candidates from your hostel.</p>
+                <p>4.The candidate’s images along with their names will be displayed in the screen, you can read their agenda using <b>See Agenda</b> button.</p>
+                <p>5.You can navigate between different positions using the <b>Sidebar Tabs</b> or by the buttons at the bottom of page.</p>
+                <p>6.In mobile devices, you can use the <b>Hamburger icon</b> to navigate through different positions.</p>
+                <p>7.After Voting you will be redirected to the <b>Confirmation page.</b> There you can edit your choices and review them once. You need to <b>Submit Votes</b> to finally submit your vote. Once voted you can not vote again.</p>
+            
+        
+                <label class="instruction-checkbox-container">
+                    <input type="checkbox" id="agreeCheckbox">
+                    I have read the above usage and agree to proceed
+                </label>
+                <div class="instruction-login-btn" ><button id="login-btn" href="{% url 'django_auth_adfs:login' %}" >Login</button></div>
+                <div class="instruction-home-btn"><button  href="{% url 'HMC_elections_23:index' %}">Go to Home</button></div>
                 
-          Students' Web Committee, IITG
-     
-  </span>
-      </div>
     </div>
-    <script>
-      $("#next-btn").click(function (e) {
-        e.preventDefault();
-        if ($("#accept_t_and_c").prop("checked") == true) {
-          window.location.href = "{% url 'django_auth_adfs:login' %}";
-        } else {
-          M.toast({
-            html: "Please agree with the Terms and Conditions first!",
-            classes: "toast",
-          });
-        }
-      });
-    </script>
-  </body>
+        
+        
+
+    </div>
+    <div class="instruction-footer">
+        
+        <div class="instruction-swclogo">
+                <img src="{% static 'images/swclogo.png' %}">            
+            
+                
+            
+        </div>
+        
+
+        <div class="instruction-Comment">
+            Crafted with care by Students’ Web Committee, IITG
+        </div>
+        <div class="instruction-icons">
+            <a href=""><img src="{% static 'images/instagram.png' %}" alt="Instagram"></a>
+            <a href=""><img src="{% static 'images/linkedin-in.png' %}" alt="LinkedIn"></a>
+            <a href=""><img src="{% static 'images/x-twitter.png' %}" alt="Twitter"></a>
+            
+            
+        </div>
+        
+    </div>
+
+    
+    
+</body>
+
 </html>
+<script>
+  $("#login-btn").click(function (e) {
+    e.preventDefault();
+    if ($("#agreeCheckbox").prop("checked") == true) {
+      window.location.href = "{% url 'django_auth_adfs:login' %}";
+    } else {
+      M.toast({
+        html: "Please agree with the Terms and Conditions first!",
+        classes: "toast",
+      });
+    }
+  });
+</script>
