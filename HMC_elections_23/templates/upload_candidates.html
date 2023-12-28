@@ -1,14 +1,327 @@
-{% load static %} {% load tags %}
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>HMC Elections 2024</title>
-  </head>
-  <body>
-    <form method="POST" action="{% url 'upload_candidates' %}" enctype="multipart/form-data">
-        {% csrf_token %}
-        <h1>Upload a file</h1> {{ form.as_p }}
-        <button type="submit">Upload</button>
-    </form>
-  </body>
-</html>
+{% extends "uvote_base.html" %}
+{% load static %}
+{% load tags %}
+{% block style %}
+<style>
+  .upload-heading {
+    font-family: Nunito;
+    font-weight: 500;
+    font-size: 4.5vh;
+    margin-top: 15vh;
+   
+    margin-bottom: 0vh;
+  }
+
+  .instruction {
+   
+    font-size: 1.5rem;
+    text-align: left;
+  }
+.instruction li{
+  margin-bottom: 5px;
+}
+  .choose-files {
+    display: flex;
+   flex-direction: row;
+    width: 100%;
+    border-radius: 1vw;
+    align-items: center;
+    margin-top: 4vh;
+    height: 50px;
+    align-items: center;
+    
+  }
+
+  .browse-file{
+    border: 0.27vh solid black; display: flex; border-radius: 10px; width: 50%;
+  }
+  .browse-file-text {
+ width: 80%;
+    font-weight: 400;
+    font-family: Nunito;
+    color: #959595;
+
+  }
+
+
+
+  #files-text {
+    width: 100%;
+    height: 100%;
+    font-size: 1.5rem;
+    border-radius:10px 0px 0px 10px;
+    box-sizing: border-box;
+    border: none;
+    padding: 10px;
+    box-sizing: border-box;
+   
+  }
+
+  .browse-button-div{
+    height: 100%;
+ width: 20%;
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius:0px 10px 10px 0px;
+    color: white;
+    background-color: #3F3D56;
+    /* translate: px; */
+  }
+#browse-button{
+  font-size: 1.5rem;
+  height: 100%;
+  box-sizing: border-box;
+  background-color: #3F3D56;
+    color: white;
+    border: none;
+   padding-inline: 0;
+   padding-block: 0;
+    margin: 0;
+}
+.upload-btn{
+  display: flex;
+  flex-direction: row;
+  margin-top: 25px;
+  gap: 10px;
+}
+  #cancel-btn,
+  #upload-btn {
+    font-size: 1.5rem;
+    padding:10px;
+width: 250px ;
+    font-family: Nunito;
+    border: 2px solid black;
+    border-radius: 10px;
+
+  }
+
+  #upload-btn {
+
+    color: white;
+    background-color: #3F3D56;
+  }
+
+ 
+
+  
+
+  .options .option {
+    display: flex;
+    height: 55px;
+    cursor: pointer;
+    padding: 0 16px;
+    border-radius: 8px;
+    align-items: center;
+    background: #fff;
+  }
+
+  .options .option:hover {
+    background: #F2F2F2;
+  }
+
+  .option .option-text {
+
+    color: black;
+    font-size: 24px;
+    font-family: Nunito;
+    font-weight: 400;
+  }
+
+
+
+
+  .browse-files {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+
+
+  }
+
+  
+
+  .upload-file {
+    display: flex;
+
+   flex-direction: row;
+  }
+
+ 
+  #file-name {
+  
+    font-size: 1.5rem;
+    word-break: break-all;
+  }
+
+   @media screen and (max-width: 900px) {
+    .choose-files{
+      flex-direction: column;
+    }
+.instruction{
+  font-size: 1rem;
+}
+.upload-heading{
+  font-size: 2rem;
+  margin-top: 10vh;
+}
+.browse-file{
+width: 90%;
+margin-bottom: 10px;
+}
+  #file-name{
+    font-size: 1rem;
+  }
+ 
+#files-text{
+  font-size: 1.2rem;
+}
+.browse-file-text{
+  width: 70%;
+}
+.upload-btn{
+ padding-left: 5%;
+ margin-top:60px;
+}
+  #cancel-btn,
+  #upload-btn {
+   width: 40%;
+max-width: 200px ;
+  font-size: 1.2rem;
+
+  }
+.browse-button-div{
+  font-size: 1.2rem;
+  width: 30%;
+}
+
+  }
+
+  @media screen and (max-width: 300px) {
+.upload-heading{
+
+margin-top: 5vh;
+}
+  }
+  @media screen and (max-width: 300px) {
+  
+
+    #files-text{
+  font-size: 1rem;
+}
+.browse-file-text{
+  width: 60%;
+}
+.upload-heading{
+
+  margin-top: 5vh;
+}
+.browse-button-div{
+  font-size: 1rem;
+  width: 40%;
+}
+ 
+
+
+  }
+</style>
+{% endblock style %}
+{% block content %}
+
+
+<div style="padding: 0% 3%;padding-bottom:15vh;display: flex;flex-direction: column;height: auto; ">
+<div class="upload-heading">
+  Upload Candidates,
+</div>
+<div class="instruction"><ul>
+  <li>
+    Kindly <b>upload a CSV file </b> for candidates .
+</li>
+<li>
+  Ensure that the CSV file has the following structure:
+  <ul>
+      <li>First column: Voter's name</li>
+      <li>Second column: Voter's roll number</li>
+      <li>Third column: Voter's email</li>
+      <li>Fourth column: Position </li>
+      <li>Fifth column: Hostel </li>
+      <li>Sixth column: Tagline</li>
+      <li>Seventh column: Agenda 1 </li>
+      <li>Eighth column: Agenda 2 (optional)</li>
+      <li>Ninth column: Agenda 3 (optional) </li>
+  </ul>
+</li>
+
+
+</ul></div>
+<form method="POST" action="{% url 'upload_candidates' %}" enctype="multipart/form-data">
+  {% csrf_token %}
+   <div class="choose-files">
+    <div class="browse-file" >
+    <div class="browse-file-text"><input id="files-text"   placeholder="Click files to browse" disabled></div>
+
+    
+     <div> <input type="file" id="real-file" name="file" hidden="hidden"></div>
+     <div class="browse-button-div">
+      <button id="browse-button" type="button">
+        Browse
+      </button></div>
+    </div>
+    <div> <span id="file-name">No file Chosen</span></div>
+
+  
+ 
+
+
+ 
+</div>
+ <div class="upload-btn">
+
+    <button id="cancel-btn">Cancel</button>
+
+    <button id="upload-btn" submit> Upload</button>
+
+  </div>
+</div>
+</form> 
+{% endblock content %}
+{% block script %}
+
+<script type="text/javascript">
+  const uploadBtn=document.querySelector("#upload-btn"),        
+        realFileBtn = document.getElementById("real-file"),
+        customBtn= document.getElementById("browse-button"),
+        customTxt = document.getElementById("file-name");
+  
+        customBtn.addEventListener("click",function(){
+  realFileBtn.click();
+  
+  }
+  
+  );
+  realFileBtn.addEventListener("change",function(){
+  if(realFileBtn.value){
+    customTxt.innerHTML= realFileBtn.value;
+  
+  }
+  else{
+    customTxt.innerHTML= "No file chosen"
+  }
+  }
+  )
+  
+  </script>
+  
+{% endblock script %}
+
+
+
+
+
+
+
+
+

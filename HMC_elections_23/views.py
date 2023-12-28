@@ -81,6 +81,7 @@ def upload_voters(request):
                     voter = Voter(name=row[0], email=email, roll_no=row[1], hostel=Hostel.objects.get(
                     name=selected_hostel), is_voted=False, department="x", degree="y")
                     voter.save()
+                    return render(request, 'error.html', {'message': "Voters of "+selected_hostel + " Uploaded Successfully!!"})
                 except Exception as e:
                     print(e)
                     print(row[0], email, row[1], selected_hostel)
@@ -89,16 +90,18 @@ def upload_voters(request):
    
         
     hostels = Hostel.objects.all()
-    return render(request, 'upload_voters.html', {'form': form, 'hostels': hostels})
+    return render(request, 'upload_voters.html', { 'hostels': hostels})
 
 #uploading candidate for each hostel by reading csv 
 def upload_candidates(request):
     if not request.user.is_superuser:
         return HttpResponse(status=404)
     if request.method == 'POST':
-        form = FileUploadForm(request.POST, request.FILES)
-        if form.is_valid():
+        if 'file' in request.FILES:
+        
+            # Get the uploaded file
             uploaded_file = request.FILES['file']
+           
             reader = csv.reader(codecs.iterdecode(uploaded_file, 'utf-8'))
             for row in reader:
                 name = row[0].strip()
@@ -106,10 +109,10 @@ def upload_candidates(request):
                 email = row[2].strip()
                 position = row[3].strip()
                 hostel = row[4].strip()
-                agenda1 = row[5].strip()
-                agenda2 = row[6].strip()
-                agenda3 = row[7].strip()
-                tagline = row[8].strip()
+                tagline = row[5].strip()
+                agenda1 = row[6].strip()
+                agenda2 = row[7].strip() if len(row) > 7 else ""
+                agenda3 = row[8].strip() if len(row) > 8 else ""
                 # Convert username to email
                 if "@iitg.ac.in" not in email:
                     email += "@iitg.ac.in"
@@ -124,7 +127,7 @@ def upload_candidates(request):
                 try:
                     position = Position.objects.get(name=position)
                 except Exception as e:
-                    return HttpResponse(f"{e} :: {position}")
+                    return render(request, 'error.html', {'message': f"{e} :: {position}"})
                 
                 
                 contestant = Contestant.objects.create(
@@ -140,9 +143,8 @@ def upload_candidates(request):
                     agenda3=agenda3,
                     tagline=tagline
                 )
-    else:
-        form = FileUploadForm()
-    return render(request, 'upload_candidates.html', {'form': form})
+                return render(request, 'error.html', {'message': "Candidates Uploaded Successfully!!"})
+    return render(request, 'upload_candidates.html')
 # chosing and storing hostel
 def index(request):
     hostels=Hostel.objects.all()
