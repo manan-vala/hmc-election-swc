@@ -1,91 +1,38 @@
-<!DOCTYPE html>
+{% extends "uvote_base.html" %}
 {% load static %}
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="{% static 'css/error.css' %}">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.0.2/tailwind.min.css" rel="stylesheet">
-
-    <title>HMC Elections 2023</title>
-</head>
+{% load tags %}
+{% block style %}
 <style>
-  .bg-custom{
-   background-color: #2e2f2f;
-   border: none;
- }
- .bg-custom:hover{
-   background-color: #2e2f2f;
-   cursor: default;
- }
- .footer div{
-   font-size: 75%;
-   align-items: center;
- }
- .footer_font{
-   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
- }
- .font-medium {
-             font-weight: 500;
-         }
- .footer svg{
-             padding-right: 1em;
-             height: 2rem;
-         }
- </style>
-<body>
-    <div
-        class=" container w-full mx-auto  flex flex-wrap p-5 md:flex-row items-center relative justify-between"
-      >
-      <svg width="60" height="44" viewBox="0 0 60 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12.2787 0.479126H27.2676L15.0803 21.5445L18.6208 28.3428L34.8608 0.479126H47.7018L60 21.8278L47.5604 43.5207H32.5476L44.9639 22.0401L41.2106 15.7142L24.923 43.5207H12.2944L0 21.5427L12.2787 0.479126Z" fill="#2E2F2F"/>
-        </svg>
-        
-        
-        <button
-          class=" bg-black float-right  transition text-lg font-ah inline-flex  text-white border-0 py-4 px-8  bg-black focus:outline-none hover:bg-blue-600 rounded md:mt-0"
-        >
-            <a href="{% url 'django_auth_adfs:logout' %}">Logout</a>
-        </button>
-      </div>
-    <div class="grid place-items-center h-full w-full -mt-32 pl-4 pr-4">
-        <div class="flex flex-col align-items-center">
-          <div class="text-center text-2xl pt-8 z-40 relative">
-            {{message}}
-          </div>
-          <button
-          onclick="location.href ='../login'" class="transition relative mt-8 text-black bg-white border-2 border-black py-4 px-12 focus:outline-none hover:bg-blue-600 hover:text-white rounded text-lg z-60"
-          >
-          Go to Home
-          </button>
   
-          <div class="flex justify-center mt-6 w-full relative z-4">
-            <img
-              src="{% static '../static/logos_update.png' %}"
-              alt="iitg"
-              style="width: 200px; object-fit: cover"
-            
-            />
-            <!-- <img
-              src="{% static 'elections_logo.jpg' %}"
-              alt="iitg"
-              style="width: 50px; object-fit: cover"
-            /> -->
-          </div>
-        </div>
-      </div>
-      <div class="p-3 footer bg-custom w-full " style="justify-content: center;align-items: center;display: flex; bottom: 0;position: fixed;">
-        <svg viewBox="0 0 130 93" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M26.6038 0L59.0798 0L32.6741 45.2587L40.3452 59.8646L75.5318 0L103.354 0L130 45.8674L103.048 92.4742H70.5199L97.4219 46.3235L89.2897 32.7323L53.9998 92.4742H26.6378L0 45.2547L26.6038 0Z" fill="white"/>
-        </svg>
-        <div class=" text-sm sm:text-base footer_font" style="color: white;font-size: 2.4vh; align-items: center;line-height: 3.5vh;z-index: 4;">Built with ❤ by  
-          <span class="font-medium">
-                
-            Students' Web Committee, IITG
-       
-    </span>
-        </div>
-      </div>
-</body>
-</html>
+</style>
+{% endblock style %}
+{% block content %}
+<div style="display: flex;height: 90vh;
+width: 100%;justify-content: center;align-items: center;">
+  <div class="flex flex-col align-items-center">
+    <div class="text-center text-2xl pt-8 z-40 relative">
+      {{message}}
+    </div>
+    <button
+    onclick="location.href ='../login'" class="transition relative mt-8 text-black bg-white border-2 border-black py-4 px-12 focus:outline-none hover:bg-blue-600 hover:text-white rounded text-lg z-60"
+    >
+    Go to Home
+    </button>
+
+    <div class="flex justify-center mt-6 w-full relative z-4">
+      <img
+        src="{% static '../static/logos_update.png' %}"
+        alt="iitg"
+        style="width: 200px; object-fit: cover"
+      
+      />
+     
+    </div>
+  </div>
+</div>  {{selected}}
+{% endblock content %}
+{% load static %}
+   
+         
+    
+        

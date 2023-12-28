@@ -58,11 +58,11 @@ def upload_voters(request):
         return HttpResponse(status=404)
     if request.method == 'POST':
         selected_hostel = request.POST.get('hostel', '')
-
         if (selected_hostel == ''):
             return redirect('upload_voters')
-        form = FileUploadForm(request.POST, request.FILES)
-        if form.is_valid():
+        form = request.POST.get('hostel', '')
+        if 'file' in request.FILES:
+        
             # Get the uploaded file
             uploaded_file = request.FILES['file']
 
@@ -84,9 +84,10 @@ def upload_voters(request):
                 except Exception as e:
                     print(e)
                     print(row[0], email, row[1], selected_hostel)
+                    return render(request, 'error.html', {'message': f"{e}"})
 
-    else:
-        form = FileUploadForm()
+   
+        
     hostels = Hostel.objects.all()
     return render(request, 'upload_voters.html', {'form': form, 'hostels': hostels})
 
@@ -145,13 +146,6 @@ def upload_candidates(request):
 # chosing and storing hostel
 def index(request):
     hostels=Hostel.objects.all()
-    if request.method == 'POST':
-        selected_hostel = request.POST.get('hostel', '')
-        if (selected_hostel == ''):
-          
-            return redirect('index')
-        else:
-            return redirect('login')
     return render(request, 'home.html', {'hostels': hostels})
 #login page
 def login(request):
