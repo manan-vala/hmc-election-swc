@@ -81,7 +81,7 @@ def upload_voters(request):
                     voter = Voter(name=row[0], email=email, roll_no=row[1], hostel=Hostel.objects.get(
                     name=selected_hostel), is_voted=False, department="x", degree="y")
                     voter.save()
-                    return render(request, 'error.html', {'message': "Voters of "+selected_hostel + " Uploaded Successfully!!"})
+                    return render(request, 'thankyou.html', {'message': "Voters of "+selected_hostel + " Uploaded Successfully!!"})
                 except Exception as e:
                     print(e)
                     print(row[0], email, row[1], selected_hostel)
@@ -143,7 +143,7 @@ def upload_candidates(request):
                     agenda3=agenda3,
                     tagline=tagline
                 )
-                return render(request, 'error.html', {'message': "Candidates Uploaded Successfully!!"})
+                return render(request, 'thankyou.html', {'message': "Candidates Uploaded Successfully!!"})
     return render(request, 'upload_candidates.html')
 # chosing and storing hostel
 def index(request):
@@ -313,7 +313,7 @@ def vote_final(request):
             Vote.objects.create(vote=encrypted_vote, hostel=voter.hostel)
             voter.is_voted = True
             voter.save()
-        return render(request, "thankyou.html")
+        return render(request, "thankyou.html",{'message': "hrr"})
 
 
 

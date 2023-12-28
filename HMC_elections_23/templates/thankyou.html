@@ -1,286 +1,38 @@
-<!DOCTYPE html>
+{% extends "uvote_base.html" %}
 {% load static %}
-<html lang="en" class="bg">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.0.2/tailwind.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/thanks.css' %}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
-  <title>HMC Elections 2023</title>
-</head>
-
+{% load tags %}
+{% block style %}
 <style>
-  .bg-custom {
-    background-color: #2e2f2f;
-    border: none;
-  }
-
-  .bg-custom:hover {
-    background-color: #2e2f2f;
-    cursor: default;
-  }
-body{
-  font-family: 'Montserrat', sans-serif;
-}
-  .footer div {
-    font-size: 75%;
-    align-items: center;
-  }
-
-  .footer_font {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
-  }
-
-  .font-medium {
-    font-weight: 500;
-  }
-
-  .footer svg {
-    padding-right: 1em;
-    height: 2rem;
-  }
-
-  h1 {
-    text-align: center;
-    font-family: Tahoma, Arial, sans-serif;
-    color: #06D85F;
-    margin: 80px 0;
-  }
-
-  .box {
-    width: 40%;
-    margin: 0 auto;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 35px;
-    border: 2px solid #fff;
-    border-radius: 20px/50px;
-    background-clip: padding-box;
-    text-align: center;
-  }
-
-  .button {
-    font-size: 1em;
-    padding: 10px;
-    color: #fff;
-    border: 2px solid #06D85F;
-    border-radius: 20px/50px;
-    text-decoration: none;
-    cursor: pointer;
-   
-  }
-
-  .button:hover {
-    background: #06D85F;
-  }
-
-  .overlay {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(0, 0, 0, 0.7);
-   
-    /* visibility: hidden; */
-    /* opacity: 0; */
-  }
-
-  .overlay:target {
-    visibility: visible;
-    opacity: 1;
-  }
-
-  .popup {
-    margin: 70px auto;
-    padding: 20px;
-    background: #fff;
-    border-radius: 5px;
-    width: 60%;
-    position: relative;
-   
-  }
-
-  .popup h2 {
-    margin-top: 0;
-    color: #333;
-    font-family: Tahoma, Arial, sans-serif;
-  }
-
-  .popup .close {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-
-    font-size: 30px;
-    font-weight: bold;
-    text-decoration: none;
-    color: #333;
-  }
-
-  .popup .close:hover {
-    color: #06D85F;
-  }
-
-  .popup .content {
-    max-height: 30%;
-    overflow: auto;
-  }
-  .orientationImg{
-    width: 40%;
-    height: 20%;
-  }
-  .h-10{
-    transform: translateY(-5vh);
-  }
-  @media screen and (max-width: 1400px) {
-    .box {
-      width: 80%;
-    }
-
-    .popup {
-      width: 65%;
-      
-     
-    }
-    .thank-you{
-      font-size: 2.5vh;
-      padding:0 2vh 0 2vh;
-    }
-    .orientationImg{
-      width: 40vh;
-      padding-right: 2vh;
-    }
-    .text-2xl{
-      font-size: 2.5vh;
-      line-height: 4vh;
-    }
-    .content{
-      width: 100%;
-      font-size: 2.5vh;
-      line-height: 4vh;
-    }
- .h-10{
-  transform: translateY(-5vh);
- }
-  }
-  .bottomContent{
-    transform: translateY(-8vh);
-  }
-  @media screen and (max-width: 1100px) {
-    .popup {
-      width: 85%;
-      padding: 0;
-     
-    }
-  }
-
-  @media screen and (max-width: 700px) {
-    .box {
-      width: 100%;
-    }
-
-    .popup {
-      width: 90%;
-      padding: 0;
-     
-    }
-    .thank-you{
-      font-size: 2vh;
-      padding: 0;
-    }
-    .orientationImg{
-      width: 25vh;
-    }
-    .text-2xl{
-      font-size: 1.5vh;
-      line-height: 2vh;
-    }
-    .content{
-      width: 100%;
-      font-size: 1.5vh;
-      line-height: 2vh;
-    }
- .h-10{
-  transform: translateY(-5vh);
- }
-  }
-  .bottomContent{
-    transform: translateY(-8vh);
-  }
-
+  
 </style>
+{% endblock style %}
+{% block content %}
+<div style="display: flex;height: 90vh;
+width: 100%;justify-content: center;align-items: center;">
+  <div class="flex flex-col align-items-center">
+    <div class="text-center text-2xl pt-8 z-40 relative">
+      {{message}}
+    </div>
+    <button
+    onclick="location.href ='../login'" class="transition relative mt-8 text-black bg-white border-2 border-black py-4 px-12 focus:outline-none hover:bg-blue-600 hover:text-white rounded text-lg z-60"
+    >
+    Go to Home
+    </button>
 
-<body>
-  <!-- <div class="box">
-    <a class="button" href="#popup1">Let me Pop up</a>
-  </div> -->
-
-  <div id="popup1" class="overlay" >
-    <div class="popup" style="background-color: rgb(33, 30, 30);">
-      <div class="w-full thank-you text-white text-center text-3xl px-5"  >
-       
-        <span class="header" >Your Votes have been submitted</span>
-        <br>
-        <br>
-        <div style="display:flex ;">
-          <!-- <a class="close" href="#" onclick=ChangeVisibility() id="closebttn">&times;</a> -->
-          <img src="{% static 'orientation.jpg' %}" alt="" class="orientationImg">
-          <div class="content">
-            <span class="text-2xl">You are advised to close all the tabs in your browser window</span>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="h-10">You are invited !!!</div>
-        
-        <!-- <span style="color:antiquewhite" ><b>C</b></span> -->
-
-        <br>
-        <br>
-        <br>
-        <div class="bottomContent">
-          <span style="color:#5ec0e7;" >Curious who built this portal ?? Wanna know about other products like
-            OneStop, Placement Portal, etc...<br><br><span> Let's meet tomorrow (7th April 2023) in <span style="color:rgb(221, 33, 140) ;">Lecture Hall 3 @ 6:30 pm</span></span></span>
-        </div>
-        <div class="h-5"></div>
-        </div>
-          </div>
-        
-        
-        <!-- <img src="{% static 'orientation.jpg' %}" alt="Orientation"> -->
-
-      </div>
+    <div class="flex justify-center mt-6 w-full relative z-4">
+      <img
+        src="{% static '../static/logos_update.png' %}"
+        alt="iitg"
+        style="width: 200px; object-fit: cover"
+      
+      />
+     
     </div>
   </div>
-
-
-  <div class="p-3 footer bg-custom w-full"
-    style="justify-content: center;position: absolute;align-items: center;display: flex; bottom: 0;">
-    <svg viewBox="0 0 130 93" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M26.6038 0L59.0798 0L32.6741 45.2587L40.3452 59.8646L75.5318 0L103.354 0L130 45.8674L103.048 92.4742H70.5199L97.4219 46.3235L89.2897 32.7323L53.9998 92.4742H26.6378L0 45.2547L26.6038 0Z"
-        fill="white" />
-    </svg>
-    <div class=" text-sm sm:text-base footer_font"
-      style="color: white;font-size: 2.4vh; align-items: center;line-height: 3.5vh;">Built with ❤ by
-      <span class="font-medium">
-
-        Students' Web Committee, IITG
-
-      </span>
-    </div>
-  </div>
-<script>
-function ChangeVisibility(){
-  button=document.getElementById('popup1').style.visibility='hidden'
-  button=document.getElementById('popup1').style.opacity=1
-}
-</script>
-</body>
-
-</html>
+</div>  {{selected}}
+{% endblock content %}
+{% load static %}
+   
+         
+    
+        
