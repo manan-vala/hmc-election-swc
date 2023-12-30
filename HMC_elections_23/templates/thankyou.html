@@ -3,35 +3,96 @@
 {% load tags %}
 {% block style %}
 <style>
+  .thankyou-container{
+     width: 100%;
+     height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0% 5%;
+    box-sizing: border-box;
+}
+.thankyou-image{
+   
+    height: 50%;
+   
+}
+.thankyou-section{
   
+    margin-left: 5%;
+    display: flex;
+    align-items: center;
+   
+    flex-direction: column;
+}
+.thankyou-message{
+    font-size: 36px;
+    font-weight: 500;
+    text-align: center;
+}
+.logout-btn{
+    width: 100%;
+    height: 50px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background: none;
+    font-size: 30px;
+    
+    transition: background-color .2s ease-in;
+}
+.logout-btn:hover{
+    background-color: #D8E9E8;
+    cursor: pointer;
+}
+
+
+@media (max-width:800px){
+    .thankyou-container{
+      box-sizing: border-box;
+        flex-direction: column;  
+        padding-bottom: 10vh; 
+    }
+    .thankyou-image{
+      
+        height: 40%;
+        margin-bottom: 30px;
+    }
+    .thankyou-section{
+        width: 90%;
+        margin-left: 0%;
+        height: 30%;  
+    }
+    .thankyou-message{
+        font-size: 24px;
+        padding-bottom: 20px;
+      box-sizing: border-box;
+    }
+    .logout-btn{
+        width: 100%;
+        max-width: 400px;
+        height: 50px;
+        border-radius: 8px;
+        font-size: 22px;
+       
+    }
+
+}
+
 </style>
 {% endblock style %}
 {% block content %}
-<div style="display: flex;height: 90vh;
-width: 100%;justify-content: center;align-items: center;">
-  <div class="flex flex-col align-items-center">
-    <div class="text-center text-2xl pt-8 z-40 relative">
-      {{message}}
-    </div>
-    <button
-    onclick="location.href ='../login'" class="transition relative mt-8 text-black bg-white border-2 border-black py-4 px-12 focus:outline-none hover:bg-blue-600 hover:text-white rounded text-lg z-60"
-    >
-    Go to Home
-    </button>
-
-    <div class="flex justify-center mt-6 w-full relative z-4">
-      <img
-        src="{% static '../static/logos_update.png' %}"
-        alt="iitg"
-        style="width: 200px; object-fit: cover"
-      
-      />
-     
-    </div>
+<div class="thankyou-container">
+  <img src="{% static 'images/thankyou.svg' %}" alt="thankyou-image" class="thankyou-image">
+  <div class="thankyou-section">
+      <p class="thankyou-message">
+        {{message}}
+      </p>
+      <a href="{% url 'index' %}" class="logout-btn" > <button class="logout-btn"> Go to Home  </button></a>
   </div>
-</div>  {{selected}}
+</div>
+
 {% endblock content %}
-{% load static %}
+
    
          
     

@@ -334,8 +334,8 @@ margin-top: 5vh;
   const uploadBtn=document.querySelector("#upload-btn"),        
         realFileBtn = document.getElementById("real-file"),
         customBtn= document.getElementById("browse-button"),
-        customTxt = document.getElementById("file-name");
-  
+        customTxt = document.getElementById("file-name"),
+        cancelBtn = document.getElementById("cancel-btn");
         customBtn.addEventListener("click",function(){
   realFileBtn.click();
   
@@ -352,7 +352,11 @@ margin-top: 5vh;
   }
   }
   )
-  
+  cancelBtn.addEventListener("click", function () {
+    // Reset the file input
+    realFileBtn.value = ""; // Resetting the value to an empty string
+    customTxt.innerHTML = "No file chosen";
+  });
   </script>
   
 {% endblock script %}

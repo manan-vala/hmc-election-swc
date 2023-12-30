@@ -7,7 +7,7 @@
     font-family: Nunito;
     font-weight: 500;
     font-size: 4.5vh;
-    margin-top: 15vh;
+    margin-top: 5vh;
    
     margin-bottom: 0vh;
   }
@@ -280,7 +280,7 @@ margin-top: 5vh;
 </div>
  <div class="upload-btn">
 
-    <button id="cancel-btn">Cancel</button>
+    <button id="cancel-btn" >Cancel</button>
 
     <button id="upload-btn" submit> Upload</button>
 
@@ -294,8 +294,8 @@ margin-top: 5vh;
   const uploadBtn=document.querySelector("#upload-btn"),        
         realFileBtn = document.getElementById("real-file"),
         customBtn= document.getElementById("browse-button"),
-        customTxt = document.getElementById("file-name");
-  
+        customTxt = document.getElementById("file-name"),
+        cancelBtn = document.getElementById("cancel-btn");
         customBtn.addEventListener("click",function(){
   realFileBtn.click();
   
@@ -312,7 +312,11 @@ margin-top: 5vh;
   }
   }
   )
-  
+  cancelBtn.addEventListener("click", function () {
+    // Reset the file input
+    realFileBtn.value = ""; // Resetting the value to an empty string
+    customTxt.innerHTML = "No file chosen";
+  });
   </script>
   
 {% endblock script %}

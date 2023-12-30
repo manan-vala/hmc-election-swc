@@ -206,20 +206,25 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
         position:fixed;
         z-index:1000;
     }
-    .footer-swclogo {
-        padding-left:15%;
-    }
-    
+   
     .footer-Comment{
         display:none;
     }
 
     .footer-icons {
-        padding-left:15%;
-        flex-direction: row;
-    }
+             justify-content: flex-end;
+             padding-right: 8%;
+              flex-direction: row;
+          }
 }
-
+@media (max-width: 300px) {
+.footer-icons{
+    padding-right: 4%;
+}
+.footer-swclogo{
+    padding-left: 4%;
+}
+}
 
 
 
