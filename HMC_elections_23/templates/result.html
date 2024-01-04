@@ -1,13 +1,35 @@
+
+{% extends "uvote_base.html" %}
+{% load static %}
 {% load tags %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Election Results</title>
-</head>
-<body>
+{% block style %}
+<style>
+  .container{
+     width: 100%;
+     height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5% 5%;
+    box-sizing: border-box;
+}
+
+
+@media (max-width:800px){
+    .container{
+      box-sizing: border-box;
+
+        padding-bottom: 10vh; 
+    }
+ 
+
+}
+
+</style>
+{% endblock style %}
+{% block content %}
+<div class="container">
     {% for k in data %}
         <h3>{{k.0}} {{ k.1 }}</h3>
         {% for user in data|get_item:k %}
@@ -21,5 +43,8 @@
         {% endfor %}
         <br>
     {% endfor %}
-</body>
-</html>
+</div>
+{% endblock content %}
+         
+    
+        
