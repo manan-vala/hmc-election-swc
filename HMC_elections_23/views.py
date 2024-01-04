@@ -45,7 +45,7 @@ def is_election_open(function):
             return render(request, 'error.html', {'message': f'Elections have not started will start at {election_start_time}'})
 
         if current_datetime > election_end_time:
-            return render(request, 'error.html', {'message': 'Elections have ended'})
+            return render(request, 'error.html', {'message': 'Elections have ended! See you next time.'})
 
         return function(request, *args, **kwargs)
 
@@ -313,7 +313,7 @@ def vote_final(request):
             Vote.objects.create(vote=encrypted_vote, hostel=voter.hostel)
             voter.is_voted = True
             voter.save()
-        return render(request, "thankyou.html",{'message': "hrr"})
+        return render(request, "thankyou.html",{'message': "Thank you for voting in the HMC election!Your vote has been submitted."})
 
 
 
