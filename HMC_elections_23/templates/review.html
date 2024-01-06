@@ -1,117 +1,15 @@
-{% extends 'review_base.html' %}
+{% extends "uvote_base.html" %}
 {% load static %}
 {% load tags %}
+{% block style %}
+
+{% endblock style %}
 {% block content %}
 
-<div class="z-40 w-full h-32 lg:h-32 bg-black" style="display: flex;align-items: center;justify-content: space-between;position: sticky;">
-    <div class="  ml-10 font-bold top-16 text-white text-3xl md:text-4xl " id="title" style="flex-grow: 1;">Review Your Ballot</div>
-    <div ><img class = " sm:h-32 h-16 z-50 hidden sm:block " src = "{% static 'iitg.jpg' %}"></img></div>
-</div>
 
-<div id="warning-msg" class=" font-ah mb-4  transition duration-500 ease-in-out text-white px-6 py-4 border-0 rounded relative bg-purple-600">
-    <span class="text-lg inline-block  align-middle">
-        <svg width="16" height="16" viewBox="0 0 16 16" class = " w-6 h-6 flex-shrink-0 mr-4 =" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M8.0009 0.25C8.14091 0.24991 8.27815 0.289014 8.39709 0.362887C8.51603 0.43676 8.61192 0.542452 8.6739 0.668L10.5559 4.483L14.7659 5.095C14.9044 5.11511 15.0344 5.17355 15.1414 5.26372C15.2484 5.35388 15.328 5.47218 15.3713 5.60523C15.4146 5.73829 15.4198 5.8808 15.3863 6.01665C15.3528 6.1525 15.282 6.27628 15.1819 6.374L12.1359 9.344L12.8549 13.536C12.8786 13.6739 12.8633 13.8157 12.8106 13.9454C12.7579 14.0751 12.67 14.1874 12.5568 14.2697C12.4436 14.352 12.3096 14.401 12.17 14.4111C12.0304 14.4212 11.8908 14.3921 11.7669 14.327L8.0009 12.347L4.2349 14.327C4.11108 14.392 3.97156 14.4211 3.83209 14.411C3.69261 14.4009 3.55874 14.352 3.44558 14.2699C3.33242 14.1877 3.24449 14.0755 3.19171 13.946C3.13893 13.8165 3.12341 13.6749 3.1469 13.537L3.8669 9.343L0.818897 6.374C0.718463 6.27632 0.647396 6.15247 0.613749 6.01647C0.580101 5.88047 0.585219 5.73777 0.628521 5.60453C0.671824 5.47129 0.75158 5.35284 0.858753 5.26261C0.965925 5.17238 1.09623 5.11397 1.2349 5.094L5.4449 4.483L7.3279 0.668C7.38988 0.542452 7.48576 0.43676 7.6047 0.362887C7.72364 0.289014 7.86088 0.24991 8.0009 0.25V0.25Z" fill="white"/>
-            </svg>
-    </span>
-    <span class="inline-block align-middle mr-8 text-lg">
-      <b class="capitalize font-bold">TIP!</b> Review your votes before submiting. You can also <b class="capitalize font-bold">CHANGE</b> your votes by selecting the candidiate
-    </span>
-    <button id="warning-btn" class="absolute bg-transparent text-2xl font-bold  leading-none right-0 top-0 mt-4 mr-6 outline-none focus:outline-none">
-      <span>×</span>
-    </button>
-  </div>
-{% if post == "default" %}
-<form method="post" id="submit_form" action="./vote_final">
-{% else %} 
-<form method="post" id="submit_form" action="../vote_final">
-{% endif %}
-    {% csrf_token %}
+{% endblock content %}
 
-    {% for category in categories %}
-        <br>
-        <div class=" font-bold  text-2xl sm:text-3xl ml-8">{{category}}</div>
-        <div class="flex flex-wrap p-4 pl-8  " style="box-sizing: border-box;gap: 1rem;">
-        {% for obj in candidates|get_from_array:forloop.counter %}
-        <button type="button"  onclick="changeHREF('{{obj.position.slug}}')" name="choice" value={{obj.candidate.roll_no}}>
-            <div id="{{obj.position}}" class="{{obj.position}} py-5 hover-effect w-40 hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black px-4  rounded-md">
-                    <span class="py-4 content-center ">
-                        <span class="bg_{{obj.position}} relative bottom-2 bg-black text-white self-center transition-opacity duration-500 ease-in-out m-auto border border-black rounded-md bg-gray-100 text-base font-bold px-3 py-2 ">
-                            <span class="text_{{obj.position}} hidden" >Change Vote</span><span class="index_{{obj.position}}">
-                                {{obj.position.short}}
-                            </span>
-                        </span>
-                    </span>
-                    {% if obj.candidate == "NOTA" %}
-                        <span class="py-6">
-                            <span><img
-                                class="rounded-sm mt-3"
-                                
-                                src="{% static 'Nota.jpeg' %}" style="aspect-ratio: 2/2;" />
-                            </span>
-                        </span>
-                        <p class="ml-0 mt-3 text-center text-lg font-bold text-gray-800">NOTA</p>
-                    {% else %}
-                        <span class="py-6">
-                            <span><img
-                                class="rounded-sm mt-3"
-                                
-                                src="/{{ media_url }}{{ obj.candidate.image }}"
-                                data-src="/{{ media_url }}{{ obj.candidate.image }}" style="aspect-ratio: 2/2;" />
-                            </span>
-                        </span>
-                        <p class="ml-0 mt-3 text-center text-lg font-bold text-gray-800">{{obj.candidate.name}}</p>
-                    {% endif %}
-            </div>
-        </button>
- 
-
-            {% endfor %}
-        </div>
-    {% endfor %}
-
-    <div class=" mx-5 sm:ml-10 mb-10 mt-10">
-        <input id="submit_pucca" type="submit" class="hidden" name="choice" value="done" >
-        <button id="submit_final" type="button" class="bg-black text-white hover:bg-blue-600 h-14 w-48 text-lg text-center font-bold rounded-sm next-btn" onclick="">Submit</button>
-    </div>
-</form>
-<div class="p-3 footer bg-custom w-full" style="justify-content: center;align-items: center;display: flex; ">
-    <svg viewBox="0 0 130 93" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M26.6038 0L59.0798 0L32.6741 45.2587L40.3452 59.8646L75.5318 0L103.354 0L130 45.8674L103.048 92.4742H70.5199L97.4219 46.3235L89.2897 32.7323L53.9998 92.4742H26.6378L0 45.2547L26.6038 0Z" fill="white"/>
-    </svg>
-    <div class=" text-sm sm:text-base footer_font" style="color: white;font-size: 2.4vh; align-items: center;line-height: 3.5vh;">Built with ❤ by  
-        <span class="font-medium">
-            
-            Students' Web Committee, IITG
-       
-    </span>
-    </div>
-  </div>
-<script>
-    $(document).ready(function () {
-      $("#warning-btn").click(function(){
-        // $("#warning-msg").css("opacity", "0");
-        $("#warning-msg").fadeOut(1000);
-        $("#warning-msg").css("display", "none");
-      });
-      $("#submit_final").click(function () {
-          if (window.confirm("Are you sure? You won't be able to go back."))
-            {
-                $("#submit_pucca").trigger("click");
-            }
-            else
-            {
-                // console.log("Mana kar diya!");
-            }
-      });
-    });
-    function changeHREF(val){
-        if(window.location.pathname == '/vote'){
-        window.location.href = 'vote/' + val;
-      }else{
-        window.location.href = val;
-      }
-    }
-  </script>
-{% endblock %}
-<!-- candidate.0 is the post and candidate.1 is the candidate object or NOTA can access any of the properties -->
+   
+         
+    
+        
