@@ -23,7 +23,14 @@
          margin-left: 3%;
       }
       
+      .header{
+        display: flex;
+        justify-content: space-between;
+        padding:20px;
+        align-items: flex-end;
+      }
       
+
       .footer {
           background-color: #D8E9E8;
           color: rgb(0, 0, 0);
@@ -83,6 +90,14 @@
           margin-right: 16px;
           
       }
+      .Logout{
+        border-radius: 10px;
+        border: 2px solid black;
+        font-size: 25px;
+        width:203px;
+        height:50px;
+        font-family: 'Nunito';
+      }
       /* Media query for smaller screens */
       @media (max-width: 600px) {
           .footer-swclogo,
@@ -110,6 +125,14 @@
              padding-right: 8%;
               flex-direction: row;
           }
+          .Logout{
+       
+        
+        font-size: 20px;
+        width:153px;
+        height:40px;
+        
+      }
           
       }
       
@@ -121,7 +144,16 @@
 }
 .footer-swclogo{
     padding-left: 4%;
+
 }
+.Logout{
+       
+        
+       font-size: 20px;
+       width:133px;
+       height:30px;
+       
+     }
 }
   
       
@@ -133,6 +165,7 @@
       <body>
           <div class="header">
               <img src="{% static 'images/logo.svg' %}">
+              <button class="Logout"><a href="#" style="text-decoration: none;color:black;">Log Out</a></button>
           </div>
           {% block content %}
           {% endblock content %}
