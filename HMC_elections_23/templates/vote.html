@@ -1,15 +1,54 @@
-{% extends "base.html" %}
+{% extends "vote_base.html" %}
 {% load static %}
 {% load tags %}
-{% block designation %}
-    {{selected}}
-{% endblock designation %}
+{% block style %}
+<style>
+  .CandidateTopSection{
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+ 
+}
+
+.CandidateTop-left{
+    color: black; 
+    font-size: 2rem; 
+    font-family: Nunito; 
+    font-weight: 600; 
+}
+
+.CandidateTop-right{
+    color: #282828; 
+    font-size: 1.5rem; 
+    font-family: Nunito; 
+    font-weight: 400; 
+    word-wrap: break-word;
+}
+
+.logout{
+text-decoration: none;
+  color: black;
+    font-size: 1.2rem;
+    font-family: Nunito;
+    font-weight: 400;
+    word-wrap: break-word;
+    cursor: pointer;
+    border: 2px black solid;
+    padding: 10px 10px;
+    border-radius: 10px;
+}
+</style>
+  {% endblock style %}
+
 
 {% block designation_info %}
     
 {% endblock designation_info %}
 
 {% block save_and_next %}
+
 <div class="sm:flex sm:flex-wrap w-full">
       <div class=" w-full sm:w-7/12 md:w-5/12">
         <div class="flex bg-gray-100 w-full rounded-lg p-5 h-full items-center">
@@ -45,11 +84,8 @@
 {% endblock save_and_next %} 
 
 {% block content %}
-{{ pks|json_script:"pks-data" }}
-<script>
-  const observer = lozad(); // lazy loads elements with default selector as '.lozad'
-  observer.observe();
-</script>
+
+
 <style>
   .lds-dual-ring {
   display: inline-block;
@@ -74,6 +110,14 @@
   }
   }
 </style>
+<div class="CandidateTopSection">
+  <div><div class="CandidateTop-left">Candidates </div><div class="CandidateTop-right">{% block designation %}
+    {{selected}}
+{% endblock designation %}</div></div>
+ <div>
+  <a href="{% url 'django_auth_adfs:logout' %}" class="logout">Logout</a>
+ </div> 
+</div>
   <ul class="nota-effect space-y-4 sm:space-y-0 sm:flex sm:space-x-4">
       {% for i in contestantList %}
       
@@ -147,18 +191,15 @@
 {% block vote_js %}  
 <script>
   $(document).ready(function () {
-    setProgress('{{post}}', {{request.session.total_no}});
     
-    // console.log("reset");
-    // $("#next-btn").html = "Save";
     $("#next-btn").click(async function (e) {
-      // console.log("set");
+    
       document.getElementById('next-btn').innerHTML = '<div class="mt-1 lds-dual-ring"></div>';
     });
   });
 </script>
 
   
-  <script src="{% static 'js/vote.js' %}"></script>
+
 {% endblock vote_js %}
 

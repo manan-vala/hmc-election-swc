@@ -40,17 +40,18 @@
         }
 
         .candidate-container {
-            width: 40%;
+          flex: 0 0 40%;
             max-width: 300px;
             display: flex;
             flex-direction: column;
             box-sizing: border-box;
             background-color: #D8E9E8;
-            padding: 25px 0px;
+            padding: 25px 15px;
             overflow-y: hidden;
             position: sticky;
     top: 0;
     left: 0;
+   align-items: center;
             height: 100vh;
             overflow: auto;
             z-index: 66;
@@ -82,14 +83,17 @@
             text-align: left;
           display: flex;
           flex-direction: column;
+        align-items: center;
+        width: 100%;
         }
 
         .candidate-domains div {
-            padding: 0px 30px;
+            width: 100%;
             color: rgb(50, 48, 48);
             text-decoration: none;
          padding-bottom: 5%;
             font-size: 2rem;
+           
         }
 
         .candidate-domain-name  {
@@ -100,21 +104,22 @@
             margin-bottom: 10px;
             font-weight: 500;
             font-size: 1.5rem;
+            width: 100%; 
             color: black;
-    
-        padding: 10px 30px 5px 30px;
-
+    background-color: #62E5B7;
+        padding: 10px 30px 10px 30px;
+border-radius: 10px;
             text-decoration: none;
            
         }
 
         .candidates-icons {
             text-align: center;
-           
-           
+           box-sizing: border-box;
+           width: 100%;
             background-color: #F0FFFA;
             border-radius: 7px;
-            padding: 0px 30px;
+          
           
         }
 
@@ -133,14 +138,17 @@
     
  
         .candidate-follow {
-            padding: 0px 30px;
-            margin-top: 15px;
+            display: flex;
+            width: 100%;
+            margin: 15px 0px;
             font-size: 1.8rem;
         }
 
         .candidate-details-container{
         height: 200vh;
-            padding: 0% 30px ;
+        flex: 1;
+
+            padding: 30px 30px ;
         }
         @media (max-width: 900px) {
             body{
@@ -168,7 +176,7 @@
            
             .candidate-details-container{
         width: 100vw;
-        margin-top: 70px;
+        margin-top: 30px;
         
     }
         .candidate-vote{
@@ -213,58 +221,18 @@
 
 .active{
 
-border-left: 5px solid white;
-border-radius:10px 0px 0px 10px;
-    
+border-left: 5px solid #004E4F;
   }
 
   .voted{
-border-left: 5px solid green;
-border-radius:10px 0px 0px 10px;
+
+border-radius:10px 10px 10px 10px;
+background-color: #00A97E;
   }
 
-  
-  .nota{
-border-left: 5px solid orange;
-border-radius:10px 0px 0px 10px;
-  
-  }
-  .null{
-   
-border-left: 5px solid white ;
-border-radius:10px 0px 0px 10px;   
+ 
 
-  }
-  .line{
-  
-    border-left: 5px solid #6FA4F3 ;
-    border-radius:10px 0px 0px 10px; 
 
-   
-  }
-  .candidate-domains ul li{
-    align-items: center;
-  }
-.candidate-domains ul{
-margin: 4% 0%;
-    list-style-type: disc;
-    font-family: 'Nunito', sans-serif;
-
-    font-size: 1.5rem;
-}
-.candidate-domains ul li::marker{
-    font-size: 2rem;
-
-}
-.selected-marker::marker{
-    color: #6FA4F3;
-}
-.voted-marker::marker{
-    color: green;
-}
-.nota-marker::marker{
-    color: orange;
-}
 @media (max-width: 500px) {
             .candidate-domain-name  {
                 font-size: 1rem;
@@ -290,6 +258,9 @@ margin: 2% 0%;
 }
         }
     </style>
+  {% block style %}
+  {% endblock style %}
+
 </head>
 <body>
 <div class="candidate-container expanded">
@@ -303,28 +274,24 @@ margin: 2% 0%;
             {% for position in positions %}
             {% if position.name == selected %}
             <!-- Selected -->
-            <button onclick="hamClick('{{position.slug}}')" id= "ham-{{forloop.counter}}" class="candidate-domain-name line">{{position.short}}</button>
+            <button onclick="hamClick('{{position.slug}}')" id= "ham-{{forloop.counter}}" class="candidate-domain-name active">{{position.short}}</button>
             {% elif data|get_item:position.slug == "inactive" %}
              <!-- Inactive -->
               <button onclick="hamClick('{{position.slug}}')" id= "ham-{{forloop.counter}}" class="candidate-domain-name   null ">{{position.short}}</button>
             {% elif data|get_item:position.slug == "nota" %}
              <!-- NOTA -->
-              <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}" class="candidate-domain-name  nota">{{position.short}}</button>
+              <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}" class="candidate-domain-name  voted">{{position.short}}</button>
             {% elif data|get_item:position.slug == "voted" %}
              <!-- Voted --> 
               <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}" class="candidate-domain-name   voted">{{position.short}}</button>
             {% endif %}
             {% endfor %}
-            
-         
-            
-           <ul>
-            <li class="selected-marker">Selected</li>
-            <li class="voted-marker">Voted</li>
-            <li class="nota-marker" >NOTA</li>
-           </ul>
-            <p class="candidate-follow">Follow us</p>
+          
+        
+
+           
         </div>
+        <div class="candidate-follow">Follow us</div>
         <div class="candidates-icons">
             <a href="https://swc.iitg.ac.in/swc"><img  src="{% static 'images/swc.png' %}"></a>
             <div class="candidate-icons-social">
@@ -342,13 +309,8 @@ margin: 2% 0%;
     </div>
    
     <div class="candidate-details-container">
-        <div>
-            candidate postion
-        </div>
-        {% block designation %} 
-        <!-- postion -->
-       {% endblock designation %}
         {% block content %}
+        
         {% endblock content %}
 
         
