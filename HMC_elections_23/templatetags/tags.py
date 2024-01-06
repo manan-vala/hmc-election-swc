@@ -8,10 +8,6 @@ register = template.Library()
 def to_char(value):
     return chr(value+64)
 
-@register.filter('startswith')
-def startswith(text):
-    return text.startswith("Current")
-
 @register.filter
 def get_item(dictionary, key):
     return dictionary.get(key)
