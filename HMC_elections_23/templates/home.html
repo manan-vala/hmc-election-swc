@@ -34,9 +34,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: fixed;
-    bottom: 0;
+ 
     width: 100%;
+    align-self: flex-end;
 }
 
 /* Styles for the SWC logo section */
@@ -326,7 +326,7 @@ body {
     height: 18%;
     display: flex;
     flex-wrap: wrap;
-margin-bottom: 15vh;
+margin-bottom: 5vh;
 
 }
 .landingPage-process{
@@ -441,93 +441,102 @@ margin-bottom: 15vh;
     }
   
 } 
+body{
+    margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 
+}
 
 
 </style>
 <body>
-    <div class="header">
-        <img src="{% static 'images/logo.svg' %}">
-    </div>
-    <div class="landingPage">
-        <div class="landingPage-topSection" >
-            <div class="landingPage-topLeftImg">
-                <img src="{% static 'images/landingImg.svg' %}" alt="landingImg">
-            </div>
-            <div class="landingPage-topRightSection">
-                <div class="landingPage-topText1">Enhance Your Safety Vote for <span style="color: #448E78;">Hostel</span> Excellence Today!</div>
-                <div class="landingPage-topText2">Empowring HMC Elections 2024 IIT Guwahati</div>
-                
-                    <div class="landingPage-select-menu">
-                        <fieldset class="landingPage-dropdownCover">
-                            <legend class="landingPage-dropdownLegend">choose your hostel</legend>
-                            <div class="landingPage-select-btn">
-                                <span class="landingPage-sBtn-text">Hostel</span>
-                                <img src="{% static 'images/dropdownArrow.svg' %}" alt="dropdownArrow"></img>
-                            </div>
-                        </fieldset>
-                        <p class="landingPage-alertMsg">choose your hostel first</p>
-                            <ul class="landingPage-options">
-                                {% for hostel in hostels %}
-                                <li class="landingPage-option">
-                                    <span class="landingPage-option-text" value="{{ hostel }}">{{ hostel }}</span>
-                                </li>
-                              
-                            {% endfor %}
-                              
-                            </ul>
-                    </div>
-                
+    <div class="flex: 1;">
+        <div class="header">
+            <img src="{% static 'images/logo.svg' %}">
+        </div>
+        <div class="landingPage">
+            <div class="landingPage-topSection" >
+                <div class="landingPage-topLeftImg">
+                    <img src="{% static 'images/landingImg.svg' %}" alt="landingImg">
+                </div>
+                <div class="landingPage-topRightSection">
+                    <div class="landingPage-topText1">Enhance Your Safety Vote for <span style="color: #448E78;">Hostel</span> Excellence Today!</div>
+                    <div class="landingPage-topText2">Empowring HMC Elections 2024 IIT Guwahati</div>
                     
-                <div class="loginButtonDiv">
-                    <button class="landingPage-loginButton">Login</button>
-                </div>
-                
-            </div>
-        </div>
-    
-        <div class="centerText">Cast your vote in three simple steps</div>
-    
-    
-    
-        <div class="landingPage-allProcess">
-            <div class="landingPage-process">
-                <div class="landingPage-processInside">
-                    <div class="landingPage-stepImage">
-                        <img src="{% static 'images/vector1.svg' %}" alt="vectors"></img>
+                        <div class="landingPage-select-menu">
+                            <fieldset class="landingPage-dropdownCover">
+                                <legend class="landingPage-dropdownLegend">choose your hostel</legend>
+                                <div class="landingPage-select-btn">
+                                    <span class="landingPage-sBtn-text">Hostel</span>
+                                    <img src="{% static 'images/dropdownArrow.svg' %}" alt="dropdownArrow"></img>
+                                </div>
+                            </fieldset>
+                            <p class="landingPage-alertMsg">choose your hostel first</p>
+                                <ul class="landingPage-options">
+                                    {% for hostel in hostels %}
+                                    <li class="landingPage-option">
+                                        <span class="landingPage-option-text" value="{{ hostel }}">{{ hostel }}</span>
+                                    </li>
+                                  
+                                {% endfor %}
+                                  
+                                </ul>
+                        </div>
+                    
+                        
+                    <div class="loginButtonDiv">
+                        <button class="landingPage-loginButton">Login</button>
                     </div>
-                    <div class="landingPage-processText">
-                        <div class="landingPage-processTextTop">LOGIN</div>
-                        <div class="landingPage-processTextBottom">Choose your hostel and login with your credentials.</div>
-                    </div>
-                </div>
-            </div>
-        
-            <div class="landingPage-process">
-                <div class="landingPage-processInside">
-                    <div class="landingPage-stepImage">
-                        <img src="{% static 'images/vector2.svg' %}" alt="vectors"></img>
-                    </div>
-                    <div class="landingPage-processText">
-                        <div class="landingPage-processTextTop">VOTE</div>
-                        <div class="landingPage-processTextBottom">Vote your preferred candidate or NOTA</div>
-                    </div>
+                    
                 </div>
             </div>
         
-            <div class="landingPage-process">
-                <div class="landingPage-processInside">
-                    <div class="landingPage-stepImage">
-                        <img src="{% static 'images/vector3.svg' %}" alt="vectors"></img>
+            <div class="centerText">Cast your vote in three simple steps</div>
+        
+        
+        
+            <div class="landingPage-allProcess">
+                <div class="landingPage-process">
+                    <div class="landingPage-processInside">
+                        <div class="landingPage-stepImage">
+                            <img src="{% static 'images/vector1.svg' %}" alt="vectors"></img>
+                        </div>
+                        <div class="landingPage-processText">
+                            <div class="landingPage-processTextTop">LOGIN</div>
+                            <div class="landingPage-processTextBottom">Choose your hostel and login with your credentials.</div>
+                        </div>
                     </div>
-                    <div class="landingPage-processText">
-                        <div class="landingPage-processTextTop">SUBMIT</div>
-                        <div class="landingPage-processTextBottom">Confirm and submit your valuable votes</div>
+                </div>
+            
+                <div class="landingPage-process">
+                    <div class="landingPage-processInside">
+                        <div class="landingPage-stepImage">
+                            <img src="{% static 'images/vector2.svg' %}" alt="vectors"></img>
+                        </div>
+                        <div class="landingPage-processText">
+                            <div class="landingPage-processTextTop">VOTE</div>
+                            <div class="landingPage-processTextBottom">Vote your preferred candidate or NOTA</div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="landingPage-process">
+                    <div class="landingPage-processInside">
+                        <div class="landingPage-stepImage">
+                            <img src="{% static 'images/vector3.svg' %}" alt="vectors"></img>
+                        </div>
+                        <div class="landingPage-processText">
+                            <div class="landingPage-processTextTop">SUBMIT</div>
+                            <div class="landingPage-processTextBottom">Confirm and submit your valuable votes</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+  
 
     <div class="footer">
         

@@ -38,8 +38,7 @@
           display: flex;
           justify-content: space-between;
           align-items: center;
-          position: fixed;
-          bottom: 0;
+         align-self: flex-end;
           width: 100%;
       }
       
@@ -157,18 +156,27 @@
 }
   
       
-      
+body{
+    margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+}
+     
       
       </style>
        {% block style %}
        {% endblock style %}
       <body>
+        <div style="flex: 1;">
           <div class="header">
               <img src="{% static 'images/logo.svg' %}">
               <button class="Logout"><a href="#" style="text-decoration: none;color:black;">Log Out</a></button>
           </div>
           {% block content %}
           {% endblock content %}
+        </div>
           <div class="footer">
               
               <div class="footer-swclogo">
