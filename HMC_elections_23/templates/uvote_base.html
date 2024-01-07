@@ -19,15 +19,15 @@
       }
       .header img{
           height:4vh;
-         margin-top: 20px;
+       
          margin-left: 3%;
       }
       
       .header{
         display: flex;
         justify-content: space-between;
-        padding:20px;
-        align-items: flex-end;
+        padding:35px 20px 20px 20px;
+        
       }
       
 
@@ -172,7 +172,7 @@ body{
         <div style="flex: 1;">
           <div class="header">
               <img src="{% static 'images/logo.svg' %}">
-              <button class="Logout"><a href="#" style="text-decoration: none;color:black;">Log Out</a></button>
+              <button class="Logout"><a href="{% url 'django_auth_adfs:logout' %}" style="text-decoration: none;color:black;">Log Out</a></button>
           </div>
           {% block content %}
           {% endblock content %}

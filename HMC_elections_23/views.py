@@ -238,6 +238,7 @@ def vote(request, post="default"):
                         return redirect('vote')
                     lis.append({'position': position, 'candidate': cand})
             pos.append(lis)
+        
         return render(request, 'review.html', {'categories': cats, 'candidates': pos, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
     # Get all contestants
@@ -309,7 +310,7 @@ def vote_final(request):
             ciphertext = RSA.encrypt(
                 public_key, json.dumps(final_vote).encode())
             encrypted_vote = ciphertext
-            print(voter.hostel)
+            
             Vote.objects.create(vote=encrypted_vote, hostel=voter.hostel)
             voter.is_voted = True
             voter.save()
