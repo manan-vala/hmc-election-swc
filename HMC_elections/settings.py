@@ -49,9 +49,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'HMC_elections_23',
-    'captcha',
+   
     'django_auth_adfs',
+    'HMC_elections_23',
 ]
 
 MIDDLEWARE = [
@@ -147,7 +147,8 @@ AUTH_ADFS = {
 
 # Configure django to redirect users to the right URL for login
 LOGIN_URL = "django_auth_adfs:login"
-LOGIN_REDIRECT_URL = "verification" 
+LOGIN_REDIRECT_URL = "vote" 
+LOGOUT_REDIRECT_URL = "index" 
 
 #recaptcha secrets
 RECAPTCHA_PUBLIC_KEY = os.environ.get('RECAPTCHA_PUBLIC_KEY','')
