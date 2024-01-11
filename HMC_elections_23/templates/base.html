@@ -1,276 +1,205 @@
+{% extends "vote_base.html" %}
 {% load static %}
 {% load tags %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block style %}
+<style>
+  .CandidateTopSection{
+    width: 100%;
 
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
-
-
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.0.2/tailwind.min.css" rel="stylesheet">
-
-        <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
-        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
-
-        <link rel="stylesheet" href="{% static 'css/base_copy.css' %}">
-        <link rel="stylesheet" href="{% static 'css/nav.css' %}">
-
-        {% block vote_js %} {% endblock vote_js %}
-
-        {% block svote_head %} {% endblock svote_head %}
-        <title>HMC Elections 2023</title>
-</head>
-<body>
-  <style>
-    .active::after{
-    content : "";
-    display: inline-block;
-    height: 18px;
-    width:18px;
-    background: white;
-    position: absolute;
-    top: 50%;
-    justify-self: center;
-    left: 0%;
-    border-radius: 100%;
-    transform: translate(-50%,-50%);
-  }
-  .line::before{
-    content : "";
-    display: inline-block;
-    width:5px;
-    bottom:0;
-    background:#585959;
-    position: absolute;
-    top: 0;
-    justify-self: center;
-    left: 0%;
-    transform: translate(-50%,0);
-  }
-  .voted::after{
-    content : "";
-    display: inline-block;
-    height: 15px;
-    width:15px;
-    background: #6FA4F3;
-    position: absolute;
-    top: 50%;
-    justify-self: center;
-    left: 0%;
-    border-radius: 100%;
-    transform: translate(-50%,-50%);
-  }
-  .nota::after{
-    content : "";
-    display: inline-block;
-    height: 15px;
-    width:15px;
-    background: #F3AC81;
-    position: absolute;
-    top: 50%;
-    justify-self: center;
-    left: 0%;
-    border-radius: 100%;
-    transform: translate(-50%,-50%);
-  }
-  .null::after{
-    content : "";
-    display: inline-block;
-    height: 15px;
-    width:15px;
-    background: #585959;
-    position: absolute;
-    top: 50%;
-    justify-self: center;
-    left: 0%;
-    border-radius: 100%;
-    transform: translate(-50%,-50%);
-  }
-  .legend-active::after{
-    content : "";
-    display: inline-block;
-    height: 10px;
-    width:10px;
-    background: white;
-    position: absolute;
-    top: 50%;
-    justify-self: center;
-    left: 0%;
-    border-radius: 100%;
-    transform: translate(-50%,-50%);
-  }
-  .legend-nota::after{
-    content : "";
-    display: inline-block;
-    height: 10px;
-    width:10px;
-    background: #F3AC81;
-    position: absolute;
-    top: 50%;
-    justify-self: center;
-    left: 0%;
-    border-radius: 100%;
-    transform: translate(-50%,-50%);
-  }
-  .legend-voted::after{
-    content : "";
-    display: inline-block;
-    height: 10px;
-    width:10px;
-    background: #6FA4F3;
-    position: absolute;
-    top: 50%;
-    justify-self: center;
-    left: 0%;
-    border-radius: 100%;
-    transform: translate(-50%,-50%);
-  }
-
-
-  .green_ki_ma_ki_black:focus{
-  background-color: #2E2F2F !important;
-}
-.green_ki_ma_ki_blue:focus{
-  background-color: #2E2F2F !important;
-}
-.green_ki_ma_ki_orange:focus{
-  background-color: #2E2F2F !important;
-}
-  
-  
-  </style>
-  
-  <img class = "fixed right-0 top-0 sm:h-32 h-16 z-50 hidden sm:block mr-6" src = "{% static '../static/icons/iitg.png' %}"></img>
-  <div id="primary_nav" class="fixed  block w-36 left-0 h-full z-10 bg-black">
-      <ul class="block mt-8 list-none text-left transition no-underline text-white font-bold text-xl ml-4">
-    {% for position in positions %}
-        {% if position.name == selected %}
-        <!-- Selected -->
-          <li><button onclick="hamClick('{{position.slug}}')" id= "ham-{{forloop.counter}}" Class="relative line active h-12 w-full pl-7 text-left  green_ki_ma_ki_black  waves-effect waves-light cursor-pointer bg-white bg-opacity-20">{{position.short}}</button></li>
-        {% elif data|get_item:position.slug == "inactive" %}
-         <!-- Inactive -->
-          <li><button onclick="hamClick('{{position.slug}}')" id= "ham-{{forloop.counter}}" Class="relative line null opacity-50 pl-7 text-left h-12 w-full  green_ki_ma_ki_black waves-effect waves-light cursor-pointer hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
-        {% elif data|get_item:position.slug == "nota" %}
-         <!-- NOTA -->
-          <li><button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}" Class="relative line nota pl-7 text-left h-12 w-full  green_ki_ma_ki_orange cursor-pointer waves-effect waves-light hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
-        {% elif data|get_item:position.slug == "voted" %}
-         <!-- Voted --> 
-          <li><button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}" Class="relative line voted waves-effect waves-light pl-7 text-left h-12 w-full  green_ki_ma_ki_blue cursor-pointer hover:bg-white hover:bg-opacity-20">{{position.short}}</button></li>
-        {% endif %}
-        {% endfor %}
-        <br>
-      <li class="relative legend-active h-10 w-full pl-7 text-left cursor-default py-2.5 text-align-center text-base">Selected</li>
-      <li class="relative legend-voted h-10 w-full pl-7 text-left cursor-default py-2.5 text-align-center text-base">Voted</li>
-      <li class="relative legend-nota h-10  w-full pl-7 text-left cursor-default py-2.5 text-align-center text-base">NOTA</li>
-    </ul>
-  </div>
-
-  <!-- {{ham}}
-  .0 -> post-name
-  .1 -> Current => current location
-  .1 -> -1 => upcomming
-  .1 -> NOTA => nota
-  .1 -> -2 => don't display
-  .1 -> other number => pk -->
-
-  <div class="fixed top-0 z-30 flex flex-row w-full h-32 bg-black  pl-6 items-center">
-    <a href="#" id="mobile_nav" class="relative z-50 no-underline pr-6 sm:pr-16 pb-1"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 6.1875C2.25 5.73995 2.42779 5.31072 2.74426 4.99426C3.06072 4.67779 3.48995 4.5 3.9375 4.5H32.0625C32.2841 4.5 32.5035 4.54365 32.7083 4.62845C32.913 4.71326 33.099 4.83756 33.2557 4.99426C33.4124 5.15096 33.5367 5.33698 33.6215 5.54172C33.7064 5.74646 33.75 5.96589 33.75 6.1875C33.75 6.40911 33.7064 6.62854 33.6215 6.83328C33.5367 7.03802 33.4124 7.22404 33.2557 7.38074C33.099 7.53744 32.913 7.66174 32.7083 7.74655C32.5035 7.83135 32.2841 7.875 32.0625 7.875H3.9375C3.48995 7.875 3.06072 7.69721 2.74426 7.38074C2.42779 7.06428 2.25 6.63505 2.25 6.1875V6.1875ZM2.25 17.4375C2.25 16.9899 2.42779 16.5607 2.74426 16.2443C3.06072 15.9278 3.48995 15.75 3.9375 15.75H32.0625C32.5101 15.75 32.9393 15.9278 33.2557 16.2443C33.5722 16.5607 33.75 16.9899 33.75 17.4375C33.75 17.8851 33.5722 18.3143 33.2557 18.6307C32.9393 18.9472 32.5101 19.125 32.0625 19.125H3.9375C3.48995 19.125 3.06072 18.9472 2.74426 18.6307C2.42779 18.3143 2.25 17.8851 2.25 17.4375V17.4375ZM3.9375 27C3.48995 27 3.06072 27.1778 2.74426 27.4943C2.42779 27.8107 2.25 28.2399 2.25 28.6875C2.25 29.1351 2.42779 29.5643 2.74426 29.8807C3.06072 30.1972 3.48995 30.375 3.9375 30.375H32.0625C32.5101 30.375 32.9393 30.1972 33.2557 29.8807C33.5722 29.5643 33.75 29.1351 33.75 28.6875C33.75 28.2399 33.5722 27.8107 33.2557 27.4943C32.9393 27.1778 32.5101 27 32.0625 27H3.9375Z" fill="white"/>
-    </svg>
-    </a>
-    <p class="text-white z-40 text-3xl md:text-4xl" style="font-family: Atkinson Hyperlegible Bold" id="title">{% block designation %} {% endblock designation %}</p>
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
  
-</div>
+}
 
-  
-  <div class="container lg:pl-40 xl:pl-18 mt-32 pt-8 mb-20 pr-7 2xl:pr-80 sm:pr-auto pl-7 sm:pl-7 space-y-4">
-    {% block content %}
-    {% endblock content %}
+.CandidateTop-left{
+    color: black; 
+    font-size: 2rem; 
+    font-family: Nunito; 
+    font-weight: 600; 
+}
+
+.CandidateTop-right{
+    color: #282828; 
+    font-size: 1.5rem; 
+    font-family: Nunito; 
+    font-weight: 400; 
+    word-wrap: break-word;
+}
+
+.logout{
+text-decoration: none;
+  color: black;
+    font-size: 1.2rem;
+    font-family: Nunito;
+    font-weight: 400;
+    word-wrap: break-word;
+    cursor: pointer;
+    border: 2px black solid;
+    padding: 10px 10px;
+    border-radius: 10px;
+}
+</style>
+  {% endblock style %}
+
+
+{% block designation_info %}
     
-    {% block save_and_next %}
-    {% endblock save_and_next %}
+{% endblock designation_info %}
+
+{% block save_and_next %}
+
+<div class="sm:flex sm:flex-wrap w-full">
+      <div class=" w-full sm:w-7/12 md:w-5/12">
+        <div class="flex bg-gray-100 w-full rounded-lg p-5 h-full items-center">
+          <svg width="24" height="24" class = "w-6 h-6 flex-shrink-0 mr-4 =" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M13.317 0.588662C12.9169 0.356596 12.4625 0.234375 12 0.234375C11.5375 0.234375 11.0831 0.356596 10.683 0.588662L2.808 5.15616C2.41013 5.38693 2.07987 5.71818 1.85031 6.11675C1.62075 6.51532 1.49995 6.96721 1.5 7.42716V16.5742C1.5 17.5102 1.998 18.3742 2.808 18.8452L10.683 23.4127C11.0831 23.6447 11.5375 23.7669 12 23.7669C12.4625 23.7669 12.9169 23.6447 13.317 23.4127L21.192 18.8452C22.002 18.3757 22.5 17.5102 22.5 16.5742V7.42716C22.5 6.49116 22.002 5.62716 21.192 5.15616L13.317 0.588662ZM11.8125 2.53566C11.8695 2.50275 11.9342 2.48542 12 2.48542C12.0658 2.48542 12.1305 2.50275 12.1875 2.53566L19.1325 6.56316L12 10.7002L4.8675 6.56316L11.8125 2.53566ZM3.75 8.51616V16.5742C3.75 16.7092 3.8205 16.8307 3.9375 16.8982L10.875 20.9227V12.6487L3.75 8.51616ZM13.125 20.9227L20.0625 16.8982C20.1194 16.8653 20.1667 16.8181 20.1996 16.7612C20.2325 16.7044 20.2499 16.6399 20.25 16.5742V8.51616L13.125 12.6487V20.9227Z" fill="#2B00FF"/>
+            </svg>
+          <span>
+            <span class="font-ah  text-base">
+              <span class="opted-for font-bold text-gray-800 ">
+              Select the candidiate you want to vote for.
+            </span>
+            <br>
+            <span class = " opacity-80">Tip: You can also use Keyboard Keys respective to the candidiate to Vote.</span>
+          </span>
+          </span>
+        </div>
+      </div>
+      <div class="sm:float-right h-full w-full sm:w-5/12 md:w-7/12 py-2">
+        <form method="post" class= "space-y-5 sm:space-x-5"><!-- onsubmit="call_post_req()" -->
+          {% csrf_token %}
+            
+            <button id="next-btn" type="submit" class="opacity-10 cursor-not-allowed sm:mr-auto float-right bg-black waves-effect waves-light text-white h-16 sm:h-14 w-full sm:w-48 text-xl sm:text-lg text-center font-bold rounded-sm next-btn px-5 green_ki_ma_ki_black" disabled>Save</button>
+            <button id="nota" type="button" onclick="voteClick('{{contestantList.0.post}}')" class="float-right waves-effect waves-light  bg-custom text-custom h-16 sm:h-14 w-full sm:w-48 text-xl sm:text-lg text-center font-bold rounded-sm next-btn px-5">NOTA</button>
+          
+          <input type="hidden" name="choice" id="res">
+        </form>
+      </div> 
+  </div>
+  <div class="w-full h-32 block sm:hidden">
+
   </div>
 
-  <style>
-     .bg-footer{
-      background-color: #2e2f2f;
-      border: none;
-    }
-    .bg-footer:hover{
-      background-color: #2e2f2f;
-      cursor: default;
-    }
-    .footer div{
-      font-size: 75%;
-      align-items: center;
-    }
-    .footer_font{
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
-    }
-    .font-medium {
-                font-weight: 500;
-            }
-    .footer svg{
-                padding-right: 1em;
-                height: 2rem;
-            }
-    </style>
-    
-        
-    <div class="p-3 footer bg-footer sm:absolute " style="justify-content: center;align-items: center;display: flex; bottom: 0;width: 100vw;position: absolute;">
-      <svg viewBox="0 0 130 93" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M26.6038 0L59.0798 0L32.6741 45.2587L40.3452 59.8646L75.5318 0L103.354 0L130 45.8674L103.048 92.4742H70.5199L97.4219 46.3235L89.2897 32.7323L53.9998 92.4742H26.6378L0 45.2547L26.6038 0Z" fill="white"/>
-      </svg>
-      <div class=" text-sm sm:text-base footer_font" style="color: white;font-size: 2.4vh;line-height: 3.5vh; align-items: center;">Built with ❤ by  
-        <span class="font-medium">
-                
-          Students' Web Committee, IITG
-     
-  </span>
-      </div>
-    </div>
+{% endblock save_and_next %} 
+
+{% block content %}
+
+
+<style>
+  .lds-dual-ring {
+  display: inline-block;
+  }
+  .lds-dual-ring:after {
+  content: " ";
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 5px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  border-color: #fff transparent  #fff transparent;
+  animation: lds-dual-ring 1.2s linear infinite;
+  }
+  @keyframes lds-dual-ring {
+  0% {
+      transform: rotate(0deg);
+  }
+  100% {
+      transform: rotate(360deg);
+  }
+  }
+</style>
+<div class="CandidateTopSection">
+  <div><div class="CandidateTop-left">Candidates </div><div class="CandidateTop-right">{% block designation %}
+    {{selected}}
+{% endblock designation %}</div></div>
+ <div>
+  <a href="{% url 'django_auth_adfs:logout' %}" class="logout">Logout</a>
+ </div> 
+</div>
+  <ul class="nota-effect space-y-4 sm:space-y-0 sm:flex sm:space-x-4">
+      {% for i in contestantList %}
+      
+        <li id="{{i.roll_no}}"
+          class="custom-li hover:shadow transition-colors duration-300 ease-in-out bg-gray-50 border-2 border-black pl-4 rounded-md flex items-center space-x-4 h-100 candidate"
+        >
+          <span  class="py-4 flex flex-wrap content-center ">
+            <span id = "action_box_container_{{i.roll_no}}"
+              class=" transition-opacity duration-500 ease-in-out absolute border border-black rounded-md bg-gray-100 text-base font-bold px-4 py-2 ">
+              <span id="text_{{i.roll_no}}"   class="hidden
+              "  >Vote for </span><span id="index_{{i.roll_no}}">{{forloop.counter|to_char}}
+              </span>
+            </span>
+          </span>
+          <div class="flex flex-col md:flex-row items-center">
+            <span class="py-6">
+              <span><img
+                  class="rounded-sm lozad"
+                  width="130"
+                  src="/{{ media_url }}{{ i.image }}"
+                  data-src="/{{ media_url }}{{ i.image }}" style="aspect-ratio: 2/2;"/>
+              </span>
+            </span>
+      
+          <span class="py-6 px-28">
+            <p class="text-xl name_{{i.roll_no}} font-bold text-gray-800">{{i.name}}</p>
+            <!-- <ul
+              class="font-medium max-w-md space-y-1 text-1xl pt-2 text-gray-600 pr-2"
+            >
+              <li>1. {{i.agenda1}} </li>
+              <li>2. {{i.agenda2}} </li>
+              <li>3. {{i.agenda3}} </li>
+              <li>4. {{i.agenda4}} </li>
+            </ul> -->
+            <div class="mt-4">      
+              <a
+                class="agenda__link text-indigo-500 inline-flex items-center md:mb-2 lg:mb-0" href="/{{ media_url }}{{ i.agenda_pdf }}"
+                >View Agenda
+                <svg
+                  class="w-4 h-4 ml-2"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+              
+            </div>
+          </span>
+
+        </div>
+        </li>
+        {% if forloop.counter|divisibleby:2 %}
+          </ul>
+          <ul class="nota-effect space-y-4 sm:space-y-0 sm:flex sm:space-x-4">
+        {% endif %}
+      {% endfor %}
+  </ul>
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-       var elems = document.querySelectorAll('.tooltipped');
-       var instances = M.Tooltip.init(elems, {});
-     });
+    function voteClick(the_chosen_one) {
+      document.getElementById("res").value = the_chosen_one;
+    }
+  </script>
+{% endblock content %}
 
-     function openNav() {
-       document.getElementById("mySidenav").style.width = "250px";
-     }
+{% block vote_js %}  
+<script>
+    $(document).ready(function () {
+      
+      $("#next-btn").click(async function (e) {
+      
+        document.getElementById('next-btn').innerHTML = '<div class="mt-1 lds-dual-ring"></div>';
+      });
+    });
+</script>
 
-     function closeNav() {
-       document.getElementById("mySidenav").style.width = "0";
-     }
- </script>
+  
 
- <script src="{% static 'js/nav.js' %}"></script>
- <script>
-   $(document).ready(function(){
-   let selected_new = '{{selected}}';
-   var res = selected_new.split(" ");
-   for(var i=1;i<res.length;i++){
-       if(res[i]=="NOTA"){
-         res[i]="nota";
-       }
-       $("#" + res[i]).trigger("click"); 
-     }
-     
-   });
-   function hamClick(post){
-      if(window.location.pathname.endsWith('/vote')){
-        window.location.href = 'vote/' + post;
-      }else{
-        window.location.href = post;
-      }
-     };
-   
-   // console.log(selected_new);
- </script>
+{% endblock vote_js %}
 
-</body>
-</html>

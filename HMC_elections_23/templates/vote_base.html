@@ -2,518 +2,509 @@
 {% load tags %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-        <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300&display=swap" rel="stylesheet">
-    <title>HMC Elections</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Nunito', sans-serif;
-            display: flex;
-         
-           
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
 
-        .menu-icon {
-            display:block;
-            position: fixed; 
-            top: 20px;
-            left: 20px;
-            cursor: pointer;
-            z-index: 1000;
-        }
 
-        .menu-icon span {
-            display: none;
-            width: 30px;
-            height: 3px;
-            background-color: black;
-            margin-bottom: 6px;
-            border-radius:5px;
-        }
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 
-        .candidate-container {
-          flex: 0 0 40%;
-            max-width: 300px;
-            display: flex;
-            flex-direction: column;
-            box-sizing: border-box;
-            background-color: #D8E9E8;
-            padding: 25px 15px;
-            overflow-y: hidden;
-            position: sticky;
-    top: 0;
-    left: 0;
-   align-items: center;
-            height: 100vh;
-            overflow: auto;
-            z-index: 66;
-        }
-        .candidate-container::-webkit-scrollbar {
-    width: 0.5em; /* Set the width of the scrollbar to zero */
-}
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.0.2/tailwind.min.css" rel="stylesheet">
 
-.candidate-container::-webkit-scrollbar-thumb {
-    background-color: transparent; /* Set the color of the scrollbar thumb to transparent */
-}
-
-.candidate-container::-webkit-scrollbar-track {
-    background-color: transparent; /* Set the color of the scrollbar track to transparent */
-}
-.candidate-vote{
-    padding: 0px 30px;
-}
-        .candidate-vote img {
-            max-width: 100%;
-          
-            margin-top:5;
-          
-            margin-bottom: 30px;
-        
-        }
-
-        .candidate-domains {
-            text-align: left;
-          display: flex;
-          flex-direction: column;
-        align-items: center;
-        width: 100%;
-        }
-
-        .candidate-domains div {
-            width: 100%;
-            color: rgb(50, 48, 48);
-            text-decoration: none;
-         padding-bottom: 5%;
-            font-size: 2rem;
-           
-        }
-
-        .candidate-domain-name  {
-         border: none;
-         display: flex;
-         align-items: center;
-         background-color: transparent;
-            margin-bottom: 10px;
-            font-weight: 500;
-            font-size: 1.5rem;
-            width: 100%; 
-            color: black;
-    background-color: #62E5B7;
-        padding: 10px 30px 10px 30px;
-border-radius: 10px;
-            text-decoration: none;
-           
-        }
-
-        .candidates-icons {
-            text-align: center;
-           box-sizing: border-box;
-           width: 100%;
-            background-color: #F0FFFA;
-            border-radius: 7px;
-          
-          
-        }
-
-        .candidates-icons img {
-            margin-bottom: 5px;
-            padding-top: 5px;
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .candidate-icons-social img {
-            margin-right: 7px;
-            margin-left: 7px;
-        }
-
-    
+  <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" crossorigin="anonymous"></script>
  
-        .candidate-follow {
-            display: flex;
-            width: 100%;
-            margin: 15px 0px;
-            font-size: 1.8rem;
-        }
 
-        .candidate-details-container{
-        height: 200vh;
-        flex: 1;
+  
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300&display=swap" rel="stylesheet">
+  <title>HMC Elections</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+      display: flex;
 
-            padding: 30px 30px ;
-        }
-        @media (max-width: 900px) {
-            body{
-               
-                box-sizing: border-box;
-            }
-            .menu-icon {
-                display: block;
-            }
-            .menu-icon span{
-                display:block;
-            }
-            
-            .candidate-container {
-                position: fixed;
-                top: 0;
-                width: 100vw;
-                height: 100vh;
-                max-width: none;
-                flex-direction: column;
-               
-                display:none;
-                
-            }
-           
-            .candidate-details-container{
-        width: 100vw;
-        margin-top: 30px;
-        
+
     }
-        .candidate-vote{
-            margin-top: 40px;
-        }
-            
-            .toggle-button {
-                display: block;
-                cursor: pointer;
-                height: 5vh;
-                padding: 10px;
-                margin-bottom: 10px;
-                background-color: #D8E9E8;
-                color: black;
-                border: none;
-                border-radius: 5px;
-            }
 
-            .toggle-button span {
-                display: block;
-                width: 30px;
-                height: 3px;
-                border-radius:5px;
-                background-color: black;
-                margin-bottom: 6px;
-            }
-           
-        
-            .candidate-domain-name  {
-            
-            margin-bottom: 10px;
-            font-weight: 500;
-            font-size: 1.5rem;
-            color: black;
+    .menu-icon {
+      display: block;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .menu-icon span {
+      display: none;
+      width: 30px;
+      height: 3px;
+      background-color: black;
+      margin-bottom: 6px;
+      border-radius: 5px;
+    }
+
+    .candidate-container {
+      flex: 0 0 40%;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      background-color: #D8E9E8;
+      padding: 25px 15px;
+      overflow-y: hidden;
+      position: sticky;
+      top: 0;
+      left: 0;
+      align-items: center;
+      height: 100vh;
+      overflow: auto;
+      z-index: 66;
+    }
+
+    .candidate-container::-webkit-scrollbar {
+      width: 0.5em;
+      /* Set the width of the scrollbar to zero */
+    }
+
+    .candidate-container::-webkit-scrollbar-thumb {
+      background-color: transparent;
+      /* Set the color of the scrollbar thumb to transparent */
+    }
+
+    .candidate-container::-webkit-scrollbar-track {
+      background-color: transparent;
+      /* Set the color of the scrollbar track to transparent */
+    }
+
+    .candidate-vote {
+      padding: 0px 30px;
+    }
+
+    .candidate-vote img {
+      max-width: 100%;
+
+      margin-top: 5;
+
+      margin-bottom: 30px;
+
+    }
+
+    .candidate-domains {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .candidate-domains div {
+      width: 100%;
+      color: rgb(50, 48, 48);
+      text-decoration: none;
+      padding-bottom: 5%;
+      font-size: 2rem;
+
+    }
+
+    .candidate-domain-name {
+      border: none;
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      margin-bottom: 10px;
+      font-weight: 500;
+      font-size: 1.5rem;
+      width: 100%;
+      color: black;
+      background-color: #62E5B7;
+      padding: 10px 30px 10px 30px;
+      border-radius: 10px;
+      text-decoration: none;
+
+    }
+
+    .candidates-icons {
+      text-align: center;
+      box-sizing: border-box;
+      width: 100%;
+      background-color: #F0FFFA;
+      border-radius: 7px;
+      display: flex;
+    flex-direction: column;
+    
+    align-items: center;
+
+    }
+
+    .candidates-icons img {
+      margin-bottom: 5px;
+      padding-top: 5px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .candidate-icons-social img {
+      margin-right: 7px;
+      margin-left: 7px;
+    }
+.candidate-icons-social{
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+
+    .candidate-follow {
+      display: flex;
+      width: 100%;
+      margin: 15px 0px;
+      font-size: 1.8rem;
+    }
+
+    .candidate-details-container {
+
+      flex: 1;
+
+      padding: 30px 30px;
+    }
+
+    @media (max-width: 900px) {
+      body {
+
+        box-sizing: border-box;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+
+      .menu-icon span {
+        display: block;
+      }
+
+      .candidate-container {
+        position: fixed;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        flex-direction: column;
+
+        display: none;
+
+      }
+
+      .candidate-details-container {
+        width: 100vw;
+        margin-top: 50px;
+
+      }
+
+      .candidate-vote {
+        margin-top: 40px;
+      }
+
+      .toggle-button {
+        display: block;
+        cursor: pointer;
+        height: 5vh;
+        padding: 10px;
+        margin-bottom: 10px;
+        background-color: #D8E9E8;
+        color: black;
+        border: none;
+        border-radius: 5px;
+      }
+
+      .toggle-button span {
+        display: block;
+        width: 30px;
+        height: 3px;
+        border-radius: 5px;
+        background-color: black;
+        margin-bottom: 6px;
+      }
+
+
+      .candidate-domain-name {
+
+        margin-bottom: 10px;
+        font-weight: 500;
+        font-size: 1.5rem;
+        color: black;
         padding: 10px 25px;
-            text-decoration: none;
-           
-        }
-     
-            
-        }
+        text-decoration: none;
 
-.active{
-
-border-left: 5px solid #004E4F;
-  }
-
-  .voted{
-
-border-radius:10px 10px 10px 10px;
-background-color: #00A97E;
-  }
-
- 
+      }
 
 
-@media (max-width: 500px) {
-            .candidate-domain-name  {
-                font-size: 1rem;
-                padding: 10px 25px;
-            }
-     
-            .candidate-follow {
-          
-            font-size: 1.2rem;
-        }
-        .candidate-domains div{
-            font-size: 1.2rem;
-        }
-        .candidate-domains ul{
-margin: 2% 0%;
-   
+    }
 
-    font-size: 1.2rem;
-}
-.candidate-domains ul li::marker{
-    font-size: 1.5rem;
+    .active {
 
-}
-        }
-    </style>
+      border-left: 5px solid #004E4F;
+    }
+
+    .voted {
+
+      border-radius: 10px 10px 10px 10px;
+      background-color: #00A97E;
+    }
+
+
+
+
+    @media (max-width: 500px) {
+      .candidate-domain-name {
+        font-size: 1rem;
+        padding: 10px 25px;
+      }
+
+      .candidate-follow {
+
+        font-size: 1.2rem;
+      }
+
+      .candidate-domains div {
+        font-size: 1.2rem;
+      }
+
+      .candidate-domains ul {
+        margin: 2% 0%;
+
+
+        font-size: 1.2rem;
+      }
+
+      .candidate-domains ul li::marker {
+        font-size: 1.5rem;
+
+      }
+    }
+  </style>
   {% block style %}
   {% endblock style %}
 
 </head>
+
 <body>
-<div class="candidate-container expanded">
+  <div class="candidate-container expanded">
 
-        
-        <div class="candidate-vote">
-            <img src="{% static 'images/logo.svg' %}">
-        </div>
-        <div class="candidate-domains">
-            <div>Positions</div>
-            {% for position in positions %}
-            {% if position.name == selected %}
-            <!-- Selected -->
-            <button onclick="hamClick('{{position.slug}}')" id= "ham-{{forloop.counter}}" class="candidate-domain-name active">{{position.short}}</button>
-            {% elif data|get_item:position.slug == "inactive" %}
-             <!-- Inactive -->
-              <button onclick="hamClick('{{position.slug}}')" id= "ham-{{forloop.counter}}" class="candidate-domain-name   null ">{{position.short}}</button>
-            {% elif data|get_item:position.slug == "nota" %}
-             <!-- NOTA -->
-              <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}" class="candidate-domain-name  voted">{{position.short}}</button>
-            {% elif data|get_item:position.slug == "voted" %}
-             <!-- Voted --> 
-              <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}" class="candidate-domain-name   voted">{{position.short}}</button>
-            {% endif %}
-            {% endfor %}
-          
-        
 
-           
-        </div>
-        <div class="candidate-follow">Follow us</div>
-        <div class="candidates-icons">
-            <a href="https://swc.iitg.ac.in/swc"><img  src="{% static 'images/swc.png' %}"></a>
-            <div class="candidate-icons-social">
-                <a href="https://www.instagram.com/swc_iitg/"><img  src="{% static 'images/instagram.png' %}"></a>
-                <a href="https://www.linkedin.com/company/student-s-web-committee-iitg?originalSubdomain=in"><img  src="{% static 'images/linkedin-in.png' %}"></a>
-                <a href="https://twitter.com/swciitghy" ><img src="{% static 'images/x-twitter.png' %}"></a>
-            </div>
-        </div>
-    
-</div>
-<div class="menu-icon" onclick="toggleContainer()">
-        <span></span>
-        <span></span>
-        <span></span>
+    <div class="candidate-vote">
+      <img src="{% static 'images/logo.svg' %}">
     </div>
-   
-    <div class="candidate-details-container">
-        {% block content %}
-        
-        {% endblock content %}
+    <div class="candidate-domains">
+      <div>Positions</div>
+      {% for position in positions %}
+      {% if position.name == selected %}
+      <!-- Selected -->
+      <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
+        class="candidate-domain-name active">{{position.short}}</button>
+      {% elif data|get_item:position.slug == "inactive" %}
+      <!-- Inactive -->
+      <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
+        class="candidate-domain-name   null ">{{position.short}}</button>
+      {% elif data|get_item:position.slug == "nota" %}
+      <!-- NOTA -->
+      <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
+        class="candidate-domain-name  voted">{{position.short}}</button>
+      {% elif data|get_item:position.slug == "voted" %}
+      <!-- Voted -->
+      <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
+        class="candidate-domain-name   voted">{{position.short}}</button>
+      {% endif %}
+      {% endfor %}
 
-        
-        {% block save_and_next %}
-        {% endblock save_and_next %}
+
+
+
     </div>
-  
-    
-    
-    <script>
-        function hamClick(post){
-      if(window.location.pathname.endsWith('/vote')){
+    <div class="candidate-follow">Follow us</div>
+    <div class="candidates-icons">
+      <a href="https://swc.iitg.ac.in/swc"><img src="{% static 'images/swc.png' %}"></a>
+      <div class="candidate-icons-social">
+        <a href="https://www.instagram.com/swc_iitg/"><img src="{% static 'images/instagram.png' %}"></a>
+        <a href="https://www.linkedin.com/company/student-s-web-committee-iitg?originalSubdomain=in"><img
+            src="{% static 'images/linkedin-in.png' %}"></a>
+        <a href="https://twitter.com/swciitghy"><img src="{% static 'images/x-twitter.png' %}"></a>
+      </div>
+    </div>
+
+  </div>
+  <div class="menu-icon" onclick="toggleContainer()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="candidate-details-container">
+    {% block content %}
+
+    {% endblock content %}
+
+
+    {% block save_and_next %}
+    {% endblock save_and_next %}
+  </div>
+
+
+  {% block vote_js %}
+  {% endblock vote_js %}
+  <script>
+    function hamClick(post) {
+      if (window.location.pathname.endsWith('/vote')) {
         window.location.href = 'vote/' + post;
-      }else{
+      } else {
         window.location.href = post;
       }
-     };
-   
-        function toggleContainer() {
-            const container = document.querySelector('.candidate-container');
-            container.style.display= (container.style.display === 'none' ) ? 'flex' : 'none';
-            const toggle = document.querySelector('.toggle-button');
-            toggle.style.display = (toggle.style.display === 'none' || toggle.style.display === '') ? 'flex' : 'none';
-        }
+    };
 
-        
-       
-    </script>
+    function toggleContainer() {
+      const container = document.querySelector('.candidate-container');
+      container.style.display = (container.style.display === 'none') ? 'flex' : 'none';
+      const toggle = document.querySelector('.toggle-button');
+      toggle.style.display = (toggle.style.display === 'none' || toggle.style.display === '') ? 'flex' : 'none';
+    }
 
-<script>
+
+
+  </script>
+
+  <script>
     let selected = false;
-   let selected_id = null;
-   let ids = [];
-   let designations = {
-     'General Secretary': 1,
-     'Mess Convener': 2,
-     'Technical Secretary': 3,
-     'Cultural Secretary': 4,
-     'Welfare Secretary': 5,
-     'Sports Secretary': 6,
-     'Maintenance Secretary': 7,
-     'Library Secretary': 8,
-   }
-   
-   function setProgress(designation, total) {
-     let x = designations[designation] / total * 100;
-     let init = x - 1 / total * 100;
-     let elem = $(".progress");
-     let id = setInterval(frame, 0.5);
-     function frame () {
-       if(init > x) {
-         clearInterval(id);
-       } else {
-         init += 0.15;
-         elem.width(init + '%');
-       }
-     }
-   }
-   
-   $(document).ready(function () {
-     console.log("starting");
-     $(".candidate").each(function(index, value){
-       var roll_no = value.id;
-       $("#" + roll_no).hover(
-         function () {
-           $("#index_" + roll_no).addClass("hidden");
-           $("#text_" + roll_no).removeClass("hidden");
-         },
-         function () {
-           $("#index_" + roll_no).removeClass("hidden");
-           $("#text_" + roll_no).addClass("hidden");
-         }
-       );
-   
-       $("#" + roll_no).click(function () {
-         $(".nota-effect").css("opacity", 1);
-         $(".bg-custom").css("background", "rgba(231, 105, 15, 0.1)");
-         $(".text-custom").css("color", "#E7690F");
-         let nextBtn = $("#next-btn");
-         if (
-           (selected == false) &
-           ((selected_id != input_id) | (input_id == null))
-           ) {
-           $("#" + roll_no).delay(10).fadeOut(70).fadeIn(70).fadeOut(50).fadeIn(50);
-           $("#" + roll_no).addClass(" bg-gray-200");
-           $("#action_box_container_" + roll_no).addClass(" bg-black text-white");
-           $("#action_box_container_" + roll_no).html("<span class='flex'><svg class = 'm-0.5 ml-0 mt-1'width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M14.6409 4.48403C14.7901 4.63344 14.874 4.83598 14.874 5.04715C14.874 5.25832 14.7901 5.46086 14.6409 5.61028L6.93778 13.3134C6.78836 13.4626 6.58583 13.5464 6.37465 13.5464C6.16348 13.5464 5.96094 13.4626 5.81153 13.3134L2.3584 9.86028C2.21764 9.70921 2.14101 9.50942 2.14466 9.30297C2.1483 9.09653 2.23193 8.89955 2.37793 8.75355C2.52393 8.60755 2.7209 8.52392 2.92735 8.52028C3.13379 8.51663 3.33359 8.59327 3.48465 8.73403L6.37465 11.624L13.5147 4.48403C13.6641 4.3348 13.8666 4.25098 14.0778 4.25098C14.289 4.25098 14.4915 4.3348 14.6409 4.48403Z' fill='white'/></svg>Voted</span>");
-           selected = true;
-           selected_id = roll_no;
-           $(".opted-for").html("You have Voted for " + $(".name_" + selected_id).html());
-           $(".info-block").removeClass("hidden");
-           nextBtn.removeAttr("disabled");
-           nextBtn.removeClass("opacity-10 cursor-not-allowed");
-           M.toast({html: 'Click Save to Continue! You can review your votes later'});
-           voteClick(selected_id);
-         } else if (roll_no == selected_id) {
-             var cha = String.fromCharCode(65+index);
-             $("#" + selected_id).removeClass(" bg-gray-200");
-             $("#action_box_container_" + selected_id).removeClass(
-               " bg-black text-white"
-             );
-             $("#action_box_container_" + selected_id).html(
-               `<span id="text_${selected_id}" class="hidden" >Vote for</span><span id="index_${selected_id}">${cha}</span>`
-             );
-             selected = false;
-             selected_id = null;
-             $(".opted-for").html("Select the candidiate you want to vote for.");
-             $(".info-block").addClass("hidden");
-             nextBtn.attr("disabled", true);
-             nextBtn.addClass("opacity-10 cursor-not-allowed");
-             voteClick(selected_id);
-         } else {
-           var cha = String.fromCharCode(65+$(".candidate").index($("#"+selected_id)));
-           $("#" + selected_id).removeClass(" bg-gray-200");
-           $("#action_box_container_" + selected_id).removeClass(
-             " bg-black text-white"
-           );
-           $("#action_box_container_" + selected_id).html(
-             `<span id="text_${selected_id}" class="hidden" >Vote for</span><span id="index_${selected_id}">${cha}</span>`
-           );
-           $(this).delay(10).fadeOut(70).fadeIn(70).fadeOut(50).fadeIn(50);
-           $(this).addClass(" bg-gray-200");
-           $("#action_box_container_" + roll_no).addClass(" bg-black text-white");
-           $("#action_box_container_" + roll_no).html("<span class='flex'><svg class = 'm-0.5 ml-0 mt-1'width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M14.6409 4.48403C14.7901 4.63344 14.874 4.83598 14.874 5.04715C14.874 5.25832 14.7901 5.46086 14.6409 5.61028L6.93778 13.3134C6.78836 13.4626 6.58583 13.5464 6.37465 13.5464C6.16348 13.5464 5.96094 13.4626 5.81153 13.3134L2.3584 9.86028C2.21764 9.70921 2.14101 9.50942 2.14466 9.30297C2.1483 9.09653 2.23193 8.89955 2.37793 8.75355C2.52393 8.60755 2.7209 8.52392 2.92735 8.52028C3.13379 8.51663 3.33359 8.59327 3.48465 8.73403L6.37465 11.624L13.5147 4.48403C13.6641 4.3348 13.8666 4.25098 14.0778 4.25098C14.289 4.25098 14.4915 4.3348 14.6409 4.48403Z' fill='white'/></svg>Voted</span>");
-           selected = true;
-           selected_id = roll_no;
-           $(".opted-for").html("You have Voted for " + $(".name_" + selected_id).html());
-           nextBtn.removeAttr("disabled");
-           nextBtn.removeClass("opacity-10 cursor-not-allowed");
-           M.toast({html: 'Click Save to Continue! You can review your votes later'});
-           voteClick(selected_id);
-         }
-         console.log("ssid", selected_id)
-   
-       });
-     })
-   
-     $("#nota").click(function () {
-       let nextBtn = $("#next-btn");
-       if (selected_id) {
-         var cha = String.fromCharCode(65+$(".candidate").index($("#"+selected_id)));
-         $("#" + selected_id).removeClass(" bg-gray-200");
-         $("#action_box_container_" + selected_id).removeClass(
-           " bg-black text-white"
-         );
-         $("#action_box_container_" + selected_id).html(
-           `<span id="text_${selected_id}" class="hidden" >Vote for</span><span id="index_${selected_id}">${cha}</span>`
-         );
-         selected = false;
-         selected_id = null;
-       }
-       $(".nota-effect").css("opacity", 0.5);
-       $(".bg-custom").css("background", "#E7690F");
-       $(".text-custom").css("color", "rgb(236, 232, 229)");
-       $(".opted-for").html("You have Voted for None Of The Above");
-       $(".info-block").removeClass("hidden");
-       nextBtn.removeAttr("disabled");
-       nextBtn.removeClass("opacity-10 cursor-not-allowed");
-       M.toast({html: 'You have selected None Of The Above, Click Save to Continue.'});
-     });
-   
-     $("#info-btn").hover(
-       function () {
-         $("#info-txt").toggleClass("hidden");
-       },
-       function () {
-         $("#info-txt").toggleClass("hidden");
-       }
-     );
-   
-     if ($(window).width() <= 768 ) {
-       $("#next-btn").insertAfter("#nota");
-     }
-   
-     $(window).resize(
-       function () {
-         if ($(window).width() <= 768 ) {
-           $("#next-btn").insertAfter("#nota");
-         } else {
-           $("#nota").insertAfter("#next-btn");
-         }
-       }
-     );
-   });
-   
-   let input_id = null;
-   $(document).ready(function () {
-   document.onkeyup = function (e) {
-     if(e.which-65>=$(".candidate").length){
-       input_id = null;
-     }
-     else{
-       input_id = $(".candidate")[e.which-65];
-       $("#" + input_id).trigger("click");
-       console.log(input_id);
-     }
-   }
-   });
-   
-   
-   
-    </script>
-   
-    
+    let selected_id = null;
+    let ids = [];
+    $(document).ready(function () {
+      console.log("starting");
+      $(".candidate").each(function (index, value) {
+        console.log("starting1");
+        var roll_no = value.id;
+        $("#" + roll_no).hover(
+          function () {
+            $("#index_" + roll_no).addClass("hidden");
+            $("#text_" + roll_no).removeClass("hidden");
+          },
+          function () {
+            $("#index_" + roll_no).removeClass("hidden");
+            $("#text_" + roll_no).addClass("hidden");
+          }
+        );
+
+        $("#" + roll_no).click(function () {
+          $(".nota-effect").css("opacity", 1);
+          $(".bg-custom").css("background", "rgba(231, 105, 15, 0.1)");
+          $(".text-custom").css("color", "#E7690F");
+          let nextBtn = $("#next-btn");
+          if (
+            (selected == false) &
+            ((selected_id != input_id) | (input_id == null))
+          ) {
+            $("#" + roll_no).delay(10).fadeOut(70).fadeIn(70).fadeOut(50).fadeIn(50);
+            $("#" + roll_no).addClass(" bg-gray-200");
+            $("#action_box_container_" + roll_no).addClass(" bg-black text-white");
+            $("#action_box_container_" + roll_no).html("<span class='flex'><svg class = 'm-0.5 ml-0 mt-1'width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M14.6409 4.48403C14.7901 4.63344 14.874 4.83598 14.874 5.04715C14.874 5.25832 14.7901 5.46086 14.6409 5.61028L6.93778 13.3134C6.78836 13.4626 6.58583 13.5464 6.37465 13.5464C6.16348 13.5464 5.96094 13.4626 5.81153 13.3134L2.3584 9.86028C2.21764 9.70921 2.14101 9.50942 2.14466 9.30297C2.1483 9.09653 2.23193 8.89955 2.37793 8.75355C2.52393 8.60755 2.7209 8.52392 2.92735 8.52028C3.13379 8.51663 3.33359 8.59327 3.48465 8.73403L6.37465 11.624L13.5147 4.48403C13.6641 4.3348 13.8666 4.25098 14.0778 4.25098C14.289 4.25098 14.4915 4.3348 14.6409 4.48403Z' fill='white'/></svg>Voted</span>");
+            selected = true;
+            selected_id = roll_no;
+            $(".opted-for").html("You have Voted for " + $(".name_" + selected_id).html());
+            $(".info-block").removeClass("hidden");
+            nextBtn.removeAttr("disabled");
+            nextBtn.removeClass("opacity-10 cursor-not-allowed");
+            M.toast({ html: 'Click Save to Continue! You can review your votes later' });
+            voteClick(selected_id);
+          } else if (roll_no == selected_id) {
+            var cha = String.fromCharCode(65 + index);
+            $("#" + selected_id).removeClass(" bg-gray-200");
+            $("#action_box_container_" + selected_id).removeClass(
+              " bg-black text-white"
+            );
+            $("#action_box_container_" + selected_id).html(
+              `<span id="text_${selected_id}" class="hidden" >Vote for</span><span id="index_${selected_id}">${cha}</span>`
+            );
+            selected = false;
+            selected_id = null;
+            $(".opted-for").html("Select the candidiate you want to vote for.");
+            $(".info-block").addClass("hidden");
+            nextBtn.attr("disabled", true);
+            nextBtn.addClass("opacity-10 cursor-not-allowed");
+            voteClick(selected_id);
+          } else {
+            var cha = String.fromCharCode(65 + $(".candidate").index($("#" + selected_id)));
+            $("#" + selected_id).removeClass(" bg-gray-200");
+            $("#action_box_container_" + selected_id).removeClass(
+              " bg-black text-white"
+            );
+            $("#action_box_container_" + selected_id).html(
+              `<span id="text_${selected_id}" class="hidden" >Vote for</span><span id="index_${selected_id}">${cha}</span>`
+            );
+            $(this).delay(10).fadeOut(70).fadeIn(70).fadeOut(50).fadeIn(50);
+            $(this).addClass(" bg-gray-200");
+            $("#action_box_container_" + roll_no).addClass(" bg-black text-white");
+            $("#action_box_container_" + roll_no).html("<span class='flex'><svg class = 'm-0.5 ml-0 mt-1'width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M14.6409 4.48403C14.7901 4.63344 14.874 4.83598 14.874 5.04715C14.874 5.25832 14.7901 5.46086 14.6409 5.61028L6.93778 13.3134C6.78836 13.4626 6.58583 13.5464 6.37465 13.5464C6.16348 13.5464 5.96094 13.4626 5.81153 13.3134L2.3584 9.86028C2.21764 9.70921 2.14101 9.50942 2.14466 9.30297C2.1483 9.09653 2.23193 8.89955 2.37793 8.75355C2.52393 8.60755 2.7209 8.52392 2.92735 8.52028C3.13379 8.51663 3.33359 8.59327 3.48465 8.73403L6.37465 11.624L13.5147 4.48403C13.6641 4.3348 13.8666 4.25098 14.0778 4.25098C14.289 4.25098 14.4915 4.3348 14.6409 4.48403Z' fill='white'/></svg>Voted</span>");
+            selected = true;
+            selected_id = roll_no;
+            $(".opted-for").html("You have Voted for " + $(".name_" + selected_id).html());
+            nextBtn.removeAttr("disabled");
+            nextBtn.removeClass("opacity-10 cursor-not-allowed");
+            M.toast({ html: 'Click Save to Continue! You can review your votes later' });
+            voteClick(selected_id);
+          }
+          console.log("ssid", selected_id)
+
+        });
+      })
+
+      $("#nota").click(function () {
+        let nextBtn = $("#next-btn");
+        if (selected_id) {
+          var cha = String.fromCharCode(65 + $(".candidate").index($("#" + selected_id)));
+          $("#" + selected_id).removeClass(" bg-gray-200");
+          $("#action_box_container_" + selected_id).removeClass(
+            " bg-black text-white"
+          );
+          $("#action_box_container_" + selected_id).html(
+            `<span id="text_${selected_id}" class="hidden" >Vote for</span><span id="index_${selected_id}">${cha}</span>`
+          );
+          selected = false;
+          selected_id = null;
+        }
+        $(".nota-effect").css("opacity", 0.5);
+        $(".bg-custom").css("background", "#E7690F");
+        $(".text-custom").css("color", "rgb(236, 232, 229)");
+        $(".opted-for").html("You have Voted for None Of The Above");
+        $(".info-block").removeClass("hidden");
+        nextBtn.removeAttr("disabled");
+        nextBtn.removeClass("opacity-10 cursor-not-allowed");
+        M.toast({ html: 'You have selected None Of The Above, Click Save to Continue.' });
+      });
+
+    });
+
+    let input_id = null;
+    $(document).ready(function () {
+      document.onkeyup = function (e) {
+        if (e.which - 65 >= $(".candidate").length) {
+          input_id = null;
+        }
+        else {
+          input_id = $(".candidate")[e.which - 65];
+          $("#" + input_id).trigger("click");
+          console.log(input_id);
+        }
+      }
+    });
+
+
+
+  </script>
+
+
 </body>
+
 </html>
