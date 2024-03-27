@@ -537,75 +537,65 @@ justify-content: center;
   </script>
 {% endblock content %}
 
-{% block vote_js %}  
+{% block vote_js %}
 
 <script>
-  const voteButtons=document.querySelectorAll(".VoteButton");
-voteButtons.forEach(button=>{
-    button.addEventListener('click',()=>{
-        button.innerText=button.innerText==="Vote" ? "Unvote":"Vote";
-    })
-})
-$(document).ready(function () {
-      
-      $("#next-btn").click(async function (e) {
-      
-        document.getElementById('next-btn').innerHTML = '<div class="mt-1 lds-dual-ring"></div>';
-      });
+    const voteButtons = document.querySelectorAll(".VoteButton");
+
+    voteButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            button.innerText = button.innerText === "Vote" ? "Unvote" : "Vote";
+            const selectedCandidateId = button.id.replace('index_', ''); 
+            document.getElementById("res").value = selectedCandidateId; 
+        })
     });
-    $(document).ready(function(){
-   let selected_new = '{{selected}}';
-   var res = selected_new.split(" ");
-   for(var i=1;i<res.length;i++){
-       if(res[i]=="NOTA"){
-         res[i]="nota";
-       }
-       $("#" + res[i]).trigger("click"); 
-     }
-     
-   });
-const seeAgendaButtons = document.querySelectorAll('.seeAgenda');
 
-
-seeAgendaButtons.forEach(button => {
-    button.addEventListener('click', function() {
-        
-        const candidateCard = button.closest('.CandidateCard');
-
-        document.querySelectorAll('.CandidateCard').forEach(card => {
-            if (card !== candidateCard) {
-                card.classList.remove('expandedcard');
-            }
+    $(document).ready(function () {
+        $("#next-btn").click(async function (e) {
+            document.getElementById('next-btn').innerHTML = '<div class="mt-1 lds-dual-ring"></div>';
         });
+    });
 
-        const container = document.querySelector('.CandidateRightSide'); 
-        if (container) {
-            container.scrollTop = 0;
+    $(document).ready(function () {
+        let selected_new = '{{selected}}';
+        var res = selected_new.split(" ");
+        for (var i = 1; i < res.length; i++) {
+            if (res[i] == "NOTA") {
+                res[i] = "nota";
+            }
+            $("#" + res[i]).trigger("click");
         }
-        
-        candidateCard.classList.toggle("expandedcard");
     });
-});
 
-const backButtons = document.querySelectorAll('.backButton');
+    const seeAgendaButtons = document.querySelectorAll('.seeAgenda');
 
+    seeAgendaButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const candidateCard = button.closest('.CandidateCard');
 
-backButtons.forEach(button => {
-    button.addEventListener('click', function() {
-       
-        const candidateCard = button.closest('.CandidateCard');
+            document.querySelectorAll('.CandidateCard').forEach(card => {
+                if (card !== candidateCard) {
+                    card.classList.remove('expandedcard');
+                }
+            });
 
-        
-        candidateCard.classList.toggle("expandedcard");
+            const container = document.querySelector('.CandidateRightSide');
+            if (container) {
+                container.scrollTop = 0;
+            }
+
+            candidateCard.classList.toggle("expandedcard");
+        });
     });
-});
 
+    const backButtons = document.querySelectorAll('.backButton');
 
-
-
-
-
-
+    backButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const candidateCard = button.closest('.CandidateCard');
+            candidateCard.classList.toggle("expandedcard");
+        });
+    });
 
 </script>
 
