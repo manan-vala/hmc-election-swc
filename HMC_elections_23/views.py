@@ -245,7 +245,9 @@ def vote(request, post="default"):
     contestantList = Contestant.objects.filter(
         hostel=voter.hostel, post=selected)
     data = {}
+
     for position in positions:
+        count=count+1
         voted_for = request.session.get(position.slug)
         if voted_for == 'NOTA':
             data[position.slug] = 'nota'
@@ -253,8 +255,8 @@ def vote(request, post="default"):
             data[position.slug] = 'inactive'
         else:
             data[position.slug] = 'voted'
-
-    return render(request, "vote.html", {'positions': positions, 'selected': selected.name, 'data': data, 'contestantList': contestantList, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
+        jsonData=json.dumps(data)
+    return render(request, "vote.html", {'positions': positions, 'selected': selected.name, 'data': data,'jsonData':jsonData, 'contestantList': contestantList, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
 
 def logout(request):

@@ -17,7 +17,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # FORCE_SCRIPT_NAME=os.environ.get("BASE_URL","")
-BASE_URL=os.environ.get("BASE_URL","")
+BASE_URL="hmc_elections"
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -30,7 +30,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-p@aed--9%ah^kt!nubv75*==t@&a)*az8!j40q^u4&oquu4gfn')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DJANGO_DEBUG', 'False') != 'False'
+DEBUG = True
 
 if not DEBUG:
     ALLOWED_HOSTS = [
@@ -106,19 +106,19 @@ DATABASES = {
     }
 }
 
-if not DEBUG:
-    print("Connecting to db....")
-    DATABASES = {
-        'default': {
-            "ENGINE":"django.db.backends.postgresql_psycopg2",
-            "NAME":os.environ.get("DB_NAME"),
-            "USER":os.environ.get("DB_USER"),
-            "HOST":os.environ.get("DB_HOST"),
-            "PASSWORD":os.environ.get("DB_PASS"),
-            "PORT":int(os.environ.get("DB_PORT"))
-        }
+# if not DEBUG:
+#     print("Connecting to db....")
+#     DATABASES = {
+#         'default': {
+#             "ENGINE":"django.db.backends.postgresql_psycopg2",
+#             "NAME":os.environ.get("DB_NAME"),
+#             "USER":os.environ.get("DB_USER"),
+#             "HOST":os.environ.get("DB_HOST"),
+#             "PASSWORD":os.environ.get("DB_PASS"),
+#             "PORT":int(os.environ.get("DB_PORT"))
+#         }
 
-    }
+#     }
 
 # Password validation
 # https://docs.djangoproject.com/en/4.1/ref/settings/#auth-password-validators
