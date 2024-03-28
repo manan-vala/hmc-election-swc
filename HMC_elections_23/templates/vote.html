@@ -524,7 +524,7 @@ justify-content: center;
     {% csrf_token %}
   <div class="SubmitButtonContainer">
     <input type="hidden" name="choice" id="res">
-    <button class="SubmitButton" id="next-btn" type="submit" disabled>
+    <button class="SubmitButton" id="next-btn" type="submit" >
         Submit
     </button>
 </div>
@@ -541,10 +541,20 @@ justify-content: center;
 
 <script>
     const voteButtons = document.querySelectorAll(".VoteButton");
-
+    const dataArray = JSON.parse('{{jsonData|escapejs}}');
+    const currentUrl = window.location.href;
+    const urlParts = currentUrl.split('/');
+    const slug = urlParts[urlParts.length - 1];
+    
     voteButtons.forEach(button => {
+      if(dataArray[slug]==="voted"){
+            button.innerText = 'Voted'
+          }
+          if(dataArray[slug]=='nota'|| dataArray[slug]=='inactive'){
+            button.innerText='Vote'
+          }
         button.addEventListener('click', () => {
-            button.innerText = button.innerText === "Vote" ? "Unvote" : "Vote";
+          button.innerText = button.innerText === "Vote" ? "Unvote" : "Vote";
             const selectedCandidateId = button.id.replace('index_', ''); 
             document.getElementById("res").value = selectedCandidateId; 
         })
