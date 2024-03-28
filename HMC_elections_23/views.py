@@ -253,8 +253,8 @@ def vote(request, post="default"):
             data[position.slug] = 'inactive'
         else:
             data[position.slug] = 'voted'
-
-    return render(request, "vote.html", {'positions': positions, 'selected': selected.name, 'data': data, 'contestantList': contestantList, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
+        jsonData=json.dumps(data)
+    return render(request, "vote.html", {'positions': positions, 'selected': selected.name, 'data': data,'jsonData':jsonData, 'contestantList': contestantList, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
 
 def logout(request):
