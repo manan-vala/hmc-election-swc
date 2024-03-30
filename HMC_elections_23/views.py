@@ -279,7 +279,7 @@ def enterPrivKey(request):
                     contestant=Stat.objects.create(contestant=value,no_of_vote=0,hostel=vote.hostel,position=Position.objects.get(slug=key))
                 contestant.no_of_vote+=1
                 contestant.save()
-        return redirect('enterprivatekey')
+        return redirect('view_result')
     else:
        return render(request, 'enterkey.html')
 
