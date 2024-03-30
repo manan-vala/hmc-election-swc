@@ -659,7 +659,14 @@ $(document).ready(function () {
     });
 
     function validateForm(){
+        
         if(document.getElementById("res").value === ""){
+            if(dataArray[slug] === 'voted'){
+              document.querySelector('.alertMsgText h2').innerText = 'You have already vote for this position'
+            }
+            else{
+              document.querySelector('.alertMsgText h2').innerText = 'Please select a candidate to vote or select NOTA'
+            }
             document.querySelector('.alertMsg').style.display = 'block';
             setTimeout(() => {
                 document.querySelector('.alertMsg').style.display = 'none';
