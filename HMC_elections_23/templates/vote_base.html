@@ -357,6 +357,15 @@
   {% block vote_js %}
   {% endblock vote_js %}
   <script>
+    
+      // window.addEventListener('load', function() {
+      //   const defaultPosition = '{{defaultPosition}}';
+      //   if (window.location.pathname.endsWith('/vote')) {
+      //     window.location.href = 'vote/' + defaultPosition;
+      //   } else {
+      //     window.location.href = defaultPosition;
+      //   }
+      // }, { once: true });
     function hamClick(post) {
       if (window.location.pathname.endsWith('/vote')) {
         window.location.href = 'vote/' + post;
