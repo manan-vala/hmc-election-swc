@@ -43,19 +43,12 @@ text-decoration: none;
 <style>
   .CandidateRightSide{
     width: 100%;
- 
     display: flex;
     flex-wrap: wrap;
-  
     padding-top: 5vh;
     place-items: center;
-    box-sizing: border-box;
-
-    
-    
+    box-sizing: border-box;  
 }
-
-
 
 .CandidateCard{
     width: 500px;
@@ -171,6 +164,7 @@ font-size: 1.5rem;
     border-radius: 10px;
     cursor: pointer;
 }
+
 .SubmitButton{
     width: 75%;
     text-align: center;
@@ -328,6 +322,30 @@ box-sizing: border-box;
     height: 15px;
     width: 15px;
 }
+.alertMsg{
+    position:fixed;
+    display: none;
+    top:0%;
+    left: 0%;
+    width: 100%;
+    padding: 10px;
+    background-color: #ddb14d;
+    transition: 1s ease-in-out;
+    z-index: 99;
+}
+.alertMsg .alertMsgText h2{
+    width: 100%;
+    display: flex;
+    color: black;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: 'Nunito', sans-serif;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
 @media (min-width: 2000px) {
   .expandedcard .CandidateCard-left img{
 height: 100%;
@@ -372,12 +390,13 @@ width: auto;
   width: 500px;
   height: 300px;
   display: flex;
- margin: 20px;
   box-shadow: 1px 1px 14px rgba(127.08, 127.08, 127.08, 0.25);
   border-radius: 3%;
-
 }
 
+.NotaCard.active{
+  background: #0000005b;
+}
 
 .NotaCard-left{
  
@@ -440,7 +459,7 @@ justify-content: center;
 }
 
 </style>
-  {% endblock style %}
+{% endblock style %}
 
 
 {% block save_and_next %}
@@ -452,58 +471,68 @@ justify-content: center;
 
 
 <div class="CandidateTopSection">
-  <div><div class="CandidateTop-left">Candidates </div><div class="CandidateTop-right">{% block designation %}
-    {{selected}}
-{% endblock designation %}</div></div>
+  <div>
+    <div class="CandidateTop-left">Candidates </div>
+    <div class="CandidateTop-right">
+      {% block designation %}
+      {{selected}}
+      {% endblock designation %}
+    </div>
+  </div>
  <div>
   <a href="{% url 'django_auth_adfs:logout' %}" class="logout">Logout</a>
  </div> 
 </div>
-<div class="CandidateRightSide">
-  {% for i in contestantList %}
-  <div class="CandidateCard" id="{{i.roll_no}}" class="candidate">
-  
-      <div class="CandidateCard-left">
-          <div style="display: flex;justify-content: center; align-items: center;"><img   src="{{ i.image.url }}"
-            data-src="{{ i.image.url }}" alt=""></div>
-          <div class="CandidateName name_{{i.roll_no}}"><p> {{i.name}}</p></div>
-      </div>
-      <div class="CandidateCard-right">
-          <div class="CandidateCard-text">
-              <div class="CandidateCard-name">
-                  <div class="CandidateName name_{{i.roll_no}}" >{{i.name}}</div>
-                  <div class="CandidateAgenda">
-                      <span class="seeAgenda">See Agenda</span>
-                      <img style="margin-top: 2%; margin-left:1%;" src="{% static 'images/rightArrow.svg' %}" alt="rightArrow">
-                  </div>
-              </div>
-              <div class="AgendaTop">
-                  <div >Agenda</div>
-                  <img class="backButton" src="{% static 'images/backButton.svg' %}" alt="backButton">
-              </div>
-              <div class="Agenda">
-                  
-                  <ul>
-                      <li>{{i.agenda1}}</li>
-                      <li>{{i.agenda2}}</li>
-                      <li>{{i.agenda3}}</li>
-                     
-                  </ul>
-              </div>
-              
-              <div class="VoteButtonContainer">
-                  <button class="VoteButton" id="index_{{i.roll_no}}">
-                      Vote
-                  </button>
-              </div>
-              
-          </div>
-      </div>
+<div class="alertMsg">
+  <div class="alertMsgText">
+    <h2>Please select a candidate to vote or select NOTA</h2>
   </div>
-  
+</div>
+<div class="CandidateRightSide">
+  <!-- list of candidates -->
+  {% for i in contestantList %}
+    <div class="CandidateCard" id="{{i.roll_no}}" class="candidate">
+        <div class="CandidateCard-left">
+            <div style="display: flex;justify-content: center; align-items: center;"><img   src="{{ i.image.url }}"
+              data-src="{{ i.image.url }}" alt=""></div>
+            <div class="CandidateName name_{{i.roll_no}}"><p> {{i.name}}</p></div>
+        </div>
+        <div class="CandidateCard-right">
+            <div class="CandidateCard-text">
+                <div class="CandidateCard-name">
+                    <div class="CandidateName name_{{i.roll_no}}" >{{i.name}}</div>
+                    <div class="CandidateAgenda">
+                        <span class="seeAgenda">See Agenda</span>
+                        <img style="margin-top: 2%; margin-left:1%;" src="{% static 'images/rightArrow.svg' %}" alt="rightArrow">
+                    </div>
+                </div>
+                <div class="AgendaTop">
+                    <div >Agenda</div>
+                    <img class="backButton" src="{% static 'images/backButton.svg' %}" alt="backButton">
+                </div>
+                <div class="Agenda">
+                    
+                    <ul>
+                        <li>{{i.agenda1}}</li>
+                        <li>{{i.agenda2}}</li>
+                        <li>{{i.agenda3}}</li>
+                      
+                    </ul>
+                </div>
+                
+                <div class="VoteButtonContainer">
+                    <button style="border: none; background: #3F3D56; outline: none;" class="VoteButton" id="index_{{i.roll_no}}">
+                        Vote
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
   {% endfor %}
+    <!-- NOTA -->
+  <button class="NotaButton" style="background: transparent; border: none; outline: none; margin: 20px;" type="button" onclick="voteClick('{{contestantList.0.post}}')">
       <div class="NotaCard">
-          
           <div class="NotaCard-left">
             <div class="Nota">
               <img src="{% static 'images/NotaLogo.svg' %}" alt="Nota">
@@ -512,19 +541,18 @@ justify-content: center;
          
           <div class="CandidateCard-right">
             <div class="NotaCard-text">
-                <button style="border: none;background: transparent;"  type="button" onclick="voteClick('{{contestantList.0.post}}')">
-                      <div class="NotaName">NONE OF THE ABOVE</div>
-                    </button>
-              </div>
+              <div class="NotaName">NONE OF THE ABOVE</div>
+            </div>
           </div>
       </div>
+  </button>
 </div>
 <div style="width: 100%; padding: 20px; box-sizing: border-box;">
-  <form method="post" >
+  <form method="post" onsubmit="return validateForm()">
     {% csrf_token %}
   <div class="SubmitButtonContainer">
     <input type="hidden" name="choice" id="res">
-    <button class="SubmitButton" id="next-btn" type="submit" >
+    <button style="border: none; background: #3f3d56; outline: none;" class="SubmitButton" id="next-btn" type="submit">
         Submit
     </button>
 </div>
@@ -533,6 +561,7 @@ justify-content: center;
   <script>
     function voteClick(the_chosen_one) {
       document.getElementById("res").value = the_chosen_one;
+      document.querySelector('.NotaCard').classList.toggle('active');
     }
   </script>
 {% endblock content %}
@@ -554,28 +583,30 @@ justify-content: center;
             button.innerText='Vote'
           }
         button.addEventListener('click', () => {
-          button.innerText = button.innerText === "Vote" ? "Unvote" : "Vote";
+          if(button.innerText === "Vote"){
+            button.innerText = "Unvote";
             const selectedCandidateId = button.id.replace('index_', ''); 
             document.getElementById("res").value = selectedCandidateId; 
+          }
+          else{
+            button.innerText = "Vote";
+            document.getElementById("res").value = undefined; 
+          }
+            
         })
     });
 
-    $(document).ready(function () {
-        $("#next-btn").click(async function (e) {
-            document.getElementById('next-btn').innerHTML = '<div class="mt-1 lds-dual-ring"></div>';
-        });
-    });
 
-    $(document).ready(function () {
-        let selected_new = '{{selected}}';
-        var res = selected_new.split(" ");
-        for (var i = 1; i < res.length; i++) {
-            if (res[i] == "NOTA") {
-                res[i] = "nota";
-            }
-            $("#" + res[i]).trigger("click");
+$(document).ready(function () {
+    let selected_new = '{{selected}}';
+    var res = selected_new.split(" ");
+    for (var i = 1; i < res.length; i++) {
+        if (res[i] == "NOTA") {
+            res[i] = "nota";
         }
-    });
+        $("#" + res[i]).trigger("click");
+    }
+});
 
     const seeAgendaButtons = document.querySelectorAll('.seeAgenda');
 
@@ -606,6 +637,17 @@ justify-content: center;
             candidateCard.classList.toggle("expandedcard");
         });
     });
+
+    function validateForm(){
+        if(document.getElementById("res").value === ""){
+            document.querySelector('.alertMsg').style.display = 'block';
+            setTimeout(() => {
+                document.querySelector('.alertMsg').style.display = 'none';
+            }, 3000);
+            return false;
+        }
+        return true;
+    }
 
 </script>
 
