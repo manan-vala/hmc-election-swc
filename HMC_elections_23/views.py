@@ -188,6 +188,7 @@ def vote(request, post="default"):
     # Get voter
     try:
         voter = Voter.objects.get(email=request.user.username)
+        print(voter)
     except:
         voter = Voter.objects.get(roll_no=request.user.last_name)
 
