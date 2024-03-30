@@ -446,7 +446,7 @@ justify-content: center;
 
 @media (max-width: 900px) {
   .NotaCard{
-    width: 90%;
+    width: 100%;
     height: 200px;
   }
   .NotaCard img{
@@ -560,8 +560,16 @@ justify-content: center;
 </div>
   <script>
     function voteClick(the_chosen_one) {
-      document.getElementById("res").value = the_chosen_one;
+      voteButtons.forEach(btn => {
+              btn.innerText = "Vote";
+            });
       document.querySelector('.NotaCard').classList.toggle('active');
+      if(document.querySelector('.NotaCard').classList.contains('active')){
+        document.getElementById("res").value = the_chosen_one;
+      }
+      else{
+        document.getElementById("res").value = '';
+      }
     }
   </script>
 {% endblock content %}
@@ -577,20 +585,28 @@ justify-content: center;
     
     voteButtons.forEach(button => {
       if(dataArray[slug]==="voted"){
+        console.log(dataArray);
             button.innerText = 'Voted'
+          }
+          if(dataArray[slug]=='nota'){
+            document.querySelector('.NotaCard').classList.add('active');
           }
           if(dataArray[slug]=='nota'|| dataArray[slug]=='inactive'){
             button.innerText='Vote'
           }
         button.addEventListener('click', () => {
           if(button.innerText === "Vote"){
+            voteButtons.forEach(btn => {
+              btn.innerText = "Vote";
+            });
+            document.querySelector('.NotaCard').classList.remove('active');
             button.innerText = "Unvote";
             const selectedCandidateId = button.id.replace('index_', ''); 
             document.getElementById("res").value = selectedCandidateId; 
           }
           else{
             button.innerText = "Vote";
-            document.getElementById("res").value = undefined; 
+            document.getElementById("res").value = ""; 
           }
             
         })

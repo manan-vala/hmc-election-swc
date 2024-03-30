@@ -175,9 +175,9 @@
 <div class="container" style="margin-top:15px;">
     <div class="container-text">Confirm Your Candidates</div>
     {% if post == "default" %}
-    <form method="post" id="submit_form" action="./vote_final">
+    <form method="post" id="submit_form" action="/hmc_elections/vote_final">
         {% else %}
-        <form method="post" id="submit_form" action="../vote_final">
+        <form method="post" id="submit_form" action="/hmc_elections/vote_final">
             {% endif %}
             {% csrf_token %}
             <div class="candidates-list">
