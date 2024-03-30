@@ -247,8 +247,7 @@ def vote(request, post="default"):
         hostel=voter.hostel, post=selected)
     data = {}
 
-    for position in positions:
-        count=count+1
+    for position in positions:  
         voted_for = request.session.get(position.slug)
         if voted_for == 'NOTA':
             data[position.slug] = 'nota'
@@ -281,7 +280,7 @@ def enterPrivKey(request):
                     contestant=Stat.objects.create(contestant=value,no_of_vote=0,hostel=vote.hostel,position=Position.objects.get(slug=key))
                 contestant.no_of_vote+=1
                 contestant.save()
-        return redirect('enterprivatekey')
+        return redirect('view_result')
     else:
        return render(request, 'enterkey.html')
 
