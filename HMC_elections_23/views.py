@@ -70,6 +70,8 @@ def upload_voters(request):
             reader = csv.reader(codecs.iterdecode(uploaded_file, 'utf-8'))
 
             # Name, Roll No, Email
+            error_messages = []  # List to store error messages
+
             for row in reader:
                 # Create a new Voter object for each row
                 email = row[2]
@@ -81,11 +83,17 @@ def upload_voters(request):
                     voter = Voter(name=row[0], email=email, roll_no=row[1], hostel=Hostel.objects.get(
                     name=selected_hostel), is_voted=False, department="x", degree="y")
                     voter.save()
-                    return render(request, 'thankyou.html', {'message': "Voters of "+selected_hostel + " Uploaded Successfully!!"})
                 except Exception as e:
-                    print(e)
-                    print(row[0], email, row[1], selected_hostel)
-                    return render(request, 'error.html', {'message': f"{e}"})
+                    error_messages.append(f"Error saving {row[0]}: {e}")
+
+            # After processing all rows, check if there were any errors
+            if error_messages:
+                # If there were errors, render the error template with all error messages
+                return render(request, 'error.html', {'messages': error_messages})
+            else:
+                # If no errors occurred, render the success template
+                return render(request, 'thankyou.html', {'message': "Voters of "+selected_hostel + " Uploaded Successfully!!"})
+
 
    
         
