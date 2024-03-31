@@ -174,9 +174,9 @@ MEDIA_URL=f'{BASE_URL}/media/'
 
 
 STATIC_URL = f'{BASE_URL}/static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 import os
-STATICFILES_DIRS=[os.path.join(BASE_DIR,"static"),]
+#STATICFILES_DIRS=[os.path.join(BASE_DIR,"static"),]
 
 
 # Default primary key field type
