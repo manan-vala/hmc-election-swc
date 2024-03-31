@@ -10,4 +10,5 @@ COPY ./requirements_prod.txt requirements.txt
 RUN pip3 install -r requirements.txt
 RUN pip3 install gunicorn
 COPY . .
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "15" ,"HMC_elections.wsgi"]
+CMD ["sh","scripts/migrate_and_run"]
+#CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "15" ,"HMC_elections.wsgi"]
