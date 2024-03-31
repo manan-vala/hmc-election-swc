@@ -585,11 +585,8 @@ justify-content: center;
     
     voteButtons.forEach(button => {
       if(dataArray[slug]==="voted"){
-            if(sessionStorage.getItem('voted')){
-              const selectedCandidateId = sessionStorage.getItem(dataArray[slug]);
-              console.log(selectedCandidateId);
+              const selectedCandidateId = sessionStorage.getItem(slug);
               document.getElementById(`index_${selectedCandidateId}`).innerText = 'Voted';
-            }
           }
           if(dataArray[slug]=='nota'){
             document.querySelector('.NotaCard').classList.add('active');
@@ -605,7 +602,7 @@ justify-content: center;
             document.querySelector('.NotaCard').classList.remove('active');
             button.innerText = "Unvote";
             const selectedCandidateId = button.id.replace('index_', '');
-            sessionStorage.setItem(dataArray[slug], selectedCandidateId);
+            sessionStorage.setItem(slug, selectedCandidateId);
             document.getElementById("res").value = selectedCandidateId; 
           }
           else{
