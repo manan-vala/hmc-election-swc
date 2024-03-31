@@ -531,7 +531,7 @@ justify-content: center;
     </div>
   {% endfor %}
     <!-- NOTA -->
-  <button class="NotaButton" style="background: transparent; border: none; outline: none; margin: 20px;" type="button" onclick="voteClick('{{contestantList.0.post}}')">
+  <button class="NotaButton" style="background: transparent; border: none; outline: none; margin: 20px;" type="button" onclick="voteClick('{{selected}}')">
       <div class="NotaCard">
           <div class="NotaCard-left">
             <div class="Nota">
@@ -575,6 +575,8 @@ justify-content: center;
 {% endblock content %}
 
 {% block vote_js %}
+
+
 
 <script>
     const voteButtons = document.querySelectorAll(".VoteButton");

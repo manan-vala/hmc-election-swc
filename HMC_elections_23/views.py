@@ -207,6 +207,7 @@ def vote(request, post="default"):
     for position in positions:
         if position.slug == post:
             selected = position
+    
 
     if request.method == "POST":
         try:
@@ -264,7 +265,7 @@ def vote(request, post="default"):
         else:
             data[position.slug] = 'voted'
         jsonData=json.dumps(data)
-    return render(request, "vote.html", {'positions': positions, 'defaultPosition': positions[0].slug, 'selected': selected.name, 'data': data,'jsonData':jsonData, 'contestantList': contestantList, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
+    return render(request, "vote.html", {'positions': positions, 'selected': selected.name, 'data': data,'jsonData':jsonData, 'contestantList': contestantList, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
 
 
 def logout(request):
