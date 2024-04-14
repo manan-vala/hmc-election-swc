@@ -30,7 +30,10 @@
 
 
     }
-
+    button:focus{
+      outline: none;
+      background: transparent;
+    }
     .menu-icon {
       display: block;
       position: absolute;
@@ -289,6 +292,10 @@
     }
 
     @media (max-width: 500px) {
+      .candidate-details-container {
+      flex: 1;
+      padding: 10px 10px;
+      }
       .candidate-domain-name {
         font-size: 1rem;
         padding: 10px 25px;
