@@ -7,7 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300&display=swap" rel="stylesheet">
-    
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
  
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
@@ -21,19 +23,33 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
     
 </head>
 <style>
-    body {
+    body{
     margin: 0;
-    padding: 0;
+  /* display: flex;
+  flex-direction: column; */
+  display: grid;
+  grid: auto-flow dense / 50% 40px 1fr;
+  grid-template-columns: auto;
+  /* min-height: 100vh; */
+  padding: 0;
     font-family: Arial, sans-serif;
+ 
+
 }
+
+ 
 .instruction-header img{
     height:4vh;
    margin-top: 20px;
    margin-left: 3%;
 }
 .instruction-container {
-    display: flex;
-    flex-wrap: wrap;
+    /* display: flex;
+    flex-wrap: wrap; */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
     justify-content: center;
     padding: 0px 15px;
     padding-bottom: 5vh;
@@ -50,7 +66,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
 
 .instruction-login img {
     max-width: 100%;
-    height: auto;
+    /* height: auto; */
     border-radius: 8px;
     
 }
@@ -63,7 +79,9 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
 }
 
 .instruction-content {
-    flex: 0 0 45%;
+    /* flex: 0 0 45%; */
+    display: grid;
+    grid-template-columns: auto;
     text-align: left;
     font-family: 'Nunito', sans-serif;
    
@@ -73,6 +91,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
 }
 .instruction-content p {
     font-weight: 500; 
+    padding-right: 4em;
 }
 .instruction-checkbox-container {
     text-align: left;
@@ -92,7 +111,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
     padding: 10px 20px; 
     font-size: 2rem; 
     border: none;
-    width: 100%;
+    width: 90%;
     max-width: 640px; 
     margin: 0 auto; 
     box-sizing: border-box;
@@ -100,6 +119,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
     color: white;
     cursor: pointer;
     border-radius: 5px;
+   align-self: center;
 
 }
 
@@ -109,7 +129,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
     font-size: 2rem; 
     background-color: #fbfafd; 
     color: rgb(0, 0, 0);
-    width: 100%; 
+    width: 90%; 
     max-width: 640px; 
     margin: 0 auto; 
     box-sizing: border-box;
@@ -128,6 +148,9 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
     align-items: center;
     align-self: flex-end;
     width: 100%;
+    bottom: 0;
+    position: relative;
+    bottom: 0;
 }
 
 /* Styles for the SWC logo section */
@@ -234,14 +257,24 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
 @media screen and (max-width: 768px) {
 
     .instruction-container {
-        flex-direction: column; 
+        
+        display: grid;
+        
+        grid-template-columns: 1fr;
         align-items: center;
         padding-bottom: 25%;
     
         
     }
 
-    .instruction-login,.instruction-header ,.instruction-topic,.instruction-content, .instruction-checkbox-container, .instruction-login-btn, .instruction-home-btn,.toastes{
+    .instruction-login,.instruction-topic,.instruction-content, .instruction-checkbox-container, .instruction-login-btn, .instruction-home-btn,.toastes{
+        width: 100%;
+        text-align: center;
+       
+        box-sizing: border-box;
+        
+    }
+    .instruction-header {
         width: 100%;
         text-align: left;
        
@@ -249,13 +282,6 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
         
     }
  
-}
-body{
-    margin: 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-
 }
 
 </style>
