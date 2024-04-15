@@ -612,7 +612,7 @@ justify-content: center;
   <div class="SubmitButtonContainer">
     <input type="hidden" name="choice" id="res">
     <div class="buttons">
-      {% if prev != "" %}
+      {% if prev != "" and request.session.FinalVote != 'done' %}
       <button type="button" class="PreviousButton" id="prev-btn">Previous Domain</button>
       {% endif %}
       <button style="border: none; background: #3f3d56; outline: none;" class="SubmitButton" id="next-btn" type="submit">
@@ -633,6 +633,7 @@ justify-content: center;
         document.getElementById("res").value = the_chosen_one;
       }
       else{
+        dataArray[slug] = 'inactive';
         document.getElementById("res").value = '';
       }
     }
@@ -664,6 +665,9 @@ justify-content: center;
     if(FinalVote === slug){
       nextBtn.innerText = 'Finish voting'
     }
+    else if(FinalVote === 'done'){
+      nextBtn.innerText = 'Save'
+    }
     else{
       nextBtn.innerText = 'Next'
     }
@@ -691,6 +695,7 @@ justify-content: center;
           }
           else{
             button.innerText = "Vote";
+            dataArray[slug] = 'inactive';
             document.getElementById("res").value = ""; 
           }
             
