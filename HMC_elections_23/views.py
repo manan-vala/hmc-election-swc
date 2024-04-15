@@ -196,7 +196,6 @@ def vote(request, post="default"):
     # Get voter
     try:
         voter = Voter.objects.get(email=request.user.username)
-        print(voter)
     except:
         voter = Voter.objects.get(roll_no=request.user.last_name)
 
@@ -204,10 +203,14 @@ def vote(request, post="default"):
 
     # Get selected post
     selected = positions[0]
+    prev = ""
     for position in positions:
         if position.slug == post:
             selected = position
-    
+    for position in positions:
+        if position.slug == selected.slug:
+            break
+        prev = position.slug
 
     if request.method == "POST":
         try:
@@ -219,16 +222,22 @@ def vote(request, post="default"):
             request.session[selected.slug] = "NOTA"
         else:
             try:
-                cont = Contestant.objects.get(
-                    hostel=voter.hostel, post=selected, roll_no=choice)
+                cont = Contestant.objects.get(hostel=voter.hostel, post=selected, roll_no=choice)
             except Exception as e:
                 print(e)
                 print(f"1 {voter.hostel}{selected}{choice}")
                 return redirect('vote')
             request.session[selected.slug] = cont.roll_no
 
+        count = 0
+        total_positions = Position.objects.count()
+        request.session['FinalVote'] = "VotingPending"
         for position in positions:
+            if request.session.get(position.slug):
+                count +=1
             if not request.session.get(position.slug):
+                if(count == total_positions-1):
+                    request.session['FinalVote'] = position.slug
                 return redirect('named_vote', position.slug)
         categories = ReviewCategories.objects.all()
         cats = []
@@ -265,7 +274,7 @@ def vote(request, post="default"):
         else:
             data[position.slug] = 'voted'
         jsonData=json.dumps(data)
-    return render(request, "vote.html", {'positions': positions, 'selected': selected.name, 'data': data,'jsonData':jsonData, 'contestantList': contestantList, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL})
+    return render(request, "vote.html", {'positions': positions, 'selected': selected.name, 'data': data,'jsonData':jsonData, 'contestantList': contestantList, 'media_root': MEDIA_ROOT, 'media_url': MEDIA_URL, 'prev': prev})
 
 
 def logout(request):

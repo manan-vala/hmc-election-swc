@@ -30,7 +30,10 @@
 
 
     }
-
+    button:focus{
+      outline: none;
+      background: transparent;
+    }
     .menu-icon {
       display: block;
       position: absolute;
@@ -56,7 +59,7 @@
       flex-direction: column;
       box-sizing: border-box;
       background-color: #D8E9E8;
-      padding: 25px 15px;
+      padding: 25px 0px;
       overflow-y: hidden;
       position: sticky;
       top: 0;
@@ -83,16 +86,16 @@
     }
 
     .candidate-vote {
-      padding: 0px 30px;
+      padding: 10px 50px;
+      margin: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .candidate-vote img {
-      max-width: 100%;
-
-      margin-top: 5;
-
+      max-width: 80%;
       margin-bottom: 30px;
-
     }
 
     .candidate-domains {
@@ -105,10 +108,11 @@
 
     .candidate-domains div {
       width: 100%;
-      color: rgb(50, 48, 48);
+      color: rgba(0, 0, 0, 0.505);
+      padding: 0 50px;
       text-decoration: none;
       padding-bottom: 5%;
-      font-size: 2rem;
+      font-size: 1.3rem;
 
     }
 
@@ -116,17 +120,47 @@
       border: none;
       display: flex;
       align-items: center;
-      background-color: transparent;
-      margin-bottom: 10px;
-      font-weight: 500;
-      font-size: 1.5rem;
+      outline: none;
+      border: none;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 1.4rem;
       width: 100%;
       color: black;
-      background-color: #62E5B7;
-      padding: 10px 30px 10px 30px;
-      border-radius: 10px;
+      /* background-color: #62E5B7; */
+      padding: 5px 50px;
+      /* border-radius: 10px; */
       text-decoration: none;
 
+    }
+    .candidate-domain-name:hover{
+      color: rgb(0, 169, 126);
+    }
+    .candidate-domain-name.active {
+      border-left: 5px solid rgb(0, 169, 126);
+      /* border-radius: 10px; */
+      color: rgb(0, 169, 126);
+    }
+    .voted {
+      
+      justify-content: space-between;
+    }
+    .voted div{
+      padding: 0;
+      color: black;
+      text-align: start;
+    }
+    .voted img {
+      width: 23px;
+      height: 23px;
+      margin-right: 20px;
+    }
+
+
+    .social-media{
+      width: 100%;
+      margin-top: auto;
+      padding: 0 50px;
     }
 
     .candidates-icons {
@@ -136,9 +170,8 @@
       background-color: #F0FFFA;
       border-radius: 7px;
       display: flex;
-    flex-direction: column;
-    
-    align-items: center;
+      flex-direction: column; 
+      align-items: center;
 
     }
 
@@ -163,14 +196,15 @@
     .candidate-follow {
       display: flex;
       width: 100%;
+      font-weight: 600;
       margin: 15px 0px;
-      font-size: 1.8rem;
+      color: #00000071;
+      font-size: 1.2rem;
     }
 
     .candidate-details-container {
 
       flex: 1;
-
       padding: 30px 30px;
     }
 
@@ -238,33 +272,40 @@
         font-weight: 500;
         font-size: 1.5rem;
         color: black;
-        padding: 10px 25px;
+        padding: 10px 30px;
         text-decoration: none;
 
       }
 
+      .candidate-domains div{
+        padding: 10px 30px;
+      }
+      .voted{
+        justify-content: flex-start;
+        gap: 50px;
+      }
+      .voted div{
+        padding: 0;
+      }
+
 
     }
-
-    .active {
-      border-left: 5px solid #004E4F;
-    }
-
-    .voted {
-
-      border-radius: 10px 10px 10px 10px;
-      background-color: #00A97E;
-    }
-
-
-
 
     @media (max-width: 500px) {
+      .candidate-details-container {
+      flex: 1;
+      padding: 10px 10px;
+      }
       .candidate-domain-name {
         font-size: 1rem;
         padding: 10px 25px;
       }
-
+      .candidate-domains div{
+        padding: 10px 25px;
+      }
+      .voted div{
+        padding: 0;
+      }
       .candidate-follow {
 
         font-size: 1.2rem;
@@ -301,40 +342,47 @@
     </div>
     <div class="candidate-domains">
       <div>Positions</div>
-      {% for position in positions %}
-      {% if position.name == selected %}
-      <!-- Selected -->
-      <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
-        class="candidate-domain-name active">{{position.short}}</button>
-      {% elif data|get_item:position.slug == "inactive" %}
-      <!-- Inactive -->
-      <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
-        class="candidate-domain-name   null ">{{position.short}}</button>
-      {% elif data|get_item:position.slug == "nota" %}
-      <!-- NOTA -->
-      <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
-        class="candidate-domain-name  voted">{{position.short}}</button>
-      {% elif data|get_item:position.slug == "voted" %}
-      <!-- Voted -->
-      <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
-        class="candidate-domain-name   voted">{{position.short}}</button>
-      {% endif %}
-      {% endfor %}
-
-
-
+        {% for position in positions %}
+        {% if position.name == selected %}
+        <!-- Selected -->
+        <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
+          class="candidate-domain-name active">{{position.short}}
+          </button>
+        {% elif data|get_item:position.slug == "inactive" %}
+        <!-- Inactive -->
+        <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
+          class="candidate-domain-name   null ">{{position.short}}</button>
+        {% elif data|get_item:position.slug == "nota" %}
+        <!-- NOTA -->
+        <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
+          class="candidate-domain-name  voted">
+          <div>{{position.short}}</div>
+          <img src="{% static 'images/check-icon.svg' %}" alt="check-icon">
+        </button>
+        {% elif data|get_item:position.slug == "voted" %}
+        <!-- Voted -->
+        <button onclick="hamClick('{{position.slug}}')" id="ham-{{forloop.counter}}"
+          class="candidate-domain-name   voted">
+          <div>{{position.short}}</div>
+          <img src="{% static 'images/check-icon.svg' %}" alt="check-icon">
+        </button>
+        {% endif %}
+        {% endfor %}
 
     </div>
-    <div class="candidate-follow">Follow us</div>
-    <div class="candidates-icons">
-      <a href="https://swc.iitg.ac.in/swc"><img src="{% static 'images/swc.png' %}"></a>
-      <div class="candidate-icons-social">
-        <a href="https://www.instagram.com/swc_iitg/"><img src="{% static 'images/instagram.png' %}"></a>
-        <a href="https://www.linkedin.com/company/student-s-web-committee-iitg?originalSubdomain=in"><img
-            src="{% static 'images/linkedin-in.png' %}"></a>
-        <a href="https://twitter.com/swciitghy"><img src="{% static 'images/x-twitter.png' %}"></a>
+    <div class="social-media">
+      <div class="candidate-follow">Follow us</div>
+      <div class="candidates-icons">
+        <a href="https://swc.iitg.ac.in/swc"><img src="{% static 'images/swc.png' %}"></a>
+        <div class="candidate-icons-social">
+          <a href="https://www.instagram.com/swc_iitg/"><img src="{% static 'images/instagram.png' %}"></a>
+          <a href="https://www.linkedin.com/company/student-s-web-committee-iitg?originalSubdomain=in"><img
+              src="{% static 'images/linkedin-in.png' %}"></a>
+          <a href="https://twitter.com/swciitghy"><img src="{% static 'images/x-twitter.png' %}"></a>
+        </div>
       </div>
     </div>
+ 
 
   </div>
   <div class="menu-icon" onclick="toggleContainer()">

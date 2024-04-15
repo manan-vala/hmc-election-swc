@@ -80,8 +80,7 @@ text-decoration: none;
     height: 100%;
     border-radius: 3%;
     display: flex;
-    
-align-items: center;
+    align-items: center;
 }
 
 .CandidateCard-right{
@@ -96,7 +95,6 @@ box-sizing: border-box;
     height: 100%;
     width: 100%;
     display: flex;
- 
     box-sizing: border-box;
     flex-direction: column;
     justify-content: space-between;
@@ -106,8 +104,7 @@ box-sizing: border-box;
 
 .CandidateCard-name{
   
-    width: 80%;
-  
+    width: 90%;
     word-wrap: break-word;
     display: flex;
     flex-direction: column;
@@ -150,33 +147,61 @@ font-size: 1.5rem;
 }
 
 .VoteButton{
-    width: 75%;
+    width: 90%;
     text-align: center;
     height:auto;
     background: #3F3D56;
     color: white; 
-    font-size: 1.2rem; 
+    font-size: 1.5rem; 
     font-family: Nunito; 
-    font-weight: 500;
+    font-weight: 600;
     outline: none;
     border: none;
-    padding: 3%;
+    padding: 2% 3%;
     border-radius: 10px;
     cursor: pointer;
 }
+.buttons{
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+.PreviousButton{
+  width: 45%;
+  max-width: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height:50px;
+  font-size: 1.5rem; 
+  font-family: Nunito; 
+  font-weight: 600;
+  outline: none;
+  border: 2px solid #3F3D56;
+  padding: 2%;
+  border-radius: 10px;
+  cursor: pointer;
+}
 
 .SubmitButton{
-    width: 75%;
+    width: 45%;
+    max-width: 350px;
     text-align: center;
-    height:auto;
+    display: flex;
+  align-items: center;
+  justify-content: center;
+    height:50px;
     background: #3F3D56;
     color: white; 
-    font-size: 1.2rem; 
+    font-size: 1.5rem; 
     font-family: Nunito; 
-    font-weight: 500;
+    font-weight: 600;
     outline: none;
     border: none;
-    padding: 3%;
+    padding: 2%;
     border-radius: 10px;
     cursor: pointer;
 }
@@ -187,12 +212,10 @@ font-size: 1.5rem;
   justify-content: center;
 }
 }
-
-
 .expandedcard{
    
     width: 100%;
-    height: 350px;
+    height: auto;
     display: flex;
 
     box-shadow: 1px 1px 14px rgba(127.08, 127.08, 127.08, 0.25);
@@ -201,7 +224,7 @@ font-size: 1.5rem;
 .expandedcard img{
 width: 100%;
     border-radius:0 ;
-height: 300px;
+max-height: 300px;
    
     transform: none;
    
@@ -213,6 +236,7 @@ height: 300px;
     font-size: 1rem; 
     font-family: Nunito; 
     font-weight: 400; 
+    display: block;
     word-wrap: break-word;
    padding: 0px;
    box-sizing: border-box;
@@ -220,11 +244,10 @@ height: 300px;
 }
 
 .expandedcard .CandidateCard-left{
-    width: 25%;
+    width: 35%;
     border-top-left-radius: 10px;
-
     box-sizing: border-box;
-    height: 100%;
+    height: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -234,6 +257,7 @@ height: 300px;
 
 .expandedcard .CandidateCard-right{
     width: 80%;
+    height: auto;
     padding: 0px 0px;
 }
 
@@ -250,16 +274,13 @@ height: 300px;
 }
 
 .VoteButtonContainer{
-   
-    width: 80%;
+   margin-top: auto;
+    width: 90%;
 }
 .SubmitButtonContainer{
-   
-   width: 80%;
-   max-width: 300px;
+   width: 100%;
 }
 .expandedcard .VoteButtonContainer{
-  
     width: 100%;
     display: flex;
     justify-content: flex-end;
@@ -276,13 +297,17 @@ height: 300px;
     padding: 20px;
     margin-left: 0%;
     box-sizing: border-box;
-    align-items: center;
 }
 
 .expandedcard .Agenda{
   display: flex;
     width: 100%;
-
+}
+.expandedcard .AgendaContainer{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .expandedcard .AgendaTop{
@@ -299,8 +324,8 @@ box-sizing: border-box;
 .AgendaTop div{
   font-size: 1.5rem;
     font-family: Nunito; 
-    font-weight: 500;
-    padding: 10px 0px;
+    font-weight: 700;
+    padding-bottom: 10px;
 }
 
 
@@ -313,7 +338,8 @@ box-sizing: border-box;
 
 .Agenda ul{
     list-style-type:decimal;
-    font-size: 1rem;
+    font-weight: 500;
+    font-size: 1.1rem;
 }
 
 .CandidateAgenda img{
@@ -344,6 +370,13 @@ box-sizing: border-box;
     align-items: center;
     padding: 10px;
     box-sizing: border-box;
+}
+
+.NotaButton{
+  background: transparent;
+   border: none;
+    outline: none;
+     margin: 20px;
 }
 
 @media (min-width: 2000px) {
@@ -400,7 +433,7 @@ width: auto;
 
 .NotaCard-left{
  
-  width: 50%;
+  width: 30%;
   background: #3F3D56;
   height: 100%;
   border-radius: 3%;
@@ -409,11 +442,9 @@ width: auto;
 
 
 .NotaCard img{
-  
+  transform: translateX(40px);
   border-radius: 50%;
   background: white;
-  width: 175px;
-  height: 175px;
   padding: 1%;
 
 }
@@ -437,9 +468,9 @@ justify-content: center;
   text-align: center;
   width: 60%;
   color: black; 
-  font-size: 1.5rem; 
+  font-size: 1.7rem; 
   font-family: Nunito; 
-  font-weight: 600; 
+  font-weight: 700; 
   word-wrap: break-word;
 }
 
@@ -456,6 +487,33 @@ justify-content: center;
 .NotaName{
   font-size: 1rem;
 }
+}
+
+@media (max-width: 600px){
+  .PreviousButton{
+  width: 100%;
+  font-size: 1.2rem; 
+
+}
+
+.SubmitButton{
+    width: 100%;
+    font-size: 1.2rem; 
+}
+
+.NotaButton{
+  width: 90%;
+}
+
+.buttons{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
 }
 
 </style>
@@ -506,19 +564,20 @@ justify-content: center;
                         <img style="margin-top: 2%; margin-left:1%;" src="{% static 'images/rightArrow.svg' %}" alt="rightArrow">
                     </div>
                 </div>
-                <div class="AgendaTop">
-                    <div >Agenda</div>
-                    <img class="backButton" src="{% static 'images/backButton.svg' %}" alt="backButton">
+                <div class="AgendaContainer">
+                    <div class="AgendaTop">
+                      <div >Agenda</div>
+                      <img class="backButton" src="{% static 'images/backButton.svg' %}" alt="backButton">
+                  </div>
+                  <div class="Agenda">
+                      <ul>
+                          <li>1. {{i.agenda1}}</li>
+                          <li>2. {{i.agenda2}}</li>
+                          <li>3. {{i.agenda3}}</li>
+                      </ul>
+                  </div>
                 </div>
-                <div class="Agenda">
-                    
-                    <ul>
-                        <li>{{i.agenda1}}</li>
-                        <li>{{i.agenda2}}</li>
-                        <li>{{i.agenda3}}</li>
-                      
-                    </ul>
-                </div>
+ 
                 
                 <div class="VoteButtonContainer">
                     <button style="border: none; background: #3F3D56; outline: none;" class="VoteButton" id="index_{{i.roll_no}}">
@@ -531,7 +590,7 @@ justify-content: center;
     </div>
   {% endfor %}
     <!-- NOTA -->
-  <button class="NotaButton" style="background: transparent; border: none; outline: none; margin: 20px;" type="button" onclick="voteClick('{{selected}}')">
+  <button class="NotaButton" type="button" onclick="voteClick('{{selected}}')">
       <div class="NotaCard">
           <div class="NotaCard-left">
             <div class="Nota">
@@ -552,9 +611,15 @@ justify-content: center;
     {% csrf_token %}
   <div class="SubmitButtonContainer">
     <input type="hidden" name="choice" id="res">
-    <button style="border: none; background: #3f3d56; outline: none;" class="SubmitButton" id="next-btn" type="submit">
-        Submit
-    </button>
+    <div class="buttons">
+      {% if prev != "" %}
+      <button type="button" class="PreviousButton" id="prev-btn">Previous Domain</button>
+      {% endif %}
+      <button style="border: none; background: #3f3d56; outline: none;" class="SubmitButton" id="next-btn" type="submit">
+          Next 
+      </button>
+    </div>
+ 
 </div>
 </form>
 </div>
@@ -584,7 +649,24 @@ justify-content: center;
     const currentUrl = window.location.href;
     const urlParts = currentUrl.split('/');
     const slug = urlParts[urlParts.length - 1];
-    
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    if(prevBtn){
+      prevBtn.addEventListener('click', () => {
+      window.location.href =  '{{prev}}';
+    });
+    }
+  
+    var FinalVote  = "{{ request.session.FinalVote }}";
+    console.log(FinalVote);
+    console.log(slug);
+    if(FinalVote === slug){
+      nextBtn.innerText = 'Finish voting'
+    }
+    else{
+      nextBtn.innerText = 'Next'
+    }
     voteButtons.forEach(button => {
       if(dataArray[slug]==="voted"){
               const selectedCandidateId = sessionStorage.getItem(slug);
@@ -661,7 +743,13 @@ $(document).ready(function () {
         
         if(document.getElementById("res").value === ""){
             if(dataArray[slug] === 'voted'){
-              document.querySelector('.alertMsgText h2').innerText = 'You have already vote for this position'
+              const selectedCandidateId = sessionStorage.getItem(slug);
+              document.getElementById("res").value = selectedCandidateId;
+              return true;
+            }
+            else if(dataArray[slug]=== 'nota'){
+              document.getElementById("res").value = '{{selected}}';
+              return true;
             }
             else{
               document.querySelector('.alertMsgText h2').innerText = 'Please select a candidate to vote or select NOTA'
@@ -672,10 +760,10 @@ $(document).ready(function () {
             }, 3000);
             return false;
         }
+        console.log(dataArray);
         return true;
     }
 
 </script>
 
 {% endblock vote_js %}
-
