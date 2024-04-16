@@ -625,9 +625,11 @@ justify-content: center;
 </div>
   <script>
     function voteClick(the_chosen_one) {
-      voteButtons.forEach(btn => {
+      if(voteButtons){
+        voteButtons.forEach(btn => {
               btn.innerText = "Vote";
             });
+      }
       document.querySelector('.NotaCard').classList.toggle('active');
       if(document.querySelector('.NotaCard').classList.contains('active')){
         document.getElementById("res").value = the_chosen_one;
@@ -671,17 +673,18 @@ justify-content: center;
     else{
       nextBtn.innerText = 'Next'
     }
+    if(dataArray[slug]==="voted"){
+        const selectedCandidateId = sessionStorage.getItem(slug);
+        document.getElementById(`index_${selectedCandidateId}`).innerText = 'Voted';
+    }
+    if(dataArray[slug]=='nota'){
+      document.querySelector('.NotaCard').classList.add('active');
+    }
+   
     voteButtons.forEach(button => {
-      if(dataArray[slug]==="voted"){
-              const selectedCandidateId = sessionStorage.getItem(slug);
-              document.getElementById(`index_${selectedCandidateId}`).innerText = 'Voted';
-          }
-          if(dataArray[slug]=='nota'){
-            document.querySelector('.NotaCard').classList.add('active');
-          }
-          if(dataArray[slug]=='nota'|| dataArray[slug]=='inactive'){
-            button.innerText='Vote'
-          }
+        if(dataArray[slug]=='nota'|| dataArray[slug]=='inactive'){
+        button.innerText='Vote'
+        }
         button.addEventListener('click', () => {
           if(button.innerText === "Vote"){
             voteButtons.forEach(btn => {
