@@ -14,7 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
     <title>HMC Election</title>
     
 </head>
@@ -26,11 +27,31 @@ body {
 }
 .header img{
     height:4vh;
-   margin-top: 5%;
-   margin-left: 5%;
+   margin-top: 3%;
+   margin-left: 3%;
+  
 }
 
 
+element.style {
+}
+user agent stylesheet
+div {
+    display: block;
+    unicode-bidi: isolate;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+.landingPage-topText1 {
+    width: 100%;
+    font-family: "Rubik", sans-serif;
+    font-size: 3rem;
+    margin-top: 4%;
+    font-weight: 500;
+}
 .footer {
     background-color: #D8E9E8;
     color: rgb(0, 0, 0);
@@ -134,12 +155,13 @@ body {
 
 .landingPage-topSection{
     margin: auto;
-    width: 90%; 
+    width: 100%; 
     max-height: 29%;
     height: 29%; 
     display: flex;
     justify-content:center; 
     align-items:center; 
+ 
     gap: 5%; 
 }
 
@@ -159,26 +181,15 @@ body {
 }
 
 
-.landingPage-topText1{
-    width: 100%;
-   
-    color: black; 
-    font-size: 3rem; 
-    font-family: "Inter", sans-serif;
-    font-weight: 900; 
-    word-wrap: break-word
-
-  
-}
 
 .landingPage-topText2{
     width: 100%; 
     margin-top: 4%;
     color: black; 
-    font-size: 2rem; 
-    font-family: "Inter", sans-serif;
-    font-weight: 500; 
-    word-wrap: break-word
+    font-size: 1.5rem; 
+    font-family: "Rubik", sans-serif;
+    font-weight: 400; 
+    word-wrap: break-word;
 }
 
 .landingPage-dropdownCover{
@@ -186,7 +197,7 @@ body {
     border-radius: 10px; 
     border: 2px black solid;
     margin-bottom: 16px;
-    margin-top: 8%;
+    margin-top: 7%;
 }
 
 .landingPage-dropdownCover.active{
@@ -223,7 +234,7 @@ body {
 
 
 .landingPage-select-menu{
-    width: 80%;
+    width: 100%;
     height: 15%;
     position: relative;
 }
@@ -297,7 +308,7 @@ body {
 
 
 .landingPage-loginButton{
-    width: 80%; 
+    width: 100%; 
     height: 17%;
     border-radius: 10px;
     padding: 2%;
@@ -319,8 +330,8 @@ body {
     max-width: 80%; 
     color: black; 
     font-size: 2.3rem; 
-    font-family: "Inter", sans-serif;
-    font-weight: 500; 
+    font-family: "Rubik", sans-serif;
+    font-weight: 400; 
     word-wrap: break-word; 
     text-align: center;
 }
@@ -375,6 +386,7 @@ margin-bottom: 5vh;
     font-size: 1.5rem; 
     font-family: Nunito; 
     font-weight: 400; 
+    
     word-wrap: break-word
 }
 
@@ -468,8 +480,8 @@ body{
                     <img src="{% static 'images/landingImg.svg' %}" alt="landingImg">
                 </div>
                 <div class="landingPage-topRightSection">
-                    <div class="landingPage-topText1">Enhance Your Safety Vote for <span style="color: #448E78;">Hostel</span> Excellence Today!</div>
-                    <div class="landingPage-topText2">Empowring HMC Elections 2024 IIT Guwahati</div>
+                    <div class="landingPage-topText1">Enhance Your Stay, Vote for <span style="color: #448E78;">Hostel</span> Excellence Today!</div>
+                    <div class="landingPage-topText2">Empowering HMC Elections 2024 IIT Guwahati</div>
                     
                         <div class="landingPage-select-menu">
                             <fieldset class="landingPage-dropdownCover">

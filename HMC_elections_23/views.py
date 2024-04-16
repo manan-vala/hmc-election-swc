@@ -235,6 +235,8 @@ def vote(request, post="default"):
         for position in positions:
             if request.session.get(position.slug):
                 count +=1
+                if(count == total_positions):
+                        request.session['FinalVote'] = "done"
             if not request.session.get(position.slug):
                 if(count == total_positions-1):
                     request.session['FinalVote'] = position.slug
