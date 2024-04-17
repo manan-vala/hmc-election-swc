@@ -216,7 +216,7 @@ def vote(request, post="default"):
             choice = request.POST['choice']
             
         except:
-            return redirect('named_vote',positions[0].slug)
+            return redirect('vote')
         if choice == selected.name:
             request.session[selected.slug] = "NOTA"
         else:
@@ -225,7 +225,7 @@ def vote(request, post="default"):
             except Exception as e:
                 print(e)
                 print(f"1 {voter.hostel}{selected}{choice}")
-                return redirect('named_vote',positions[0].slug)
+                return redirect('vote')
             request.session[selected.slug] = cont.roll_no
 
         count = 0
@@ -255,7 +255,7 @@ def vote(request, post="default"):
                         cand = Contestant.objects.get(
                             hostel=voter.hostel, post=position, roll_no=voted_for)
                     except:
-                        return redirect('named_vote',positions[0].slug)
+                        return redirect('vote')
                     lis.append({'position': position, 'candidate': cand})
             pos.append(lis)
         
@@ -311,7 +311,6 @@ def enterPrivKey(request):
 def vote_final(request):
     if request.method == "POST":
         # Get voter
-        positions = Position.objects.all()
         try:
             voter = Voter.objects.get(email=request.user.username)
         except:
@@ -319,13 +318,14 @@ def vote_final(request):
         try:
             choice = request.POST['choice']
         except:
-            return redirect('named_vote',positions[0].slug)
+            return redirect('vote')
         if choice == "done":
-            # Check All Voted     
+            # Check All Voted   
+            positions = Position.objects.all()
             final_vote = {}
             for position in positions:
                 if not request.session.get(position.slug):
-                    return redirect('named_vote',positions[0].slug)
+                    return redirect('vote')
                 final_vote[position.slug] = request.session.get(position.slug)
             public_key = Setting.objects.get(key="public_key").value.encode()
             ciphertext = RSA.encrypt(
