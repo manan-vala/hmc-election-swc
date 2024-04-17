@@ -359,6 +359,6 @@ def view_result(request):
             mapping[key][user] = 0
         
         mapping[key][user] += stat.no_of_vote
-    print(mapping)
+   
     
     return render(request, "result.html", {'data': mapping, 'hostels':hostels, 'positions':positions})
