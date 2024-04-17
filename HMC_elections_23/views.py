@@ -344,6 +344,8 @@ def view_result(request):
         return HttpResponse(status=404)
     stats = Stat.objects.all()
     mapping = {}
+    hostels = Hostel.objects.all()
+    positions = Position.objects.all()
     for stat in stats:
         key = (stat.position,stat.hostel)
         try:
@@ -357,5 +359,6 @@ def view_result(request):
             mapping[key][user] = 0
         
         mapping[key][user] += stat.no_of_vote
+    print(mapping)
     
-    return render(request, "result.html", {'data':mapping})
+    return render(request, "result.html", {'data': mapping, 'hostels':hostels, 'positions':positions})
