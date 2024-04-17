@@ -146,8 +146,9 @@ AUTH_ADFS = {
 }
 
 # Configure django to redirect users to the right URL for login
+positions
 LOGIN_URL = "django_auth_adfs:login"
-LOGIN_REDIRECT_URL = "vote" 
+LOGIN_REDIRECT_URL = "vote/gs" 
 LOGOUT_REDIRECT_URL = "index" 
 
 #recaptcha secrets
