@@ -217,7 +217,7 @@ def vote(request, post="default"):
             choice = request.POST['choice']
             
         except:
-            return redirect('named_vote',positions[0])
+            return redirect('named_vote',positions[0].slug)
         if choice == selected.name:
             request.session[selected.slug] = "NOTA"
         else:
@@ -226,7 +226,7 @@ def vote(request, post="default"):
             except Exception as e:
                 print(e)
                 print(f"1 {voter.hostel}{selected}{choice}")
-                return redirect('named_vote',positions[0])
+                return redirect('named_vote',positions[0].slug)
             request.session[selected.slug] = cont.roll_no
 
         count = 0
@@ -256,7 +256,7 @@ def vote(request, post="default"):
                         cand = Contestant.objects.get(
                             hostel=voter.hostel, post=position, roll_no=voted_for)
                     except:
-                        return redirect('named_vote',positions[0])
+                        return redirect('named_vote',positions[0].slug)
                     lis.append({'position': position, 'candidate': cand})
             pos.append(lis)
         
@@ -320,13 +320,13 @@ def vote_final(request):
         try:
             choice = request.POST['choice']
         except:
-            return redirect('named_vote',positions[0])
+            return redirect('named_vote',positions[0].slug)
         if choice == "done":
             # Check All Voted     
             final_vote = {}
             for position in positions:
                 if not request.session.get(position.slug):
-                    return redirect('vote')
+                    return redirect('named_vote',positions[0].slug)
                 final_vote[position.slug] = request.session.get(position.slug)
             public_key = Setting.objects.get(key="public_key").value.encode()
             ciphertext = RSA.encrypt(
