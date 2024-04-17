@@ -151,7 +151,7 @@ def upload_candidates(request):
                     agenda3=agenda3,
                     tagline=tagline
                 )
-                return render(request, 'thankyou.html', {'message': "Candidates Uploaded Successfully!!"})
+            return render(request, 'thankyou.html', {'message': "Candidates Uploaded Successfully!!"})
     return render(request, 'upload_candidates.html')
 # chosing and storing hostel
 def index(request):
