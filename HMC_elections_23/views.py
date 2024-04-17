@@ -187,6 +187,11 @@ def is_valid(function):
 
     return wrap
 
+@login_required
+@is_valid
+@is_election_open
+def votingScreen(request):
+    return render(request,'vote.html')
 
 
 @login_required
