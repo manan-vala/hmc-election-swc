@@ -483,9 +483,9 @@ body{
                 </div>
                 <div class="landingPage-topRightSection">
                     <div class="landingPage-topText1">Enhance Your Stay, Vote for <span style="color: #448E78;">Hostel</span> Excellence Today!</div>
-                    <div class="landingPage-topText2">Empowering HMC Elections 2024 IIT Guwahati</div>
+                    <div class="landingPage-topText2">Empowering HMC Elections 2025 IIT Guwahati</div>
                     
-                        <div class="landingPage-select-menu">
+<!--                         <div class="landingPage-select-menu">
                             <fieldset class="landingPage-dropdownCover">
                                 <legend class="landingPage-dropdownLegend">choose your hostel</legend>
                                 <div class="landingPage-select-btn">
@@ -503,11 +503,11 @@ body{
                                 {% endfor %}
                                   
                                 </ul>
-                        </div>
+                        </div> -->
                     
                         
                     <div class="loginButtonDiv">
-                        <button class="landingPage-loginButton">Login</button>
+                        <button class="landingPage-loginButton">Proceed</button>
                     </div>
                     
                 </div>
@@ -525,7 +525,7 @@ body{
                         </div>
                         <div class="landingPage-processText">
                             <div class="landingPage-processTextTop">LOGIN</div>
-                            <div class="landingPage-processTextBottom">Choose your hostel and login with your credentials.</div>
+                            <div class="landingPage-processTextBottom">Login with your credentials.</div>
                         </div>
                     </div>
                 </div>
@@ -584,40 +584,40 @@ body{
 
 </body>
 <script>
-    const optionMenu = document.querySelector(".landingPage-select-menu"),
-       selectBtn = optionMenu.querySelector(".landingPage-select-btn"),
-       options = optionMenu.querySelectorAll(".landingPage-option"),
-       sBtn_text = optionMenu.querySelector(".landingPage-sBtn-text"),
+    // const optionMenu = document.querySelector(".landingPage-select-menu"),
+       // selectBtn = optionMenu.querySelector(".landingPage-select-btn"),
+       // options = optionMenu.querySelectorAll(".landingPage-option"),
+       // sBtn_text = optionMenu.querySelector(".landingPage-sBtn-text"),
        loginBtn=document.querySelector(".landingPage-loginButton"),
-       dropdownCover=document.querySelector(".landingPage-dropdownCover"),
-       dropdownLegend=dropdownCover.querySelector(".landingPage-dropdownLegend"),
-       alertMsg=document.querySelector(".landingPage-alertMsg");
+       // dropdownCover=document.querySelector(".landingPage-dropdownCover"),
+       // dropdownLegend=dropdownCover.querySelector(".landingPage-dropdownLegend"),
+       // alertMsg=document.querySelector(".landingPage-alertMsg");
 
 
 
-selectBtn.addEventListener("click", () => {
-    optionMenu.classList.toggle("active");
-    if(dropdownCover.classList.contains("active")) dropdownCover.classList.remove("active");
-    if(dropdownLegend.classList.contains("active")) dropdownLegend.classList.remove("active");
-    if(alertMsg.style.display ==="block") alertMsg.style.display ="none";
-});  
+// selectBtn.addEventListener("click", () => {
+//     optionMenu.classList.toggle("active");
+//     if(dropdownCover.classList.contains("active")) dropdownCover.classList.remove("active");
+//     if(dropdownLegend.classList.contains("active")) dropdownLegend.classList.remove("active");
+//     if(alertMsg.style.display ==="block") alertMsg.style.display ="none";
+// });  
 
-let selectedOption;
-options.forEach(option =>{
-    option.addEventListener("click", ()=>{
-        selectedOption = option.querySelector(".landingPage-option-text").innerText;
-        sBtn_text.innerText = selectedOption;
-        optionMenu.classList.remove("active");
-    });
-});
+let selectedOption=true;
+// options.forEach(option =>{
+//     option.addEventListener("click", ()=>{
+//         selectedOption = option.querySelector(".landingPage-option-text").innerText;
+//         sBtn_text.innerText = selectedOption;
+//         optionMenu.classList.remove("active");
+//     });
+// });
 
 loginBtn.addEventListener('click',()=>{
-    if(!selectedOption){
-        alertMsg.style.display ="block";
-        dropdownCover.classList.toggle("active");
-        dropdownLegend.classList.toggle("active");
-    }
-    else  
+    // if(!selectedOption){
+    //     alertMsg.style.display ="block";
+    //     dropdownCover.classList.toggle("active");
+    //     dropdownLegend.classList.toggle("active");
+    // }
+    // else  
     window.location.href = "{% url 'login' %}";;
 
 })
