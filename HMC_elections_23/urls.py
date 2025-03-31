@@ -5,6 +5,8 @@ from . import views
 from .models import Position
 position= Position.objects.all()
 slug=position[0].slug
+# slug = "default-slug"  
+
 urlpatterns = [
     path('', views.index, name='index'),
     path('upload_voters',views.upload_voters,name="upload_voters"),

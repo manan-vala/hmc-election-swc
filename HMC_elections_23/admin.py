@@ -13,6 +13,7 @@ class ContestantCategoriesAdmin(admin.ModelAdmin):
 @admin.register(Voter)
 class VotersCategoriesAdmin(admin.ModelAdmin):
    search_fields=['email']
+   readonly_fields = ('is_voted',)
 
 
 @admin.register(ReviewCategories)

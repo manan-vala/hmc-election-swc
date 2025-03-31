@@ -334,6 +334,11 @@
 </head>
 
 <body>
+  <div class="alertMsg basemsg">
+    <div class="alertMsgText ">
+      <h2>Your Vote is Not Saved, Kindly save your vote</h2>
+    </div>
+  </div>
   <div class="candidate-container expanded">
 
 
@@ -405,7 +410,7 @@
   {% block vote_js %}
   {% endblock vote_js %}
   <script>
-    
+
       // window.addEventListener('load', function() {
       //   const defaultPosition = '{{defaultPosition}}';
       //   if (window.location.pathname.endsWith('/vote')) {
@@ -415,12 +420,14 @@
       //   }
       // }, { once: true });
     function hamClick(post) {
-      if (window.location.pathname.endsWith('/vote')) {
-        window.location.href = 'vote/' + post;
-      } else {
-        window.location.href = post;
-      }
-    };
+      setTimeout(() => {
+        if (window.location.pathname.endsWith('/vote')) {
+          window.location.href = 'vote/' + post;
+        } else {
+          window.location.href = post;
+        }
+      }, 2000);
+    }
 
     function toggleContainer() {
       const container = document.querySelector('.candidate-container');

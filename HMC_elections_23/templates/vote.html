@@ -12,6 +12,24 @@
  
 }
 
+.toastes{
+  position:fixed;
+  top:0%;
+  left: 0%;
+ display: flex;
+ justify-content: center;
+  width: 100%;
+ padding: 10px;
+ box-sizing:border-box ;
+  font-family: 'Nunito', sans-serif;
+  box-sizing: border-box;
+  background-color: #ddb14d;
+  color: white;
+  font-size: 1.5rem;
+  z-index:1 ;
+}
+
+
 .CandidateTop-left{
     color: black; 
     font-size: 2rem; 
@@ -68,8 +86,14 @@ text-decoration: none;
 
 
 .CandidateCard img{
-  width: 100%;
+  width: auto%;
     transform: translateX(40px ) ;
+
+  height: 250px;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s;
   
 }
 
@@ -505,6 +529,13 @@ justify-content: center;
   width: 90%;
 }
 
+.VoteButton {
+    width: 100%;
+    font-size: 1.2rem; 
+    padding: 2% 3%;
+    border-radius: 10px;
+}
+
 .buttons{
     display: flex;
     flex-direction: column;
@@ -549,8 +580,9 @@ justify-content: center;
 <div class="CandidateRightSide">
   <!-- list of candidates -->
   {% for i in contestantList %}
-    <div class="CandidateCard" id="{{i.roll_no}}" class="candidate">
+    <div class="CandidateCard expandedcard" id="{{i.roll_no}}" class="candidate">
         <div class="CandidateCard-left">
+<!-- efufnrif -->
             <div style="display: flex;justify-content: center; align-items: center;"><img   src="{{ i.image.url }}"
               data-src="{{ i.image.url }}" alt=""></div>
             <div class="CandidateName name_{{i.roll_no}}"><p> {{i.name}}</p></div>
@@ -567,7 +599,7 @@ justify-content: center;
                 <div class="AgendaContainer">
                     <div class="AgendaTop">
                       <div >Agenda</div>
-                      <img class="backButton" src="{% static 'images/backButton.svg' %}" alt="backButton">
+                      {% comment %} <img class="backButton" src="{% static 'images/backButton.svg' %}" alt="backButton"> {% endcomment %}
                   </div>
                   <div class="Agenda">
                       <ul>
@@ -592,7 +624,7 @@ justify-content: center;
     <!-- NOTA -->
   <button class="NotaButton" type="button" onclick="voteClick('{{selected}}')">
       <div class="NotaCard">
-          <div class="NotaCard-left">
+          <div class="NotaCard-left ">
             <div class="Nota">
               <img src="{% static 'images/NotaLogo.svg' %}" alt="Nota">
           </div>
@@ -654,6 +686,19 @@ justify-content: center;
     const slug = urlParts[urlParts.length - 1];
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
+    const sidepanel = document.querySelectorAll('.candidate-domain-name');
+
+    sidepanel.forEach(button => {
+      const btn = button.closest('.candidate-domain-name');
+      btn.addEventListener('click', (e) => {
+          M.toast({
+            html: "Your Vote is not Saved Kindly save your Vote!!",
+            classes: "toastes",
+          });
+      });
+      
+      
+  });
 
     if(prevBtn){
       prevBtn.addEventListener('click', () => {
@@ -720,7 +765,7 @@ $(document).ready(function () {
     const seeAgendaButtons = document.querySelectorAll('.seeAgenda');
 
     seeAgendaButtons.forEach(button => {
-        button.addEventListener('click', function () {
+        {% comment %} button.addEventListener('click', function () {
             const candidateCard = button.closest('.CandidateCard');
 
             document.querySelectorAll('.CandidateCard').forEach(card => {
@@ -735,7 +780,8 @@ $(document).ready(function () {
             }
 
             candidateCard.classList.toggle("expandedcard");
-        });
+        }); {% endcomment %}
+        
     });
 
     const backButtons = document.querySelectorAll('.backButton');
