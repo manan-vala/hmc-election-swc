@@ -585,11 +585,12 @@ body{
 
 </body>
 <script>
+   console.log("hello");
     // const optionMenu = document.querySelector(".landingPage-select-menu"),
        // selectBtn = optionMenu.querySelector(".landingPage-select-btn"),
        // options = optionMenu.querySelectorAll(".landingPage-option"),
        // sBtn_text = optionMenu.querySelector(".landingPage-sBtn-text"),
-       const loginBtn=document.querySelector(".landingPage-loginButton"),
+       const loginBtn=document.querySelector(".landingPage-loginButton");
        // dropdownCover=document.querySelector(".landingPage-dropdownCover"),
        // dropdownLegend=dropdownCover.querySelector(".landingPage-dropdownLegend"),
        // alertMsg=document.querySelector(".landingPage-alertMsg");
@@ -619,7 +620,7 @@ loginBtn.addEventListener('click',()=>{
     //     dropdownLegend.classList.toggle("active");
     // }
     // else  
-    window.location.href = "{% url 'login' %}";;
+    window.location.href = "{% url 'login' %}";
 
 })
 </script>

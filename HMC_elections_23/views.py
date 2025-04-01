@@ -335,7 +335,7 @@ def vote_final(request):
             Vote.objects.create(vote=encrypted_vote, hostel=voter.hostel)
             voter.is_voted = True
             voter.save()
-        return render(request, "thankyou.html",{'message': "Thank you for voting in the HMC election!Your vote has been submitted."})
+        return redirect('index')
 
 
 
