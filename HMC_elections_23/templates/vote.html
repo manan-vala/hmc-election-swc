@@ -234,7 +234,12 @@ font-size: 1.5rem;
 .CandidateRightSide{
   padding: 0;
   justify-content: center;
+  
 }
+.CandidateCard{
+    display: flex;
+    flex-direction: column;
+  }
 }
 .expandedcard{
    
@@ -410,7 +415,42 @@ width: auto;
    
 }
 }
+/* collapse agenda by default on phones/tablets */
+.expandedcard .AgendaContainer {
+  display: none;
+}
+
+/* show our “See Agenda” button on small screens */
+.CandidateAgenda {
+  display: flex;
+}
+@media (min-width: 901px) {
+  /* hide the little “See Agenda” toggle on desktop */
+  .seeAgenda {
+    display: none !important;
+  }
+  .CandidateAgenda {
+    display: none;
+  }
+
+  /* and force‑show the agenda always when .expandedcard */
+  .expandedcard .AgendaContainer {
+    display: flex !important;
+  }
+}
+
 @media (max-width: 900px) {
+  /* .expandedcard .AgendaContainer{
+    display: none;
+  } */
+  .expandedcard .AgendaContainer {
+    display: none;
+  }
+
+  /* make sure the “See Agenda” link itself is visible */
+  .CandidateAgenda {
+    display: flex;
+  }
   .CandidateAgenda{display: none;}
   .CandidateName{
     font-size: 1rem;
@@ -426,10 +466,13 @@ width: auto;
     height: 160px;
   }
   .CandidateCard-left{
+    margin-top: 5%;
     width: 45%;
     background: #3F3D56;
     display: flex;
     justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
   }
   .CandidateCard-right{
     width: 55%;
@@ -478,6 +521,26 @@ width: auto;
   display: flex;
 align-items: center;
 justify-content: center;
+}
+.seeAgenda{
+    background: #3F3D56;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;   
+    text-align: center;
+    height:auto;
+    background: #3F3D56;
+    color: white; 
+    font-size: 1rem; 
+    font-family: Nunito; 
+    font-weight: 600;
+    outline: none;
+    border: none;
+    padding: 2% 3%;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-right: 5%;
 }
 .NotaCard-text{
   height: 100%;
@@ -534,6 +597,8 @@ justify-content: center;
     font-size: 1.2rem; 
     padding: 2% 3%;
     border-radius: 10px;
+    margin-left: 35%;
+    margin-right: auto;
 }
 
 .buttons{
@@ -592,7 +657,7 @@ justify-content: center;
                 <div class="CandidateCard-name">
                     <div class="CandidateName name_{{i.roll_no}}" >{{i.name}}</div>
                     <div class="CandidateAgenda">
-                        <span class="seeAgenda">See Agenda</span>
+                        
                         <img style="margin-top: 2%; margin-left:1%;" src="{% static 'images/rightArrow.svg' %}" alt="rightArrow">
                     </div>
                 </div>
@@ -615,6 +680,7 @@ justify-content: center;
                     <button style="border: none; background: #3F3D56; outline: none;" class="VoteButton" id="index_{{i.roll_no}}">
                         Vote
                     </button>
+                    <span class="seeAgenda">Agenda &#9662;</span>
                 </div>
                 
             </div>
@@ -763,6 +829,18 @@ $(document).ready(function () {
 });
 
     const seeAgendaButtons = document.querySelectorAll('.seeAgenda');
+    seeAgendaButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const card = button.closest('.CandidateCard');
+    const agendaContainer = card.querySelector('.AgendaContainer');
+
+    if (getComputedStyle(agendaContainer).display === 'none') {
+      agendaContainer.style.display = 'flex';
+    } else {
+      agendaContainer.style.display = 'none';
+    }
+  });
+});
 
     seeAgendaButtons.forEach(button => {
         {% comment %} button.addEventListener('click', function () {
