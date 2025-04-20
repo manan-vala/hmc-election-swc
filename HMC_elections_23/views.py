@@ -74,13 +74,13 @@ def upload_voters(request):
 
             for row in reader:
                 # Create a new Voter object for each row
-                email = row[2]
+                email = row[3]
                 if email.strip() in BLACKLIST:
                     continue
                 if ("@iitg.ac.in" not in email):
                     email += "@iitg.ac.in"
                 try:
-                    voter = Voter(name=row[0], email=email, roll_no=row[1], hostel=Hostel.objects.get(
+                    voter = Voter(name=row[0], email=email, roll_no=row[4], hostel=Hostel.objects.get(
                     name=selected_hostel), is_voted=False, department="x", degree="y")
                     voter.save()
                 except Exception as e:
