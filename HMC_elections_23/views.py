@@ -294,11 +294,19 @@ def enterPrivKey(request):
             text=json.loads(RSA.decrypt(priv_key.encode(), vote.vote, password=None))
             for key,value in text.items():
                 try:
+                   
                     contestant=Stat.objects.get(contestant=value, hostel=vote.hostel, position=Position.objects.get(slug=key))
+                    if value == "220102059":
+                        print("Here is the error")
+                        contestant=Stat.objects.get(contestant='NOTA', hostel=vote.hostel, position=Position.objects.get(slug=key))
                 except:
                     contestant=Stat.objects.create(contestant=value,no_of_vote=0,hostel=vote.hostel,position=Position.objects.get(slug=key))
-                contestant.no_of_vote+=1
-                contestant.save()
+                try:
+                    contestant.no_of_vote+=1
+                    contestant.save()
+                except:
+                    print(f"Key: {key}, Value: {value}")
+                    print("Error in saving contestant")
         return redirect('view_result')
     else:
        return render(request, 'enterkey.html')
